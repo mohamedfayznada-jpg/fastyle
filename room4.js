@@ -117,9 +117,9 @@
 
   function hooks() {
     return [
-      { x: 0, y: EYE - 40 - L.mirrorH * 0.72, z: L.backZ + 130, s: 1 },
-      { x: -L.mirrorW * 0.86, y: EYE - 60 - L.mirrorH * 0.52, z: L.backZ + 210, s: 0.52 },
-      { x: L.mirrorW * 0.86, y: EYE - 60 - L.mirrorH * 0.52, z: L.backZ + 210, s: 0.52 }
+      { x: 0, y: 70 + L.mirrorH * 0.74, z: L.backZ + 130, s: 1 },
+      { x: -L.mirrorW * 0.92, y: 70 + L.mirrorH * 0.50, z: L.backZ + 200, s: 0.50 },
+      { x: L.mirrorW * 0.92, y: 70 + L.mirrorH * 0.50, z: L.backZ + 200, s: 0.50 }
     ];
   }
 
@@ -161,7 +161,7 @@
     ctx.fillStyle = '#0C0A08'; ctx.fillRect(0, 0, W, H);
 
     // سقف
-    poly([[-w2, Hh, backZ], [w2, Hh, backZ], [w2, Hh, frontZ], [-w2, Hh, frontZ]], '#2A2118');
+    poly([[-w2, Hh, backZ], [w2, Hh, backZ], [w2, Hh, frontZ], [-w2, Hh, frontZ]], '#201811');
     // أرضية
     var g = ctx.createLinearGradient(0, CY - H * 0.1, 0, H);
     g.addColorStop(0, '#3A2A1B'); g.addColorStop(0.45, '#5B4430'); g.addColorStop(1, '#6E5337');
@@ -170,6 +170,18 @@
     var bg = ctx.createLinearGradient(0, CY - H * 0.4, 0, CY + H * 0.3);
     bg.addColorStop(0, '#4A3A2A'); bg.addColorStop(1, '#6B5540');
     poly([[-w2, 0, backZ], [w2, 0, backZ], [w2, Hh, backZ], [-w2, Hh, backZ]], bg);
+    var wp = proj(0, Hh * 0.72, backZ);
+    if (wp) {
+      var wg2 = ctx.createRadialGradient(wp.x, wp.y, 0, wp.x, wp.y, Math.max(W, H) * 0.55);
+      wg2.addColorStop(0, 'rgba(255,214,160,.16)'); wg2.addColorStop(1, 'rgba(255,214,160,0)');
+      ctx.save(); ctx.beginPath();
+      var c1 = proj(-w2, 0, backZ), c2 = proj(w2, 0, backZ), c3 = proj(w2, Hh, backZ), c4 = proj(-w2, Hh, backZ);
+      if (c1 && c2 && c3 && c4) {
+        ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y); ctx.lineTo(c4.x, c4.y); ctx.closePath();
+        ctx.clip(); ctx.fillStyle = wg2; ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+    }
     // حيطة شمال
     poly([[-w2, 0, backZ], [-w2, 0, frontZ], [-w2, Hh, frontZ], [-w2, Hh, backZ]], '#5C4835');
     // حيطة يمين
@@ -177,6 +189,8 @@
 
     // سجادة
     poly([[-w2 * 0.22, 2, backZ + 40], [w2 * 0.22, 2, backZ + 40], [w2 * 0.22, 2, frontZ - 60], [-w2 * 0.22, 2, frontZ - 60]], '#6B2233');
+    // خط ظل عند التقاء الحيطة بالأرض (AO)
+    poly([[-w2, 0, backZ], [w2, 0, backZ], [w2, 130, backZ], [-w2, 130, backZ]], 'rgba(0,0,0,.28)');
     // بقعة نور دافية على الأرض
     var lp = proj(0, 2, L.backZ * 0.5);
     if (lp) {
@@ -189,6 +203,25 @@
     poly([[-w2 * 0.62, 60, backZ + 6], [-w2 * 0.36, 60, backZ + 6], [-w2 * 0.36, Hh * 0.78, backZ + 6], [-w2 * 0.62, Hh * 0.78, backZ + 6]], '#7A3547');
     poly([[w2 * 0.20, 0, backZ + 4], [w2 * 0.40, 0, backZ + 4], [w2 * 0.40, Hh * 0.74, backZ + 4], [w2 * 0.20, Hh * 0.74, backZ + 4]], '#E8DFCB');
 
+    // خطوط ألواح على الحيطة الخلفية
+    ctx.strokeStyle = 'rgba(0,0,0,.10)'; ctx.lineWidth = 1;
+    for (var pi = -4; pi <= 4; pi++) {
+      if (!pi) continue;
+      var px1 = pi * w2 * 0.20;
+      var pa = proj(px1, 0, backZ), pb = proj(px1, Hh, backZ);
+      if (pa && pb) { ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke(); }
+    }
+    // نجفة السقف
+    var lampP = proj(0, Hh - 60, L.backZ * 0.42);
+    if (lampP) {
+      var lr = Math.max(6, 34 * lampP.s);
+      var lgr = ctx.createRadialGradient(lampP.x, lampP.y, 0, lampP.x, lampP.y, lr * 4.5);
+      lgr.addColorStop(0, 'rgba(255,226,178,.75)'); lgr.addColorStop(0.30, 'rgba(255,205,145,.16)'); lgr.addColorStop(1, 'rgba(255,205,145,0)');
+      ctx.fillStyle = lgr; ctx.beginPath(); ctx.arc(lampP.x, lampP.y, lr * 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFE9C6'; ctx.beginPath(); ctx.arc(lampP.x, lampP.y, lr * 0.42, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(40,30,20,.5)'; ctx.lineWidth = Math.max(1, lr * 0.10);
+      ctx.beginPath(); ctx.moveTo(lampP.x, lampP.y - lr * 0.42); ctx.lineTo(lampP.x, lampP.y - lr * 2.2); ctx.stroke();
+    }
     drawMirror();
 
     // كونسول + نبات (أرضية)
@@ -229,9 +262,21 @@
     var w = it.gw * it.s * pr.s, h = it.gh * it.s * pr.s;
     if (w < 2 || h < 2) return;
     var img = TEX[it.id];
-    // خطاف
-    ctx.strokeStyle = 'rgba(60,52,42,.9)'; ctx.lineWidth = Math.max(1, 2 * pr.s * 40);
-    ctx.beginPath(); ctx.moveTo(pr.x, pr.y - h * 0.06); ctx.lineTo(pr.x, pr.y); ctx.stroke();
+    // ظل ناعم ورا القطعة (عمق)
+    ctx.save();
+    ctx.globalAlpha = 0.16;
+    ctx.fillStyle = '#120C07';
+    ctx.beginPath();
+    ctx.ellipse(pr.x + w * 0.06, pr.y + h * 0.55, w * 0.42, h * 0.42, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    // العلاقة
+    ctx.strokeStyle = 'rgba(46,40,32,.95)'; ctx.lineWidth = Math.max(1, h * 0.012);
+    ctx.beginPath(); ctx.moveTo(pr.x, pr.y - h * 0.10); ctx.lineTo(pr.x, pr.y + h * 0.02); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(pr.x - w * 0.42, pr.y + h * 0.03);
+    ctx.lineTo(pr.x + w * 0.42, pr.y + h * 0.03);
+    ctx.stroke();
     if (img && img.complete && img.naturalWidth) {
       ctx.drawImage(img, pr.x - w / 2, pr.y, w, h);
     } else {
@@ -277,6 +322,20 @@
     ctx.fillStyle = gg; ctx.fillRect(x0, yTop, wpx, hpx);
     // انعكاس الأرض والحائط
     var rg = ctx.createLinearGradient(0, yTop + hpx * 0.55, 0, yBot); rg.addColorStop(0, 'rgba(90,70,48,0)'); rg.addColorStop(1, 'rgba(70,52,34,.55)'); ctx.fillStyle = rg; ctx.fillRect(x0, yTop + hpx * 0.55, wpx, hpx * 0.45);
+    // انعكاس القطع القريبة (إحساس إن المراية بتعكس الأوضة)
+    var near = items.slice().sort(function (a, b) { return b.z - a.z; }).slice(0, 5);
+    for (var ni = 0; ni < near.length; ni++) {
+      var nit = near[ni]; if (nit.hook >= 0) continue;
+      var nimg = TEX[nit.id]; if (!nimg || !nimg.complete) continue;
+      var npr = proj(nit.x, nit.y, nit.z); if (!npr) continue;
+      var nw = nit.gw * nit.s * npr.s * 0.5, nh = nit.gh * nit.s * npr.s * 0.5;
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      ctx.translate(x0 + wpx * (nit.side < 0 ? 0.22 : 0.78), yBot - hpx * 0.10);
+      ctx.scale(1, -0.85);
+      ctx.drawImage(nimg, -nw / 2, 0, nw, nh);
+      ctx.restore();
+    }
     // انعكاس القطع المعلقة قصادها
     for (var i = 0; i < items.length; i++) {
       var it = items[i]; if (it.hook < 0) continue;
