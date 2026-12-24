@@ -125,22 +125,46 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function whatsappView(order, text) {
+    var msg = orderText(order);
+    layoutEl.innerHTML =
+      '<div class="panel"><div class="success">' +
+        '<div class="tick">✓</div>' +
+        '<h2>طلبك جاهز</h2>' +
+        '<p>رقم طلبك: <b style="color:var(--gold)">' + order.ref + '</b></p>' +
+        '<p>افتح واتساب وابعت الرسالة الجاهزة — ده أسرع طريق يوصلنا طلبك، وهنأكد المقاس والعنوان معاك قبل الشحن.</p>' +
+        '<div class="buy-row" style="justify-content:center;margin:14px 0">' +
+          '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(text) + '">افتح واتساب وابعت الطلب</a>' +
+          '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + waLink(text) + '">ابعت تاني</a>' +
+        '</div>' +
+        '<div class="order-box">' + msg.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>' +
+        '<p class="hint-line">الدفع عند الاستلام · الشحن ' + priceText(order.shipping) + ' · الإجمالي ' + priceText(order.total) + '</p>' +
+        '<div class="buy-row" style="justify-content:center">' +
+          '<a class="btn btn-gold" href="index.html">اتفرج على منتجات تانية</a>' +
+        '</div>' +
+      '</div></div>';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function postEmail(payload) {
+    if (!STORE.formEndpoint) return;
+    try {
+      fetch(STORE.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    } catch (err) {}
+  }
+
   formEl.addEventListener('submit', function (e) {
     e.preventDefault();
     var order = collect();
     if (!order) return;
 
-    var btn = document.getElementById('submitBtn');
-    var errBox = document.getElementById('formError');
-    errBox.style.display = 'none';
-    btn.disabled = true;
-    btn.textContent = 'بيتبعت…';
-
     var text = orderText(order);
     var payload = {
       _subject: 'طلب جديد من Fastyle — ' + order.ref,
-      _template: 'table',
-      _captcha: 'false',
       'رقم الطلب': order.ref,
       'الاسم': order.name,
       'الموبايل': order.mobile,
@@ -155,48 +179,11 @@
       address: order.address, notes: order.notes || '-', order: text
     };
 
-    var done = function (ok) {
-      btn.disabled = false;
-      btn.textContent = 'أكد الطلب';
-      if (ok) {
-        localStorage.setItem(ORDER_KEY, JSON.stringify(order));
-        saveCart([]);
-        successView(order);
-      } else {
-        errBox.style.display = 'block';
-        errBox.innerHTML = 'الإرسال على الإيميل مش متاح دلوقتي. <a href="' + waLink(text) + '" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">ابعت الطلب على واتساب من هنا</a> وهنأكده فورًا.';
-        window.scrollTo({ top: errBox.offsetTop - 90, behavior: 'smooth' });
-      }
-    };
-
-    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
-    fetch(STORE.formEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: ctrl ? ctrl.signal : undefined
-    })
-      .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (j) {
-        clearTimeout(timer);
-        var ok = String(j.success) === 'true' || j.success === true;
-        done(ok);
-      })
-      .catch(function () { clearTimeout(timer); done(false); });
-  });
-
-  var waFallback = document.createElement('p');
-  waFallback.className = 'hint-line';
-  waFallback.style.cssText = 'margin-top:10px;text-align:center';
-  waFallback.innerHTML = 'أو <a href="#" id="waSubmit" style="color:var(--gold);text-decoration:underline">ابعت الطلب على واتساب</a>';
-  formEl.appendChild(waFallback);
-  waFallback.addEventListener('click', function (e) {
-    if (e.target.id !== 'waSubmit') return;
-    e.preventDefault();
-    var order = collect();
-    if (!order) return;
-    window.open(waLink(orderText(order)), '_blank');
+    localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+    postEmail(payload);
+    saveCart([]);
+    window.open(waLink(text), '_blank');
+    whatsappView(order, text);
   });
 
   // governorates
