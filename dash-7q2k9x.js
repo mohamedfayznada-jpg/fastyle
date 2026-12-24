@@ -62,7 +62,7 @@
     listEl.innerHTML = rows.map(function (o) {
       var st = statusInfo(o.status);
       var lines = (o.items || []).map(function (it) {
-        return it.name + (it.size ? ' · ' + it.size : '') + (it.color ? ' · ' + it.color : '') + ' × ' + it.qty + ' — ' + money(it.price * it.qty);
+        return (it.code ? '[' + it.code + '] ' : '') + it.name + (it.size ? ' · ' + it.size : '') + (it.color ? ' · ' + it.color : '') + ' × ' + it.qty + ' — ' + money(it.price * it.qty);
       }).join('<br>');
       var acts = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'].map(function (s) {
         return '<button data-no="' + o.order_no + '" data-s="' + s + '" class="' + (o.status === s ? 'cur' : '') + '">' + statusInfo(s).short + '</button>';

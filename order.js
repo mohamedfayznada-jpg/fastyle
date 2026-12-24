@@ -70,7 +70,7 @@
         '<ul class="note-list">' +
           '<li><b>الدفع:</b> كاش عند الاستلام لمندوب التوصيل — مفيش دفع أونلاين ولا فيزا.</li>' +
           '<li><b>الشحن:</b> ' + priceText(ship) + ' لكل المحافظات، بيتحسب فوق سعر القطعة.</li>' +
-          '<li><b>التوصيل:</b> بنكلمك نأكد المقاس والعنوان، وبنحدد معاك ميعاد التوصيل حسب المحافظة.</li>' +
+          '<li><b>التوصيل:</b> من ٣ لـ٥ أيام عمل بعد تأكيد الطلب بالتليفون.</li>' +
           '<li><b>للاستفسار:</b> واتساب ' + STORE.whatsappDisplay + ' — للاستفسار بس، الطلب بيتم من الصفحة دي.</li>' +
         '</ul>' +
       '</div>' +
@@ -151,7 +151,7 @@
       governorate: data.governorate, city: data.city, street: data.street,
       landmark: data.landmark, notes: data.notes,
       items: items.map(function (it) {
-        return { name: it.name, size: it.size || '', color: it.color || '', qty: it.qty, price: it.price };
+        return { code: String(it.id), name: it.name, size: it.size || '', color: it.color || '', qty: it.qty, price: it.price };
       })
     };
 
@@ -194,7 +194,7 @@
           '<span>الإجمالي الفرعي</span><b>' + priceText(o.subtotal) + '</b>' +
           '<span>الشحن</span><b>' + priceText(o.shipping) + '</b>' +
           '<span>الإجمالي</span><b style="color:var(--gold)">' + priceText(o.total) + '</b>' +
-          '<span>التوصيل</span><b>بنحدد الميعاد معاك في مكالمة التأكيد</b>' +
+          '<span>التوصيل</span><b>من ٣ لـ٥ أيام عمل</b>' +
         '</div>' +
         '<div class="order-box">' + lines.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>' +
         '<p>هنكلمك على <b dir="ltr">' + o.mobile + '</b> لتأكيد المقاس والعنوان قبل الشحن.</p>' +

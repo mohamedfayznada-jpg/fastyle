@@ -59,6 +59,7 @@
           '<span>آخر تحديث</span><b>' + fmtDate(o.status_at) + '</b>' +
           '<span>المحافظة</span><b>' + (o.governorate || '—') + '</b>' +
           '<span>طريقة الدفع</span><b>الدفع عند الاستلام (كاش)</b>' +
+          '<span>مدة التوصيل</span><b>من ٣ لـ٥ أيام عمل</b>' +
           '<span>الإجمالي</span><b style="color:var(--gold)">' + priceText(o.total) + ' (شامل شحن ' + priceText(o.shipping) + ')</b>' +
         '</div>' +
         (o.admin_note ? '<div class="notice"><b>ملاحظة من المتجر:</b> ' + o.admin_note + '</div>' : '') +
