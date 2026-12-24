@@ -17,7 +17,7 @@
       <img src="logo-mf.png" alt="mf. — MOHAMED FAYEZ" width="46" height="42">
       <span class="brand-name">Fastyle<small>MOHAMED FAYEZ</small></span>
     </a>
-    <nav class="nav"><a href="index.html">المنتجات</a></nav>
+    <nav class="nav"><a href="index.html">المنتجات</a><a href="track.html">تتبع طلبك</a></nav>
     <a class="cart-btn" href="cart.html">السلة <span class="cart-count empty" data-cart-count>0</span></a>
   </div>
 </header>
@@ -31,38 +31,15 @@
     </div>
 
     <div class="panel" id="orderPanel">
-      <h2>بيانات الطلب</h2>
-      <form id="orderForm" novalidate>
-        <div class="field">
-          <label for="f-name">الاسم بالكامل</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="مثال: محمد أحمد علي">
-          <div class="err"></div>
-        </div>
-        <div class="field">
-          <label for="f-mobile">رقم الموبايل</label>
-          <input id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
-          <div class="err"></div>
-        </div>
-        <div class="field">
-          <label for="f-gov">المحافظة</label>
-          <select id="f-gov" name="governorate"></select>
-          <div class="err"></div>
-        </div>
-        <div class="field">
-          <label for="f-address">العنوان بالتفصيل</label>
-          <textarea id="f-address" name="address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
-          <div class="err"></div>
-        </div>
-        <div class="field">
-          <label for="f-notes">ملاحظات (اختياري)</label>
-          <textarea id="f-notes" name="notes" placeholder="مثال: كلمني قبل التوصيل"></textarea>
-        </div>
-
-        <div id="formError" class="notice" style="display:none;border-color:rgba(224,105,63,.55)"></div>
-
-        <button class="btn btn-gold btn-block" id="submitBtn" type="submit" style="margin-top:4px">أكد الطلب</button>
-        <p class="hint-line" style="margin-top:10px;text-align:center">الدفع عند الاستلام · الشحن 80 ج.م لكل المحافظات<br>هيتواصل معاك حد من الفريق لتأكيد الشحن.</p>
-      </form>
+      <h2>الطلب</h2>
+      <ul class="note-list">
+        <li><b>الشحن:</b> 80 ج.م لكل المحافظات — بيتحسب مع الطلب.</li>
+        <li><b>الدفع:</b> كاش عند الاستلام لمندوب التوصيل. مفيش دفع أونلاين.</li>
+        <li><b>التوصيل:</b> ١–٣ أيام عمل للقاهرة والجيزة، و٢–٥ لباقي المحافظات بعد تأكيد الطلب بالتليفون.</li>
+        <li><b>للاستفسار:</b> واتساب 01102057395 — للاستفسار بس، الطلب بيتم من الموقع.</li>
+      </ul>
+      <a class="btn btn-gold btn-block" href="order.html" style="margin-top:14px">كمّل بيانات الطلب</a>
+      <p class="hint-line" style="margin-top:10px;text-align:center">هتكتب الاسم ورقمين موبايل والعنوان، وبعدها تاخد رقم طلب تتابع بيه.</p>
     </div>
   </div>
 </main>
@@ -81,6 +58,7 @@
         <a href="https://wa.me/201102057395" target="_blank" rel="noopener">واتساب 01102057395</a>
         <a href="mailto:mohamedfayeznada@gmail.com">mohamedfayeznada@gmail.com</a>
         <a href="index.html">المنتجات</a>
+        <a href="track.html">تتبع طلبك</a>
       </div>
     </div>
     <div class="copyright">

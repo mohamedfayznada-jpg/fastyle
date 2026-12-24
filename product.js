@@ -38,6 +38,10 @@
     }).join('');
 
     var blocked = isBlocked();
+    var orderHref = 'order.html?id=' + encodeURIComponent(p.id) +
+      (sel.size ? '&size=' + encodeURIComponent(sel.size) : '') +
+      (sel.color ? '&color=' + encodeURIComponent(sel.color) : '') +
+      '&qty=' + sel.qty;
 
     var stockPill = out
       ? '<span class="pill out">غير متاح حاليًا</span>'
@@ -68,7 +72,7 @@
         (blocked ? '<p class="p-out">التركيبة دي (لون + مقاس) خلصت — اختار مقاس أو لون تاني.</p>' : '') +
         '<div class="buy-row">' +
           '<button class="btn btn-gold" id="add"' + ((out || blocked) ? ' disabled' : '') + '>' + ((out || blocked) ? 'غير متاح' : 'أضف للسلة') + '</button>' +
-          '<a class="btn btn-wa" href="' + waLink('استفسار عن: ' + p.name + ' (' + money(p.price) + ' ' + STORE.currency + ')') + '" target="_blank" rel="noopener">اطلب على واتساب</a>' +
+          '<a class="btn btn-ghost" id="orderNow" href="' + orderHref + '"' + ((out || blocked) ? ' style="pointer-events:none;opacity:.45"' : '') + '>اطلب دلوقتي</a>' +
         '</div>' +
         '<div class="notice"><b>إزاي طلبك بيتأكد؟</b> بعد ما تبعت الطلب، هيتواصل معاك حد من فريق Fastyle على رقمك عشان يأكد المقاس والعنوان قبل الشحن. الدفع عند الاستلام.</div>' +
       '</div>' +
@@ -97,6 +101,12 @@
       var d = Number(q.getAttribute('data-q'));
       sel.qty = Math.max(1, Math.min(maxQty(), sel.qty + d));
       document.getElementById('qty').textContent = sel.qty;
+      return;
+    }
+    if (t.id === 'orderNow') {
+      if (out || isBlocked()) { e.preventDefault(); return; }
+      if (!sel.size) { e.preventDefault(); toast('اختار المقاس الأول'); return; }
+      if (!sel.color) { e.preventDefault(); toast('اختار اللون الأول'); return; }
       return;
     }
     if (t.id === 'add' || t.id === 'add2') {

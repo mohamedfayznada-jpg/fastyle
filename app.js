@@ -142,3 +142,89 @@ function initHeader() {
 }
 
 document.addEventListener('DOMContentLoaded', initHeader);
+
+/* ================= الأوردرات (Supabase) ================= */
+var FastyleOrders = {
+  url: 'https://vfxuclytapxjgxgbnprp.supabase.co',
+  key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c'
+};
+
+function sbRpc(fn, body) {
+  return fetch(FastyleOrders.url + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: {
+      'apikey': FastyleOrders.key,
+      'Authorization': 'Bearer ' + FastyleOrders.key,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(body || {})
+  }).then(function (r) {
+    return r.text().then(function (t) {
+      var d = {};
+      try { d = t ? JSON.parse(t) : {}; } catch (e) { d = {}; }
+      if (!r.ok) {
+        var err = new Error(d.message || ('http_' + r.status));
+        err.code = d.message || ('http_' + r.status);
+        throw err;
+      }
+      return d;
+    });
+  });
+}
+
+var ORDER_STATUS = {
+  new:       { label: 'جديد — مستني التأكيد', short: 'جديد', step: 1 },
+  confirmed: { label: 'اتأكد — جاري التجهيز', short: 'اتأكد', step: 2 },
+  shipped:   { label: 'اتشحن — في الطريق ليك', short: 'اتشحن', step: 3 },
+  delivered: { label: 'اتسلّم', short: 'اتسلّم', step: 4 },
+  cancelled: { label: 'ملغي', short: 'ملغي', step: 0 }
+};
+
+var ORDER_FLOW = ['new', 'confirmed', 'shipped', 'delivered'];
+
+function statusInfo(s) { return ORDER_STATUS[s] || ORDER_STATUS.new; }
+
+function fmtDate(iso) {
+  if (!iso) return '—';
+  try {
+    return new Date(iso).toLocaleString('ar-EG', {
+      timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric',
+      hour: 'numeric', minute: '2-digit'
+    });
+  } catch (e) { return String(iso); }
+}
+
+function orderErrorMessage(code) {
+  var m = {
+    bad_name: 'اكتب الاسم بالكامل (٣ حروف على الأقل)',
+    bad_mobile: 'رقم الموبايل مش صح — اكتبه بالشكل 01xxxxxxxxx',
+    bad_mobile2: 'الموبايل التاني مش صح — سيبه فاضي أو اكتبه صح',
+    bad_governorate: 'اختار المحافظة',
+    bad_city: 'اكتب المدينة أو المنطقة',
+    bad_street: 'اكتب الشارع ورقم العمارة (٥ حروف على الأقل)',
+    bad_items: 'الطلب فاضي أو فيه مشكلة في المنتجات',
+    rate_limit: 'وصلنا طلبات كتير من الرقم ده دلوقتي — استنى ربع ساعة أو كلمنا على واتساب',
+    denied: 'الكود مش صح'
+  };
+  return m[code] || 'حصلت مشكلة وإحنا بنسجل الطلب. جرب تاني أو كلمنا على واتساب.';
+}
+
+function orderQtyText(items) {
+  return items.reduce(function (s, it) { return s + (Number(it.qty) || 0); }, 0);
+}
+
+function orderInquiryLink(orderNo) {
+  return 'https://wa.me/' + STORE.whatsapp + '?text=' +
+    encodeURIComponent('استفسار عن طلب رقم ' + orderNo);
+}
+
+function saveLastOrder(o) {
+  try { localStorage.setItem('fastyle_last_order_v2', JSON.stringify(o)); } catch (e) {}
+}
+
+function lastOrder() {
+  try {
+    var raw = localStorage.getItem('fastyle_last_order_v2');
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}

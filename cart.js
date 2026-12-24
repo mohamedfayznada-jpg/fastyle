@@ -1,9 +1,6 @@
-/* Fastyle — cart + order form */
 (function () {
   var listEl = document.getElementById('cartList');
   var summaryEl = document.getElementById('summary');
-  var formEl = document.getElementById('orderForm');
-  var panelEl = document.getElementById('orderPanel');
   var layoutEl = document.getElementById('cartLayout');
 
   function render() {
@@ -12,7 +9,7 @@
 
     if (!items.length) {
       layoutEl.innerHTML =
-        '<div class="panel"><div class="empty-state">' +
+        '<div class="panel" style="grid-column:1/-1"><div class="empty-state">' +
         '<img src="logo-mf.png" alt="Fastyle">' +
         '<p>السلة فاضية لسه.</p>' +
         '<a class="btn btn-gold" href="index.html">اتفرج على المنتجات</a>' +
@@ -42,7 +39,8 @@
       '<div class="row"><span>الإجمالي الفرعي</span><span>' + priceText(sub) + '</span></div>' +
       '<div class="row"><span>الشحن (لكل المحافظات)</span><span>' + priceText(STORE.shipping) + '</span></div>' +
       '<div class="row total"><span>الإجمالي</span><b>' + priceText(sub + STORE.shipping) + '</b></div>' +
-      '<div class="hint-line" style="margin-top:8px">الدفع عند الاستلام — الكاش لمندوب التوصيل.</div>';
+      '<div class="hint-line" style="margin-top:8px">الدفع عند الاستلام — الكاش لمندوب التوصيل.</div>' +
+      '<a class="btn btn-gold btn-block" href="order.html" style="margin-top:12px">كمّل بيانات الطلب</a>';
   }
 
   listEl.addEventListener('click', function (e) {
@@ -71,127 +69,6 @@
       render();
     }
   });
-
-  function setErr(field, msg) {
-    var wrap = field.closest('.field');
-    wrap.classList.add('bad');
-    var e = wrap.querySelector('.err');
-    if (e && msg) e.textContent = msg;
-    field.focus();
-  }
-
-  function clearErrs() {
-    document.querySelectorAll('.field.bad').forEach(function (f) { f.classList.remove('bad'); });
-  }
-
-  function collect() {
-    var name = formEl.elements['name'].value.trim();
-    var mobile = formEl.elements['mobile'].value.trim().replace(/\s|-/g, '');
-    var gov = formEl.elements['governorate'].value;
-    var address = formEl.elements['address'].value.trim();
-    var notes = formEl.elements['notes'].value.trim();
-    clearErrs();
-
-    if (name.length < 3) { setErr(formEl.elements['name'], 'اكتب اسمك بالكامل'); return null; }
-    if (!/^01[0125][0-9]{8}$/.test(mobile)) { setErr(formEl.elements['mobile'], 'رقم موبايل مصري صح، مثال 01012345678'); return null; }
-    if (!gov) { setErr(formEl.elements['governorate'], 'اختار المحافظة'); return null; }
-    if (address.length < 10) { setErr(formEl.elements['address'], 'اكتب العنوان بالتفصيل (الشارع، رقم العمارة، علامة مميزة)'); return null; }
-
-    var items = getCart();
-    if (!items.length) { toast('السلة فاضية'); return null; }
-
-    return {
-      ref: makeRef(), name: name, mobile: mobile, governorate: gov,
-      address: address, notes: notes, items: items,
-      subtotal: cartSubtotal(), shipping: STORE.shipping, total: cartTotal()
-    };
-  }
-
-  function successView(order) {
-    var text = orderText(order);
-    layoutEl.innerHTML =
-      '<div class="panel"><div class="success">' +
-        '<div class="tick">✓</div>' +
-        '<h2>طلبك وصلنا</h2>' +
-        '<p style="margin:2px 0 10px">رقم طلبك</p>' +
-        '<p style="margin:0 0 12px"><b dir="ltr" style="color:var(--gold);font-size:19px;letter-spacing:1px">' + order.ref + '</b></p>' +
-        '<p>هيتواصل معاك حد من فريق Fastyle على <b>' + order.mobile + '</b> عشان يأكد المقاس والعنوان قبل الشحن.</p>' +
-        '<div class="order-box">' + text.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>' +
-        '<p class="hint-line">الدفع عند الاستلام · الشحن ' + priceText(order.shipping) + ' · الإجمالي ' + priceText(order.total) + '</p>' +
-        '<div class="buy-row" style="justify-content:center">' +
-          '<a class="btn btn-gold" href="index.html">اتفرج على منتجات تانية</a>' +
-          '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(text) + '">ابعت نسخة على واتساب</a>' +
-        '</div>' +
-      '</div></div>';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function whatsappView(order, text) {
-    var msg = orderText(order);
-    layoutEl.innerHTML =
-      '<div class="panel"><div class="success">' +
-        '<div class="tick">✓</div>' +
-        '<h2>طلبك جاهز</h2>' +
-        '<p style="margin:2px 0 10px">رقم طلبك</p>' +
-        '<p style="margin:0 0 12px"><b dir="ltr" style="color:var(--gold);font-size:19px;letter-spacing:1px">' + order.ref + '</b></p>' +
-        '<p>افتح واتساب وابعت الرسالة الجاهزة — ده أسرع طريق يوصلنا طلبك، وهنأكد المقاس والعنوان معاك قبل الشحن.</p>' +
-        '<div class="buy-row" style="justify-content:center;margin:14px 0">' +
-          '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(text) + '">افتح واتساب وابعت الطلب</a>' +
-          '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + waLink(text) + '">ابعت تاني</a>' +
-        '</div>' +
-        '<div class="order-box">' + msg.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>' +
-        '<p class="hint-line">الدفع عند الاستلام · الشحن ' + priceText(order.shipping) + ' · الإجمالي ' + priceText(order.total) + '</p>' +
-        '<div class="buy-row" style="justify-content:center">' +
-          '<a class="btn btn-gold" href="index.html">اتفرج على منتجات تانية</a>' +
-        '</div>' +
-      '</div></div>';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function postEmail(payload) {
-    if (!STORE.formEndpoint) return;
-    try {
-      fetch(STORE.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      }).catch(function () {});
-    } catch (err) {}
-  }
-
-  formEl.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var order = collect();
-    if (!order) return;
-
-    var text = orderText(order);
-    var payload = {
-      _subject: 'طلب جديد من Fastyle — ' + order.ref,
-      'رقم الطلب': order.ref,
-      'الاسم': order.name,
-      'الموبايل': order.mobile,
-      'المحافظة': order.governorate,
-      'العنوان': order.address,
-      'ملاحظات': order.notes || '—',
-      'الطلبات': order.items.map(function (it, i) {
-        return (i + 1) + ') ' + itemLine(it) + ' — ' + it.qty + ' × ' + money(it.price) + ' = ' + money(it.price * it.qty) + ' ' + STORE.currency;
-      }).join('\n'),
-      'الإجمالي': money(order.total) + ' ' + STORE.currency + ' (شامل شحن ' + money(order.shipping) + ')',
-      name: order.name, phone: order.mobile, governorate: order.governorate,
-      address: order.address, notes: order.notes || '-', order: text
-    };
-
-    localStorage.setItem(ORDER_KEY, JSON.stringify(order));
-    postEmail(payload);
-    saveCart([]);
-    window.open(waLink(text), '_blank');
-    whatsappView(order, text);
-  });
-
-  // governorates
-  var govSel = formEl.elements['governorate'];
-  govSel.innerHTML = '<option value="">اختار المحافظة</option>' +
-    STORE.governorates.map(function (g) { return '<option value="' + g + '">' + g + '</option>'; }).join('');
 
   render();
 })();
