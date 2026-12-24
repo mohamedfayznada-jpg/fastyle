@@ -89,7 +89,7 @@ button { font-family: inherit; font-weight: 700; cursor: pointer; }
 .cart-count.empty { display: none; }
 
 /* ---------- hero ---------- */
-.hero { padding: 34px 0 10px; text-align: center; }
+.hero { padding-block: 34px 10px; text-align: center; }
 .hero-logo { height: 96px; width: auto; max-width: 60%; margin: 0 auto 6px; filter: drop-shadow(0 6px 22px rgba(233, 196, 99, .22)); }
 .hero h1 { font-size: clamp(38px, 9vw, 68px); margin: 2px 0 6px; color: var(--gold); letter-spacing: .5px; line-height: 1.15; }
 .hero .lede { color: var(--muted); font-size: 14px; max-width: 520px; margin: 0 auto; }
@@ -117,7 +117,7 @@ button { font-family: inherit; font-weight: 700; cursor: pointer; }
 @media (max-width: 719px) { .banner { display: none; } }
 
 /* ---------- sections ---------- */
-.section { padding: 26px 0 6px; }
+.section { padding-block: 26px 6px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 .section-head h2 { font-size: clamp(20px, 5vw, 26px); margin: 0; color: var(--text); }
 .section-head .hint { font-size: 12px; color: var(--muted); }
