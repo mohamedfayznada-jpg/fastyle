@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>السلة والطلب — Fastyle</title>
+<meta name="description" content="راجع طلبك وابعته — دفع عند الاستلام وشحن 80 جنيه لكل المحافظات.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img src="logo-mf.png" alt="mf. — MOHAMED FAYEZ" width="46" height="42">
+      <span class="brand-name">Fastyle<small>MOHAMED FAYEZ</small></span>
+    </a>
+    <nav class="nav"><a href="index.html">المنتجات</a></nav>
+    <a class="cart-btn" href="cart.html">السلة <span class="cart-count empty" data-cart-count>0</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="cart-layout" id="cartLayout">
+    <div class="panel">
+      <h2>السلة</h2>
+      <div id="cartList"></div>
+      <div class="totals" id="summary"></div>
+    </div>
+
+    <div class="panel" id="orderPanel">
+      <h2>بيانات الطلب</h2>
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label for="f-name">الاسم بالكامل</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="مثال: محمد أحمد علي">
+          <div class="err"></div>
+        </div>
+        <div class="field">
+          <label for="f-mobile">رقم الموبايل</label>
+          <input id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+          <div class="err"></div>
+        </div>
+        <div class="field">
+          <label for="f-gov">المحافظة</label>
+          <select id="f-gov" name="governorate"></select>
+          <div class="err"></div>
+        </div>
+        <div class="field">
+          <label for="f-address">العنوان بالتفصيل</label>
+          <textarea id="f-address" name="address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
+          <div class="err"></div>
+        </div>
+        <div class="field">
+          <label for="f-notes">ملاحظات (اختياري)</label>
+          <textarea id="f-notes" name="notes" placeholder="مثال: كلمني قبل التوصيل"></textarea>
+        </div>
+
+        <div id="formError" class="notice" style="display:none;border-color:rgba(224,105,63,.55)"></div>
+
+        <button class="btn btn-gold btn-block" id="submitBtn" type="submit" style="margin-top:4px">أكد الطلب</button>
+        <p class="hint-line" style="margin-top:10px;text-align:center">الدفع عند الاستلام · الشحن 80 ج.م لكل المحافظات<br>هيتواصل معاك حد من الفريق لتأكيد الشحن.</p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo-lockup.png" alt="mf. — MOHAMED FAYEZ" width="120" height="104">
+        <div>
+          <div class="fname">Fastyle</div>
+          <p>متجر أونلاين · شحن 80 ج.م لكل المحافظات · دفع عند الاستلام</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/201102057395" target="_blank" rel="noopener">واتساب 01102057395</a>
+        <a href="mailto:mohamedfayeznada@gmail.com">mohamedfayeznada@gmail.com</a>
+        <a href="index.html">المنتجات</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Fastyle — محمد فايز أحمد</span>
+      <span>كل الطلبات بتتأكد بالتليفون قبل الشحن</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>
