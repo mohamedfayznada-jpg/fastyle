@@ -86,8 +86,10 @@
           '<input id="o-mobile2" name="mobile2" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><div class="err"></div></div>' +
         '<div class="field"><label for="o-gov">المحافظة</label>' +
           '<select id="o-gov" name="governorate"></select><div class="err"></div></div>' +
-        '<div class="field"><label for="o-city">المدينة / المنطقة</label>' +
-          '<input id="o-city" name="city" type="text" placeholder="مثال: مدينة نصر"><div class="err"></div></div>' +
+        '<div class="field"><label for="o-area">المنطقة</label>' +
+          '<select id="o-area" name="area"></select><div class="err"></div></div>' +
+        '<div class="field" id="freeWrap" style="display:none"><label for="o-city-free">اسم المنطقة</label>' +
+          '<input id="o-city-free" name="cityfree" type="text" placeholder="اكتب اسم المنطقة"><div class="err"></div></div>' +
         '<div class="field"><label for="o-street">الشارع ورقم العمارة والدور</label>' +
           '<textarea id="o-street" name="street" placeholder="مثال: شارع 9، عمارة 12، الدور 3، شقة 5"></textarea><div class="err"></div></div>' +
         '<div class="field"><label for="o-landmark">علامة مميزة (اختياري)</label>' +
@@ -102,8 +104,35 @@
 
   var form = document.getElementById('orderForm');
   var gov = form.elements['governorate'];
+  var areaSel = form.elements['area'];
+  var freeWrap = document.getElementById('freeWrap');
+
   gov.innerHTML = '<option value="">اختار المحافظة</option>' +
-    STORE.governorates.map(function (g) { return '<option value="' + g + '">' + g + '</option>'; }).join('');
+    EO_GEO.cities.map(function (c) {
+      return '<option value="' + c.name + '" data-cid="' + c.id + '">' + c.name + '</option>';
+    }).join('');
+
+  function currentCityId() {
+    var opt = gov.options[gov.selectedIndex];
+    return opt ? opt.getAttribute('data-cid') : null;
+  }
+
+  function fillAreas() {
+    var cid = currentCityId();
+    var list = (cid && EO_GEO.areas[cid]) ? EO_GEO.areas[cid] : [];
+    areaSel.innerHTML = '<option value="">اختار المنطقة</option>' +
+      list.map(function (a) { return '<option value="' + a.name + '">' + a.name + '</option>'; }).join('') +
+      '<option value="__other__">مش في القائمة</option>';
+    toggleFree();
+  }
+
+  function toggleFree() {
+    freeWrap.style.display = areaSel.value === '__other__' ? '' : 'none';
+  }
+
+  gov.addEventListener('change', fillAreas);
+  areaSel.addEventListener('change', toggleFree);
+  fillAreas();
 
   function setErr(name, msg) {
     var el = form.elements[name];
@@ -130,7 +159,8 @@
       mobile: v('mobile').replace(/[\s-]/g, ''),
       mobile2: v('mobile2').replace(/[\s-]/g, ''),
       governorate: v('governorate'),
-      city: v('city'),
+      area: v('area'),
+      city: v('cityfree'),
       street: v('street'),
       landmark: v('landmark'),
       notes: v('notes')
@@ -139,7 +169,13 @@
     if (!/^01[0125][0-9]{8}$/.test(data.mobile)) return setErr('mobile', 'رقم موبايل مصري صح، مثال 01012345678');
     if (data.mobile2 && !/^01[0125][0-9]{8}$/.test(data.mobile2)) return setErr('mobile2', 'الرقم التاني مش صح — صححه أو سيبه فاضي');
     if (!data.governorate) return setErr('governorate', 'اختار المحافظة');
-    if (data.city.length < 2) return setErr('city', 'اكتب المدينة أو المنطقة');
+    if (!data.area) return setErr('area', 'اختار المنطقة من القائمة');
+    if (data.area === '__other__') {
+      if (data.city.length < 3) return setErr('cityfree', 'اكتب اسم المنطقة');
+      data.city = data.city;
+    } else {
+      data.city = data.area;
+    }
     if (data.street.length < 5) return setErr('street', 'اكتب الشارع ورقم العمارة');
 
     var btn = document.getElementById('submitBtn');
