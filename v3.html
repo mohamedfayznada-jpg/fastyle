@@ -373,6 +373,22 @@ button{font-family:inherit}
 @media(max-width:760px) and (max-height:720px){
   .dots{bottom:146px}
 }
+
+/* ===== نسخة الموبايل الخفيفة: ميزانية أقل للطبقات والفلتر ===== */
+@media(max-width:760px){
+  .stage{transition:none}
+  .stage.sheetopen{perspective-origin:50% 46%}
+  .world{will-change:auto}
+  .sheet{will-change:auto;isolation:auto}
+  .pill,.hint,.walk button{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(23,19,16,.9)}
+  .g img{filter:drop-shadow(0 8px 11px rgba(0,0,0,.42))}
+  .g:hover img{filter:drop-shadow(0 8px 11px rgba(0,0,0,.42))}
+  .g.sel img{filter:drop-shadow(0 0 0 var(--acid)) drop-shadow(0 8px 11px rgba(0,0,0,.42))}
+  .mirror .sheen{mix-blend-mode:normal;opacity:.28}
+  .mirror .refl img{display:none}
+  .mirror .refl{filter:none;opacity:.7}
+  .floor::after{display:none}
+}
 </style>
 </head>
 <body>
@@ -766,6 +782,9 @@ button{font-family:inherit}
   function buildReflection(){
     var old=refl.querySelectorAll('img');
     for(var i=0;i<old.length;i++) old[i].parentNode.removeChild(old[i]);
+    var oldG=refl.querySelectorAll('.doorGlow');
+    for(var g=0;g<oldG.length;g++) oldG[g].parentNode.removeChild(oldG[g]);
+    if(isMob()) return;
     var cols=[{x:6,s:74},{x:20,s:60},{x:30,s:48},{x:37,s:40}];
     railLeft.slice(0,4).forEach(function(id,i){
       var p=findProduct(id); if(!p) return;
@@ -780,6 +799,7 @@ button{font-family:inherit}
       refl.appendChild(im);
     });
     var doorGlow=document.createElement('div');
+    doorGlow.className='doorGlow';
     doorGlow.style.cssText='position:absolute;right:2%;top:34%;width:16%;height:34%;background:linear-gradient(180deg,rgba(255,214,160,.55),rgba(255,190,120,.15));border-radius:3px;filter:blur(2px)';
     refl.appendChild(doorGlow);
   }
@@ -1137,7 +1157,9 @@ button{font-family:inherit}
       state.look=look;
       look.forEach(function(r,i){ flyTo(r.id,i,true); });
       state.fitted=look.length?look[0].id:null;
-      setCam();
+      world.style.transform='none';
+      void world.offsetWidth;
+      _wStr=''; setCam();
     },250);
   });
   if(qs.get('h')&&qs.get('w')){ state.body={h:parseInt(qs.get('h'),10),w:parseInt(qs.get('w'),10)}; drawFigure(); }
