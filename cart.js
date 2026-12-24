@@ -113,7 +113,8 @@
       '<div class="panel"><div class="success">' +
         '<div class="tick">✓</div>' +
         '<h2>طلبك وصلنا</h2>' +
-        '<p>رقم طلبك: <b dir="ltr" style="color:var(--gold);unicode-bidi:isolate;display:inline-block">' + order.ref + '</b></p>' +
+        '<p style="margin:2px 0 10px">رقم طلبك</p>' +
+        '<p style="margin:0 0 12px"><b dir="ltr" style="color:var(--gold);font-size:19px;letter-spacing:1px">' + order.ref + '</b></p>' +
         '<p>هيتواصل معاك حد من فريق Fastyle على <b>' + order.mobile + '</b> عشان يأكد المقاس والعنوان قبل الشحن.</p>' +
         '<div class="order-box">' + text.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>' +
         '<p class="hint-line">الدفع عند الاستلام · الشحن ' + priceText(order.shipping) + ' · الإجمالي ' + priceText(order.total) + '</p>' +
@@ -131,7 +132,8 @@
       '<div class="panel"><div class="success">' +
         '<div class="tick">✓</div>' +
         '<h2>طلبك جاهز</h2>' +
-        '<p>رقم طلبك: <b dir="ltr" style="color:var(--gold);unicode-bidi:isolate;display:inline-block">' + order.ref + '</b></p>' +
+        '<p style="margin:2px 0 10px">رقم طلبك</p>' +
+        '<p style="margin:0 0 12px"><b dir="ltr" style="color:var(--gold);font-size:19px;letter-spacing:1px">' + order.ref + '</b></p>' +
         '<p>افتح واتساب وابعت الرسالة الجاهزة — ده أسرع طريق يوصلنا طلبك، وهنأكد المقاس والعنوان معاك قبل الشحن.</p>' +
         '<div class="buy-row" style="justify-content:center;margin:14px 0">' +
           '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(text) + '">افتح واتساب وابعت الطلب</a>' +
