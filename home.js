@@ -14,6 +14,7 @@
   }
 
   function badge(p) {
+    if (p.highlight) return '<span class="badge low">الأهلي</span>';
     if (!isAvailable(p)) return '<span class="badge out">غير متاح حاليًا</span>';
     if (p.stock !== null && p.stock <= 35) return '<span class="badge low">كمية محدودة</span>';
     return '';
@@ -41,6 +42,26 @@
       '</article>';
   }
 
+  function featured() {
+    var host = document.getElementById('featured');
+    if (!host || !STORE.heroId) return;
+    var p = findProduct(STORE.heroId);
+    if (!p || !isAvailable(p)) { host.style.display = 'none'; return; }
+    host.innerHTML = '<div class="feature">' +
+        '<div class="feature-media">' +
+          '<img src="' + p.image + '" alt="' + p.name + '" width="900" height="900">' +
+          '<span class="badge low">الأكثر طلبًا</span>' +
+        '</div>' +
+        '<div class="feature-body">' +
+          '<span class="feature-kicker">' + p.category + ' · الأكثر طلبًا</span>' +
+          '<h2>' + p.name + '</h2>' +
+          '<div class="f-price">' + money(p.price) + ' <small>' + STORE.currency + '</small></div>' +
+          '<p>' + p.desc + '</p>' +
+          '<a class="btn btn-gold" href="product.html?id=' + p.id + '">اطلب دلوقتي</a>' +
+        '</div>' +
+      '</div>';
+  }
+
   function renderChips() {
     chips.innerHTML = cats().map(function (c) {
       return '<button class="chip' + (c === state.cat ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>';
@@ -49,6 +70,11 @@
 
   function render() {
     var list = PRODUCTS.filter(function (p) { return state.cat === 'الكل' || p.category === state.cat; });
+    if (STORE.pinFirst) {
+      list = list.slice().sort(function (a, b) {
+        return (String(b.id) === String(STORE.pinFirst)) - (String(a.id) === String(STORE.pinFirst));
+      });
+    }
     grid.innerHTML = list.map(card).join('');
   }
 
@@ -75,5 +101,6 @@
   });
 
   renderChips();
+  featured();
   render();
 })();
