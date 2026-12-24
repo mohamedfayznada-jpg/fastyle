@@ -169,17 +169,34 @@
       }
     };
 
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
     fetch(STORE.formEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
     })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
+        clearTimeout(timer);
         var ok = String(j.success) === 'true' || j.success === true;
         done(ok);
       })
-      .catch(function () { done(false); });
+      .catch(function () { clearTimeout(timer); done(false); });
+  });
+
+  var waFallback = document.createElement('p');
+  waFallback.className = 'hint-line';
+  waFallback.style.cssText = 'margin-top:10px;text-align:center';
+  waFallback.innerHTML = 'أو <a href="#" id="waSubmit" style="color:var(--gold);text-decoration:underline">ابعت الطلب على واتساب</a>';
+  formEl.appendChild(waFallback);
+  waFallback.addEventListener('click', function (e) {
+    if (e.target.id !== 'waSubmit') return;
+    e.preventDefault();
+    var order = collect();
+    if (!order) return;
+    window.open(waLink(orderText(order)), '_blank');
   });
 
   // governorates
