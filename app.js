@@ -54,6 +54,11 @@ function colorStock(p, color) {
   return null;
 }
 
+function comboOut(p, color, size) {
+  if (!p || !p.out || !p.out.length) return false;
+  return p.out.some(function (c) { return c[0] === color && c[1] === size; });
+}
+
 function isAvailable(p) {
   if (!p) return false;
   if (p.unavailable) return false;

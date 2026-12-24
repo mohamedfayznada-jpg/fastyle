@@ -8,6 +8,10 @@
   var out = !isAvailable(p);
   var sel = { size: null, color: null, qty: 1 };
 
+  function isBlocked() {
+    return !!(sel.size && sel.color && comboOut(p, sel.color, sel.size));
+  }
+
   function colorState(c) {
     var s = colorStock(p, c);
     if (s === 0) return { disabled: true, tag: 'غير متاح' };
@@ -23,13 +27,17 @@
 
   function render() {
     var sizes = p.sizes.map(function (s) {
-      return '<button class="opt' + (sel.size === s ? ' on' : '') + '" data-size="' + s + '">' + s + '</button>';
+      var bs = !!(sel.color && comboOut(p, sel.color, s));
+      return '<button class="opt' + (sel.size === s ? ' on' : '') + '" data-size="' + s + '"' +
+        (bs ? ' disabled' : '') + '>' + s + (bs ? '<span class="tag">غير متاح</span>' : '') + '</button>';
     }).join('');
     var colors = p.colors.map(function (c) {
       var st = colorState(c);
       return '<button class="opt' + (sel.color === c ? ' on' : '') + '" data-color="' + c + '"' +
         (st.disabled ? ' disabled' : '') + '>' + c + (st.tag ? '<span class="tag">' + st.tag + '</span>' : '') + '</button>';
     }).join('');
+
+    var blocked = isBlocked();
 
     var stockPill = out
       ? '<span class="pill out">غير متاح حاليًا</span>'
@@ -57,15 +65,16 @@
         '<div class="opt-group"><div class="opt-label"><span>الكمية</span></div>' +
           '<div class="qty"><button data-q="-1" aria-label="أقل">−</button><span id="qty">' + sel.qty + '</span><button data-q="1" aria-label="أكتر">+</button></div>' +
         '</div>' +
+        (blocked ? '<p class="p-out">التركيبة دي (لون + مقاس) خلصت — اختار مقاس أو لون تاني.</p>' : '') +
         '<div class="buy-row">' +
-          '<button class="btn btn-gold" id="add"' + (out ? ' disabled' : '') + '>' + (out ? 'غير متاح حاليًا' : 'أضف للسلة') + '</button>' +
+          '<button class="btn btn-gold" id="add"' + ((out || blocked) ? ' disabled' : '') + '>' + ((out || blocked) ? 'غير متاح' : 'أضف للسلة') + '</button>' +
           '<a class="btn btn-wa" href="' + waLink('استفسار عن: ' + p.name + ' (' + money(p.price) + ' ' + STORE.currency + ')') + '" target="_blank" rel="noopener">اطلب على واتساب</a>' +
         '</div>' +
         '<div class="notice"><b>إزاي طلبك بيتأكد؟</b> بعد ما تبعت الطلب، هيتواصل معاك حد من فريق Fastyle على رقمك عشان يأكد المقاس والعنوان قبل الشحن. الدفع عند الاستلام.</div>' +
       '</div>' +
       '<div class="sticky-buy">' +
         '<span class="price">' + money(p.price) + ' <small>' + STORE.currency + '</small></span>' +
-        '<button class="btn btn-gold" id="add2"' + (out ? ' disabled' : '') + '>' + (out ? 'غير متاح' : 'أضف للسلة') + '</button>' +
+        '<button class="btn btn-gold" id="add2"' + ((out || blocked) ? ' disabled' : '') + '>' + ((out || blocked) ? 'غير متاح' : 'أضف للسلة') + '</button>' +
       '</div>';
 
     if (out) document.body.classList.remove('has-sticky');
@@ -92,6 +101,7 @@
     }
     if (t.id === 'add' || t.id === 'add2') {
       if (out) return;
+      if (isBlocked()) { toast('المقاس ده غير متاح في اللون ده'); return; }
       if (!sel.size) { toast('اختار المقاس الأول'); return; }
       if (!sel.color) { toast('اختار اللون الأول'); return; }
       addToCart({ id: p.id, name: p.name, price: p.price, size: sel.size, color: sel.color, image: p.image, qty: sel.qty });
