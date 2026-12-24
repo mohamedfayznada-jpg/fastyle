@@ -265,3 +265,8 @@ button { font-family: inherit; font-weight: 700; cursor: pointer; }
 @media (max-width: 430px) {
   .nav { display: none; }
 }
+
+@media (max-width: 759px) {
+  .card-foot { flex-direction: column; align-items: stretch; gap: 8px; }
+  .card-add { width: 100%; white-space: nowrap; padding: 9px 6px; text-align: center; }
+}
