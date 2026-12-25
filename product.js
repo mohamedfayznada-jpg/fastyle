@@ -137,7 +137,7 @@
         '<div class="p-price">' + money(p.price) + ' <small>' + STORE.currency + '</small></div>' +
         '<div class="p-meta">' + stockPill +
           '<span class="pill">الدفع عند الاستلام</span>' +
-          '<span class="pill">شحن ' + money(STORE.shipping) + ' ' + STORE.currency + ' لكل المحافظات</span>' +
+          '<span class="pill">الشحن حسب المحافظة</span>' +
         '</div>' +
         '<p class="p-desc">' + p.desc + '</p>' +
         (p.sizes.length > 1
@@ -158,7 +158,7 @@
           '<a class="btn btn-ghost" id="orderNow" href="' + orderHref + '"' + ((out || blocked) ? ' style="pointer-events:none;opacity:.45"' : '') + '>اطلب دلوقتي</a>' +
         '</div>' +
         '<ul class="note-list ship-list">' +
-          '<li><b>الشحن:</b> ' + money(STORE.shipping) + ' ج.م لكل المحافظات، بيتحسب مع الطلب.</li>' +
+          '<li><b>الشحن:</b> بيتحدد حسب المحافظة عند تأكيد الأوردر — مفيش شحن ثابت.</li>' +
           '<li><b>الدفع:</b> كاش عند الاستلام لمندوب التوصيل — مفيش دفع أونلاين.</li>' +
           '<li><b>التوصيل:</b> من ٣ لـ٥ أيام عمل بعد تأكيد الطلب بالتليفون.</li>' +
           '<li><b>الاستبدال:</b> لو المقاس مش مظبوط كلمنا على واتساب ' + STORE.whatsappDisplay + ' وبنشوف الحل معاك.</li>' +
