@@ -107,8 +107,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .p{grid-column:span 6;margin:0;cursor:pointer}
 .p.wide{grid-column:span 4}
 .p.narrow{grid-column:span 2;margin-top:30px}
-.p .ph{overflow:hidden;border-radius:var(--r);background:var(--greige)}
-.p .ph img{width:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.p .ph{overflow:hidden;border-radius:var(--r);background:var(--cream)}
+.p .ph img{width:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .p.full .ph img{aspect-ratio:4/5}
 .p.wide .ph img{aspect-ratio:3/4}
 .p.narrow .ph img{aspect-ratio:2/3}
@@ -157,7 +157,7 @@ footer .fine{margin-top:30px;padding-top:16px;border-top:1px solid rgba(246,239,
   padding:14px 18px 10px;border-bottom:1px solid var(--line)}
 .sh-top .k{font-family:var(--font-b);font-size:11.5px;letter-spacing:0;color:var(--muted)}
 .sh-top .cl{font-family:var(--font-d);font-weight:700;font-size:13px;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:6px;background:var(--greige)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;background:var(--cream)}
 .gal::-webkit-scrollbar{display:none}
 .gal img{flex:0 0 86%;scroll-snap-align:center;aspect-ratio:4/5;object-fit:cover}
 .gal-n{display:flex;justify-content:space-between;padding:8px 18px 0;font-family:var(--font-b);font-size:11px;
@@ -244,7 +244,7 @@ footer .fine{margin-top:30px;padding-top:16px;border-top:1px solid rgba(246,239,
   </div>
   <figure class="hero-fig">
     <span class="tag">لووك <i>٠١</i></span>
-    <img src="w1.jpg" alt="لووك فاستايل — جاكيت كاروه وسكورت جوخ">
+    <img src="sh-1.jpg" alt="لووك فاستايل — جاكيت كاروه وسكورت جوخ">
     <figcaption><span>جاكيت كاروه · سكورت جوخ زيتي</span><span class="n">LOOK 01</span></figcaption>
   </figure>
 </section>
@@ -258,8 +258,8 @@ footer .fine{margin-top:30px;padding-top:16px;border-top:1px solid rgba(246,239,
     <p>بنختار القطعة اللي هتتلبس أكتر من مرة، ونكتب مقاسها وسعرها قبل ما تسأل. تختار، تحط في السلة، وندق عليك نأكد المقاس — وتدفع بعد ما تعاين الطرد بإيدك.</p>
   </div>
   <div class="ed-grid">
-    <figure class="a"><img src="w3.jpg" alt="بالطو فرو"><figcaption>Plate 02 — فرو</figcaption></figure>
-    <figure class="b"><img src="w4.jpg" alt="فستان زيتي"><figcaption>Plate 03 — جوخ</figcaption></figure>
+    <figure class="a"><img src="sh-2.jpg" alt="بالطو فرو"><figcaption>Plate 02 — فرو</figcaption></figure>
+    <figure class="b"><img src="sh-3.jpg" alt="فستان زيتي"><figcaption>Plate 03 — جوخ</figcaption></figure>
   </div>
 </section>
 
@@ -300,6 +300,7 @@ footer .fine{margin-top:30px;padding-top:16px;border-top:1px solid rgba(246,239,
 (function(){
   var CART_KEY='fastyle_cart_v1';
   var P=(typeof PRODUCTS!=='undefined'?PRODUCTS:[]);
+  var S=function(u){ if(!u) return ''; var b=String(u).split('/').pop(); return 's-'+b };
   var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})};
   var money=function(n){return ar(n)+' <i>ج.م</i>'};
   function arr(v){ if(!v) return []; if(Array.isArray(v)) return v.filter(Boolean);
@@ -324,9 +325,10 @@ footer .fine{margin-top:30px;padding-top:16px;border-top:1px solid rgba(246,239,
   function card(p,i){
     var cls=PAT[i%PAT.length];
     var sizes=arr(p.sizes).slice(0,4).map(function(s){return String(s).toUpperCase()}).join(' · ');
-    var fig=p.gallery&&p.gallery.length?p.gallery[0]:(p.image||'');
+    var raw=p.gallery&&p.gallery.length?p.gallery[0]:(p.image||'');
+    var fig=S(raw);
     return '<article class="p '+cls+'" data-id="'+p.id+'">'
-      + '<div class="ph"><img loading="lazy" src="'+fig+'" alt="'+(p.name||'')+'"></div>'
+      + '<div class="ph"><img loading="lazy" src="'+fig+'" data-fb="'+raw+'" onerror="this.onerror=null;this.src=this.dataset.fb" alt="'+(p.name||'')+'"></div>'
       + '<div class="meta">'+((String(p.id)==='3057')?'<span class="flag">الأكثر طلبًا</span>':'')
       + '<h3>'+(p.name||'قطعة')+'</h3>'
       + '<div class="pr">'+money(p.price)+'</div>'
@@ -353,7 +355,7 @@ footer .fine{margin-top:30px;padding-top:16px;border-top:1px solid rgba(246,239,
   var sheet=document.getElementById('sheet'), veil=document.getElementById('veil');
   function openSheet(id){
     var p=P.filter(function(x){return String(x.id)===String(id)})[0]; if(!p) return;
-    var imgs=(p.gallery&&p.gallery.length?p.gallery:[p.image]).filter(Boolean);
+    var imgs=(p.gallery&&p.gallery.length?p.gallery:[p.image]).filter(Boolean).map(S);
     var sizes=arr(p.sizes), colors=arr(p.colors);
     var h='<div class="gal">'+imgs.map(function(s,i){
         return '<img data-i="'+i+'" src="'+s+'" alt="'+(p.name||'').replace(/"/g,'')+'">' }).join('')+'</div>'
