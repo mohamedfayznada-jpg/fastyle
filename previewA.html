@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fastyle — فيد</title>
+<meta name="theme-color" content="#FFF7EC">
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+@font-face{font-family:'Lemonada';font-weight:300 700;font-display:swap;src:url('lemonada-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC;}
+@font-face{font-family:'Lemonada';font-weight:300 700;font-display:swap;src:url('lemonada-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+:root{--cream:#FFF7EC;--cream2:#FFEFD9;--ink:#2A2118;--ink2:#5A4B3A;--orange:#FF7A18;--orange2:#E2620A;--gold:#FFA24B;--bar:76px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--cream);color:var(--ink);font-family:'Lemonada',system-ui,sans-serif;overscroll-behavior:none}
+a{text-decoration:none;color:inherit}
+#feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.slide{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(var(--bar) + 14px)}
+.slide.mid{justify-content:center;padding-top:44px}
+.slide img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(255,247,236,.99) 0%,rgba(255,247,236,.94) 30%,rgba(255,239,217,.42) 52%,rgba(255,239,217,0) 66%)}
+/* ماركي */
+.marq{position:fixed;top:0;left:0;right:0;height:30px;z-index:9;background:linear-gradient(90deg,var(--orange2),var(--orange));overflow:hidden;display:flex;align-items:center}
+.marq div{display:flex;gap:26px;white-space:nowrap;animation:slide 18s linear infinite;will-change:transform}
+.marq span{font-size:11px;font-weight:700;color:#3B1E00;letter-spacing:.3px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.top{position:absolute;top:40px;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 14px;transition:opacity .3s,transform .3s}
+.top.hide{opacity:0;transform:translateY(-12px)}
+.brand-chip{background:rgba(255,255,255,.9);border-radius:999px;padding:7px 12px;box-shadow:0 6px 18px rgba(180,110,40,.16)}
+.brand-chip img{height:20px;width:auto;display:block}
+.price-chip{background:linear-gradient(180deg,#FFB055,var(--orange) 60%,var(--orange2));color:#3B1E00;font-weight:700;font-size:15px;border-radius:999px;padding:9px 15px;box-shadow:0 8px 20px rgba(226,98,10,.28)}
+.price-chip small{font-weight:600;font-size:10.5px;opacity:.8}
+.info{position:relative;z-index:3;padding:0 18px;opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.7,.3,1)}
+.slide.on .info{opacity:1;transform:none}
+.cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--orange2);margin-bottom:5px}
+.name{font-size:26px;font-weight:700;line-height:1.32;margin:0 0 10px;text-wrap:balance}
+.rows{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
+.row{display:flex;align-items:baseline;gap:8px;font-size:12.5px;color:var(--ink2)}
+.row b{font-weight:700;color:var(--ink);font-size:12px;min-width:46px}
+.row span{line-height:1.6}
+/* سلايد البداية */
+.intro{position:relative;z-index:3;padding:0 20px;text-align:right}
+.intro .kick{font-size:11.5px;font-weight:700;color:var(--orange2);letter-spacing:.5px}
+.intro h1{font-size:clamp(28px,8.6vw,36px);line-height:1.28;margin:8px 0 12px;letter-spacing:-.6px}
+.intro h1 em{font-style:normal;color:var(--orange)}
+.big{display:flex;align-items:flex-end;gap:10px;margin:0 0 18px}
+.big b{font-size:clamp(48px,18vw,72px);line-height:.85;color:var(--orange);letter-spacing:-4px;font-weight:700}
+.big span{font-size:12.5px;color:var(--ink2);line-height:1.7;padding-bottom:8px}
+.intro p{font-size:13px;line-height:2;color:var(--ink2);margin:0}
+.intro .cue{margin-top:16px;font-size:11.5px;color:var(--ink2);opacity:.8}
+/* فيديو الورشة */
+.vidwrap{position:relative;z-index:3;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vidwrap video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block;background:var(--cream2)}
+.vidcap{position:relative;z-index:3;padding:12px 18px 0;font-size:12px;color:var(--ink2);text-align:center}
+/* بار سفلي ثابت */
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:10;height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 12px;background:rgba(255,247,236,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(42,33,24,.1)}
+.bar .main{flex:1;text-align:center;font-weight:700;font-size:14px;padding:14px 8px;border-radius:999px;background:linear-gradient(180deg,#FFB055,var(--orange) 55%,var(--orange2));color:#3B1E00;box-shadow:0 10px 24px rgba(226,98,10,.26);transition:transform .16s}
+.bar .main:active{transform:scale(.97)}
+.bar .ic{flex:0 0 auto;height:46px;display:grid;place-items:center;border-radius:999px;background:#fff;border:1px solid rgba(42,33,24,.12);font-size:11.5px;font-weight:700;padding:0 13px;color:var(--ink)}
+.rail{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.rail i{width:3px;height:12px;border-radius:2px;background:rgba(42,33,24,.16);transition:height .25s,background .25s}
+.rail i.on{height:24px;background:var(--orange)}
+@media (prefers-reduced-motion:reduce){
+  .marq div{animation:none}
+  .info{opacity:1!important;transform:none!important;transition:none!important}
+  #feed{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="marq"><div id="mq"></div></div>
+<div id="feed"></div>
+<div class="rail" id="rail"></div>
+<div class="bar">
+  <a class="main" id="barMain" href="#">شوف المنتج</a>
+  <a class="ic" href="https://wa.me/201102057395" target="_blank" rel="noopener">واتساب</a>
+  <a class="ic" href="index.html">السلة</a>
+</div>
+<script src="data-v2.js"></script>
+<script>
+(function(){
+  var all=(typeof PRODUCTS!=='undefined'?PRODUCTS:[]).filter(function(p){return p.image;});
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+  function price(n){return ar(n.toLocaleString('en-US'))+' ج.م';}
+  document.getElementById('mq').innerHTML=('<span>عروض الشتاء</span><span>·</span><span>وصل حديثًا</span><span>·</span><span>دفع عند الاستلام</span><span>·</span><span>معاينة قبل الدفع</span><span>·</span>').repeat(4);
+
+  var cover=all[0]?all[0].image:'';
+  var html='<section class="slide intro-slide">'
+    +'<img class="ph" src="'+cover+'" alt="Fastyle">'
+    +'<div class="scrim" style="background:linear-gradient(to top,rgba(255,247,236,.99) 0%,rgba(255,247,236,.95) 42%,rgba(255,239,217,.55) 68%,rgba(255,239,217,.25) 100%)"></div>'
+    +'<div class="intro">'
+    +'<div class="kick">Fastyle · ملابس رجالي ونسائي</div>'
+    +'<h1>كل اللي محتاجه<br><em>في مكان واحد</em></h1>'
+    +'<div class="big"><b id="cnt">٠</b><span>قطعة في الكتالوج<br>جاهزة للتوصيل</span></div>'
+    +'<p>ترنجات، بنطلونات، قمصان، جواكت وسويتشيرتات — مقاسات من S لـ4XL وأسعار مكتوبة. الدفع عند الاستلام.</p>'
+    +'<div class="cue">اسحب لفوق وشوف القطع ↓</div>'
+    +'</div></section>';
+
+  html+='<section class="slide mid"><div class="vidwrap">'
+    +'<video src="3135-bts1.mp4" muted loop playsinline autoplay preload="metadata"></video>'
+    +'<video src="3135-bts2.mp4" muted loop playsinline autoplay preload="metadata"></video>'
+    +'</div><div class="vidcap">من الورشة — بنكوي وبنغلّف طلبك</div></section>';
+
+  all.forEach(function(p,i){
+    html+='<section class="slide" data-id="'+p.id+'">'
+      +'<img class="ph" src="'+p.image+'" alt="'+p.name+'" loading="'+(i<3?'eager':'lazy')+'">'
+      +'<div class="scrim"></div>'
+      +'<div class="top"><div class="brand-chip"><img src="logo-header-s.png" alt="Fastyle"></div>'
+      +'<div class="price-chip">'+price(p.price)+' <small>الدفع عند الاستلام</small></div></div>'
+      +'<div class="info"><span class="cat">'+p.category+'</span>'
+      +'<h2 class="name">'+p.name+'</h2>'
+      +'<div class="rows"><div class="row"><b>مقاسات</b><span>'+((p.sizes||[]).join(' · ')||'—')+'</span></div>'
+      +'<div class="row"><b>ألوان</b><span>'+((p.colors||[]).join(' · ')||'—')+'</span></div></div>'
+      +'</div></section>';
+  });
+  var feed=document.getElementById('feed');
+  feed.innerHTML=html;
+
+  var dots=''; for(var i=0;i<10;i++) dots+='<i></i>';
+  document.getElementById('rail').innerHTML=dots;
+  var dotsEl=[].slice.call(document.querySelectorAll('.rail i'));
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var tops=[].slice.call(document.querySelectorAll('.top'));
+  var barMain=document.getElementById('barMain');
+  var counted=false;
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('on');
+        var id=e.target.getAttribute('data-id');
+        if(id) barMain.href='index.html#/p/'+id;
+      }
+    });
+  },{threshold:.55});
+  slides.forEach(function(s){ io.observe(s); });
+
+  // عداد
+  var cnt=document.getElementById('cnt');
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting && !counted){
+        counted=true; var t0=null, dur=1100, target=all.length;
+        function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/dur);
+          cnt.textContent=ar(Math.round(target*(1-Math.pow(1-k,3))));
+          if(k<1) requestAnimationFrame(step); }
+        requestAnimationFrame(step);
+      }
+    });
+  },{threshold:.4});
+  if(cnt) cio.observe(cnt);
+
+  var vios=new IntersectionObserver(function(es){
+    es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ v.play().catch(function(){}); } else { v.pause(); } });
+  },{threshold:.35});
+  [].slice.call(document.querySelectorAll('video')).forEach(function(v){ vios.observe(v); });
+
+  feed.addEventListener('scroll',function(){
+    var h=feed.clientHeight, idx=Math.round(feed.scrollTop/h);
+    var hide=feed.scrollTop>40;
+    tops.forEach(function(t){ t.classList.toggle('hide',hide); });
+    dotsEl.forEach(function(d,k){ d.classList.toggle('on', k===Math.min(idx,9)); });
+  },{passive:true});
+})();
+</script>
+</body>
+</html>

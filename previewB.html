@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fastyle — لوك بوك</title>
+<meta name="theme-color" content="#FFF7EC">
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+@font-face{font-family:'Lemonada';font-weight:300 700;font-display:swap;src:url('lemonada-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC;}
+@font-face{font-family:'Lemonada';font-weight:300 700;font-display:swap;src:url('lemonada-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+:root{--cream:#FFF7EC;--cream2:#FFEFD9;--ink:#2A2118;--ink2:#6A5A46;--orange:#FF7A18;--orange2:#E2620A;--line:rgba(42,33,24,.16);--bar:74px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:'Lemonada',system-ui,sans-serif}
+body{overflow-x:hidden;padding-bottom:var(--bar)}
+a{text-decoration:none;color:inherit}
+.marq{position:fixed;top:0;left:0;right:0;height:28px;z-index:20;background:linear-gradient(90deg,var(--orange2),var(--orange));overflow:hidden;display:flex;align-items:center}
+.marq div{display:flex;gap:24px;white-space:nowrap;animation:slide 20s linear infinite;will-change:transform}
+.marq span{font-size:10.5px;font-weight:700;color:#3B1E00}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.mast{position:sticky;top:28px;z-index:15;background:rgba(255,247,236,.96);backdrop-filter:blur(12px);padding:16px 16px 10px;border-bottom:2px solid var(--ink);display:flex;align-items:flex-end;justify-content:space-between;gap:10px;transition:padding .25s ease,box-shadow .25s}
+.mast.small{padding:8px 16px 6px;box-shadow:0 8px 20px rgba(180,110,40,.1)}
+.mast img{height:34px;width:auto;display:block;transition:height .25s ease}
+.mast.small img{height:24px}
+.mast .issue{font-size:10.5px;line-height:1.6;color:var(--ink2);text-align:left}
+.opener{padding:24px 16px 6px}
+.kicker{font-size:11px;font-weight:700;color:var(--orange2);letter-spacing:1px;margin-bottom:6px}
+.bignum{font-size:clamp(64px,26vw,110px);line-height:.86;font-weight:700;color:var(--orange);letter-spacing:-4px;margin:0}
+.bignum i{font-style:normal;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:0;display:block;margin-top:8px}
+.lede{margin:14px 0 0;font-size:13px;line-height:2;color:var(--ink2);max-width:34ch}
+.rule{height:1px;background:var(--line);margin:20px 16px}
+.band{padding:6px 0 26px}
+.band-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 16px 12px;gap:10px}
+.band-head h2{font-size:clamp(30px,10.5vw,44px);line-height:1;font-weight:700;margin:0;letter-spacing:-1.5px}
+.band-head .cnt{font-size:11px;color:var(--ink2);white-space:nowrap;border-top:1px solid var(--ink);padding-top:4px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.poster{scroll-snap-align:start;flex:0 0 auto;width:74vw;max-width:330px}
+.poster.small{width:44vw;max-width:190px}
+.poster .ph{position:relative;border-radius:2px;overflow:hidden;background:var(--cream2)}
+.poster .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .35s ease}
+.poster:active .ph img{transform:scale(1.05)}
+.poster .ph .num{position:absolute;top:8px;right:8px;font-size:10.5px;font-weight:700;color:#3B1E00;background:rgba(255,247,236,.92);padding:3px 7px;border-radius:2px}
+.poster .price{font-size:22px;font-weight:700;color:var(--orange2);line-height:1.1;margin-top:9px;letter-spacing:-.5px}
+.poster.small .price{font-size:17px}
+.poster h3{font-size:13.5px;font-weight:700;line-height:1.45;margin:3px 0 0}
+.poster.small h3{font-size:11.5px}
+.poster .specs{font-size:10.5px;color:var(--ink2);line-height:1.85;margin-top:5px;border-top:1px solid var(--line);padding-top:5px}
+.poster .specs em{font-style:normal;color:var(--ink);font-weight:700}
+.feature{padding:0 16px 8px}
+.feature .ph{position:relative;overflow:hidden;border-radius:2px}
+.feature .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .4s ease}
+.feature:active .ph img{transform:scale(1.04)}
+.feature .cap{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:10px;border-top:2px solid var(--ink);padding-top:9px}
+.feature .cap h3{font-size:20px;font-weight:700;line-height:1.35;margin:0;letter-spacing:-.4px}
+.feature .cap .price{font-size:26px;font-weight:700;color:var(--orange2);letter-spacing:-1px;white-space:nowrap}
+.feature .specs{font-size:11.5px;color:var(--ink2);line-height:1.9;margin-top:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 0}
+.live{padding:4px 16px 22px}
+.live .vids{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.live video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;display:block;background:var(--cream2)}
+.live .cap2{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:10px;line-height:1.8}
+.index{padding:8px 16px 20px}
+.index h2{font-size:clamp(26px,9vw,36px);margin:0 0 10px;letter-spacing:-1px;line-height:1.1}
+.index ol{list-style:none;margin:0;padding:0}
+.index li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.index li span{color:var(--ink2);font-size:11.5px}
+.foot{padding:16px 16px 26px;border-top:2px solid var(--ink);font-size:11px;color:var(--ink2);line-height:1.9}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:20;height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 12px;background:rgba(255,247,236,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(42,33,24,.1)}
+.bar .main{flex:1;text-align:center;font-weight:700;font-size:14px;padding:14px 8px;border-radius:999px;background:linear-gradient(180deg,#FFB055,var(--orange) 55%,var(--orange2));color:#3B1E00;box-shadow:0 10px 24px rgba(226,98,10,.26);transition:transform .16s}
+.bar .main:active{transform:scale(.97)}
+.bar .ic{flex:0 0 auto;height:46px;display:grid;place-items:center;border-radius:999px;background:#fff;border:1px solid rgba(42,33,24,.12);font-size:11.5px;font-weight:700;padding:0 13px;color:var(--ink)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .marq div{animation:none}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="marq"><div id="mq"></div></div>
+<header class="mast" id="mast">
+  <div><img src="logo-header-s.png" alt="Fastyle"></div>
+  <div class="issue">لوك بوك · عدد ٦٤<br>دفع عند الاستلام</div>
+</header>
+
+<section class="opener">
+  <div class="kicker">لوك بوك — خريف وشتا</div>
+  <p class="bignum"><span id="cnt" style="display:inline;font-size:inherit;color:inherit;letter-spacing:inherit">٠</span><i>قطعة في الكتالوج</i></p>
+  <p class="lede">ترنجات، بنطلونات، قمصان، جواكت وسويتشيرتات. مقاسات من S لـ4XL، وأسعار مكتوبة على كل بوستر. بتدفع لما يوصلك.</p>
+</section>
+
+<div class="rule"></div>
+
+<section class="live reveal">
+  <div class="band-head" style="padding-left:0;padding-right:0"><h2>من الورشة</h2><div class="cnt">فيديو حقيقي</div></div>
+  <div class="vids">
+    <video src="3135-bts1.mp4" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="3135-bts2.mp4" muted loop playsinline autoplay preload="metadata"></video>
+  </div>
+  <div class="cap2">بنكوي وبنغلّف طلبك قبل الشحن</div>
+</section>
+
+<div id="bands"></div>
+
+<section class="index reveal">
+  <h2>فهرس العدد</h2>
+  <ol id="idx"></ol>
+</section>
+
+<footer class="foot">
+  Fastyle — ملابس رجالي ونسائي · الشحن بيتحدد حسب المحافظة عند تأكيد الأوردر · الدفع عند الاستلام مع حق المعاينة قبل الدفع.
+</footer>
+
+<div class="bar">
+  <a class="main" href="https://wa.me/201102057395" target="_blank" rel="noopener">اطلب على واتساب</a>
+  <a class="ic" href="index.html">السلة</a>
+</div>
+
+<script src="data-v2.js"></script>
+<script>
+(function(){
+  var all=(typeof PRODUCTS!=='undefined'?PRODUCTS:[]).filter(function(p){return p.image;});
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+  function price(n){return ar(n)+' ج.م';}
+  document.getElementById('mq').innerHTML=('<span>عروض الشتاء</span><span>·</span><span>وصل حديثًا</span><span>·</span><span>دفع عند الاستلام</span><span>·</span><span>معاينة قبل الدفع</span><span>·</span>').repeat(4);
+
+  var order=['ترنجات','أطقم','بنطلونات','قمصان','سويتشيرتات وهودي','جواكت','فساتين','بالطو وترنش'];
+  var groups={};
+  all.forEach(function(p){ (groups[p.category]=groups[p.category]||[]).push(p); });
+  var cats=order.filter(function(c){return groups[c]&&groups[c].length;});
+  Object.keys(groups).forEach(function(c){ if(cats.indexOf(c)<0) cats.push(c); });
+
+  var bands='',idx='';
+  cats.forEach(function(cat,ci){
+    var items=groups[cat];
+    idx+='<li><b>'+cat+'</b><span>'+ar(items.length)+' قطعة</span></li>';
+    bands+='<section class="band reveal"><div class="band-head"><h2>'+cat+'</h2><div class="cnt">'+ar(items.length)+' قطعة</div></div>';
+    if(ci%2===0 && items.length>2){
+      var f=items[0], rest=items.slice(1,3);
+      bands+='<div class="feature"><a href="index.html#/p/'+f.id+'"><div class="ph"><img src="'+f.image+'" alt="'+f.name+'" loading="lazy"></div>'
+        +'<div class="cap"><h3>'+f.name+'</h3><div class="price">'+price(f.price)+'</div></div>'
+        +'<div class="specs">مقاسات: <em>'+((f.sizes||[]).join(' · ')||'—')+'</em> — ألوان: <em>'+((f.colors||[]).join(' · ')||'—')+'</em></div></a></div>'
+        +'<div class="pair">'+rest.map(function(p){
+          return '<a class="poster small" href="index.html#/p/'+p.id+'"><div class="ph"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy"></div>'
+            +'<div class="price">'+price(p.price)+'</div><h3>'+p.name+'</h3>'
+            +'<div class="specs">مقاسات <em>'+((p.sizes||[]).join(' · ')||'—')+'</em></div></a>';
+        }).join('')+'</div>';
+      items=items.slice(3);
+    }
+    bands+='<div class="rail">'+items.map(function(p,i){
+      return '<a class="poster" href="index.html#/p/'+p.id+'"><div class="ph"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy"><span class="num">'+ar(i+1)+'</span></div>'
+        +'<div class="price">'+price(p.price)+'</div><h3>'+p.name+'</h3>'
+        +'<div class="specs">مقاسات <em>'+((p.sizes||[]).join(' · ')||'—')+'</em><br>ألوان <em>'+((p.colors||[]).join(' · ')||'—')+'</em></div></a>';
+    }).join('')+'</div>';
+    bands+='</section><div class="rule"></div>';
+  });
+  document.getElementById('bands').innerHTML=bands;
+  document.getElementById('idx').innerHTML=idx;
+
+  // كشف تدريجي
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  [].slice.call(document.querySelectorAll('.reveal')).forEach(function(el,i){
+    el.style.transitionDelay=(i%3)*70+'ms'; io.observe(el);
+  });
+
+  // عداد
+  var cnt=document.getElementById('cnt'), done=false;
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting && !done){ done=true; var t0=null;
+      function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/1200);
+        cnt.textContent=ar(Math.round(all.length*(1-Math.pow(1-k,3))));
+        if(k<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step); } });
+  },{threshold:.5});
+  cio.observe(cnt);
+
+  // هيدر بيصغر
+  var mast=document.getElementById('mast');
+  addEventListener('scroll',function(){ mast.classList.toggle('small', scrollY>60); },{passive:true});
+})();
+</script>
+</body>
+</html>
