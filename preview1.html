@@ -91,6 +91,32 @@ h1.title.in span{transform:none;opacity:1}
 .card .tx .pr{font-size:12px;font-weight:700;color:var(--orange2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .card .meta{font-size:10px;color:var(--ink2);margin-top:2px}
 
+/* تابين الحريمي/الرجالي + شيبس */
+.gbar{display:flex;gap:6px;margin:10px 0 6px}
+.gt{flex:1;height:34px;border:1px solid var(--ink);font-size:13px;font-weight:700;background:var(--paper)}
+.gt.on{background:var(--orange2);border-color:var(--orange2);color:#FFF7EC}
+.cchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px}
+.cchips::-webkit-scrollbar{display:none}
+.chipx{flex:0 0 auto;height:28px;padding:0 11px;border:1px solid var(--line);background:var(--paper2);font-size:11.5px;font-weight:700;color:var(--ink)}
+.chipx.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* صفحة المنتج */
+.pg{position:fixed;inset:0;background:var(--paper);z-index:60;transform:translateY(101%);transition:transform .4s cubic-bezier(.16,1,.3,1);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pg.on{transform:none}
+.pg .pgx{position:fixed;top:14px;left:12px;width:34px;height:34px;border:1px solid var(--ink);background:var(--paper);font-size:15px;z-index:2}
+.pg .pgimg{background:#EFE2CC}
+.pg .pgimg img{width:100%;height:46vh;object-fit:cover}
+.pg .pgbody{padding:14px 16px 28px}
+.pg .pgcat{font-size:10px;letter-spacing:.16em;color:var(--orange2);font-weight:700}
+.pg h2{font-size:24px;line-height:1.2;margin:5px 0 4px}
+.pg .pgprice{font-size:20px;font-weight:700;color:var(--orange2)}
+.pg .pgrow{margin-top:12px}
+.pg .pgrow>b{font-size:11px;color:var(--ink2);display:block;margin-bottom:6px}
+.pg .pgopts{display:flex;gap:7px;flex-wrap:wrap}
+.pg .pgo{height:32px;padding:0 12px;border:1px solid var(--line);background:var(--paper2);font-size:12px;font-weight:700}
+.pg .pgo.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pg p{font-size:12.5px;line-height:1.9;color:var(--ink2);margin-top:12px;white-space:pre-line}
+.pg .wa{margin-top:16px}
+
 /* كولوفون */
 .colo{margin:26px 0 80px;border-top:2px solid var(--ink);padding-top:10px}
 .colo h5{font-size:16px;font-weight:700;margin-bottom:6px}
@@ -145,6 +171,8 @@ h1.title.in span{transform:none;opacity:1}
       <button class="idxbtn" id="openIdx"><i></i>الفهرس</button>
     </div>
     <div class="rule thin"></div>
+    <div class="gbar"><button class="gt on" data-g="m">رجالي</button><button class="gt" data-g="w">حريمي</button></div>
+    <div class="cchips" id="cchips"></div>
   </header>
 
   <main id="front"></main>
@@ -169,6 +197,20 @@ h1.title.in span{transform:none;opacity:1}
   <button class="close" id="closeIdx">قفل الفهرس</button>
 </div>
 
+<div class="pg" id="pg">
+  <button class="pgx" id="pgx">✕</button>
+  <div class="pgimg"><img id="pgimg" src="" alt=""></div>
+  <div class="pgbody">
+    <div class="pgcat" id="pgcat"></div>
+    <h2 id="pgname"></h2>
+    <div class="pgprice" id="pgprice"></div>
+    <div class="pgrow"><b>المقاسات</b><div class="pgopts" id="pgsizes"></div></div>
+    <div class="pgrow"><b>الألوان</b><div class="pgopts" id="pgcolors"></div></div>
+    <p id="pgdesc"></p>
+    <a class="wa" id="pgwa" href="#"><span>اطلب القطعة دي على واتساب</span></a>
+  </div>
+</div>
+
 <script src="data-v2.js"></script>
 <script>
 (function(){
@@ -191,18 +233,25 @@ t.innerHTML=letters;
 setTimeout(function(){ t.classList.add('in'); },120);
 
 /* الصفحة الأولى */
-var lead=ALL.filter(function(p){return p.id==='3138';})[0]||ALL[0], m1=ALL[1], m2=ALL[2];
-var cats=[]; ALL.forEach(function(p){ if(p.category&&cats.indexOf(p.category)<0) cats.push(p.category); });
+var W_CATS=['فساتين','بالطو وترنش','نسائي'];
+function isW(p){ return /^fs-w/i.test(p.id)||W_CATS.indexOf(p.category)>=0; }
+var curG='m', curCat='*', POOL=[];
+function build(){
+ POOL=ALL.filter(function(p){ return isW(p)===(curG==='w'); });
+ var clean=POOL.filter(function(p){ return p.image!=='3135.jpg'; });
+ var lead=clean[0]||POOL[0]||ALL[0], m1=clean[1]||POOL[1]||POOL[0], m2=clean[2]||POOL[2]||POOL[0];
+ var cats=[]; POOL.forEach(function(p){ if(p.category&&cats.indexOf(p.category)<0) cats.push(p.category); });
+ if(curCat!=='*'&&cats.indexOf(curCat)<0) curCat='*';
 document.getElementById('front').innerHTML=
  '<section class="front">'
- +'<article class="lead"><div class="ph"><img src="'+lead.image+'" alt="'+lead.name+'">'
+ +'<article class="lead" data-id="'+lead.id+'"><div class="ph"><img src="'+lead.image+'" alt="'+lead.name+'">'
  +'<div class="circle">'+ar(lead.price)+'<small>ج.م كاش</small></div></div>'
  +'<h2>'+lead.name+'</h2><div class="p">'+((lead.sizes||[]).join(' · '))+' · '+((lead.colors||[]).join(' · '))+'</div></article>'
  +'<div class="col">'
- +'<article class="mini"><div class="ph"><img src="'+m1.image+'" alt=""></div><b>'+m1.name+'</b><span>'+pr(m1.price)+'</span></article>'
- +'<article class="mini"><div class="ph"><img src="'+m2.image+'" alt=""></div><b>'+m2.name+'</b><span>'+pr(m2.price)+'</span></article>'
+ +'<article class="mini" data-id="'+m1.id+'"><div class="ph"><img src="'+m1.image+'" alt=""></div><b>'+m1.name+'</b><span>'+pr(m1.price)+'</span></article>'
+ +'<article class="mini" data-id="'+m2.id+'"><div class="ph"><img src="'+m2.image+'" alt=""></div><b>'+m2.name+'</b><span>'+pr(m2.price)+'</span></article>'
  +'<div class="numbox"><h4>أرقام العدد</h4>'
- +'<div><span>قطع في الكتالوج</span><span>'+ar(ALL.length)+'</span></div>'
+ +'<div><span>قطع في الكتالوج</span><span>'+ar(POOL.length)+'</span></div>'
  +'<div><span>المقاسات</span><span>S → 4XL</span></div>'
  +'<div><span>الدفع</span><span>كاش عند الاستلام</span></div></div>'
  +'</div></section>';
@@ -210,11 +259,11 @@ document.getElementById('front').innerHTML=
 /* أقسام + جريد غير متساوي */
 var body='', n=1;
 cats.forEach(function(c,ci){
-  var items=ALL.filter(function(p){ return p.category===c; });
+  var items=POOL.filter(function(p){ return p.category===c; });
   body+='<section id="cat-'+ci+'"><div class="sechead"><h3>'+c+'</h3><div class="n">'+ar(items.length)+' قطعة</div></div><div class="grid">';
   items.forEach(function(p,i){
     var wide = (i%5===0);
-    body+='<article class="card'+(wide?' wide':'')+'"><div class="ph"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy"><span class="no">'+ar(n)+'</span></div>'
+    body+='<article class="card'+(wide?' wide':'')+'" data-id="'+p.id+'"><div class="ph"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy"><span class="no">'+ar(n)+'</span></div>'
      +'<div class="tx"><b>'+p.name+'</b><span class="pr">'+pr(p.price)+'</span></div>'
      +'<div class="meta">'+((p.sizes||[]).join(' · ')||'—')+'</div></article>';
     n++;
@@ -226,10 +275,15 @@ document.getElementById('body').innerHTML=body;
 /* الفهرس */
 var rows='<div class="row" data-jump="-1"><span>الصفحة الأولى</span><span class="dots"></span><span class="c">٠١</span></div>';
 cats.forEach(function(c,ci){
-  var cnt=ALL.filter(function(p){return p.category===c;}).length;
+  var cnt=POOL.filter(function(p){return p.category===c;}).length;
   rows+='<div class="row" data-jump="'+ci+'"><span>'+c+'</span><span class="dots"></span><span class="c">'+ar(ci+2)+' · '+ar(cnt)+'</span></div>';
 });
 document.getElementById('idxRows').innerHTML=rows;
+ var ch='<button class="chipx'+(curCat==='*'?' on':'')+'" data-c="*">الكل</button>';
+ cats.forEach(function(c){ ch+='<button class="chipx'+(curCat===c?' on':'')+'" data-c="'+c+'">'+c+'</button>'; });
+ document.getElementById('cchips').innerHTML=ch;
+}
+build();
 
 var overlay=document.getElementById('overlay');
 document.getElementById('openIdx').onclick=function(){ overlay.classList.add('on'); };
@@ -243,6 +297,53 @@ document.getElementById('idxRows').addEventListener('click',function(e){
 document.getElementById('barGo').onclick=function(){
   var el=document.getElementById('body'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
 };
+
+/* تابين + شيبس */
+document.querySelector('.gbar').addEventListener('click',function(e){
+  var b=e.target.closest('.gt'); if(!b) return;
+  curG=b.getAttribute('data-g'); curCat='*';
+  [].slice.call(this.querySelectorAll('.gt')).forEach(function(x){ x.classList.toggle('on',x===b); });
+  build(); window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('cchips').addEventListener('click',function(e){
+  var b=e.target.closest('.chipx'); if(!b) return;
+  curCat=b.getAttribute('data-c'); build();
+  var el=(curCat==='*')?document.getElementById('front'):document.getElementById('body');
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* صفحة المنتج */
+var pg=document.getElementById('pg'), pgP=null, pgSize='', pgColor='';
+function openPdp(p){
+  if(!p) return; pgP=p; pgSize=(p.sizes&&p.sizes[0])||'ون سايز'; pgColor=(p.colors&&p.colors[0])||'';
+  pgPaint(); pg.classList.add('on'); pg.scrollTop=0;
+}
+function pgPaint(){
+  var p=pgP; if(!p) return;
+  var img=(p.colorImages&&p.colorImages[pgColor]&&p.colorImages[pgColor][0])||p.image;
+  document.getElementById('pgimg').src=img;
+  document.getElementById('pgcat').textContent=p.category||'';
+  document.getElementById('pgname').textContent=p.name||'';
+  document.getElementById('pgprice').textContent=pr(p.price);
+  document.getElementById('pgdesc').textContent=p.desc||'';
+  document.getElementById('pgsizes').innerHTML=(p.sizes&&p.sizes.length?p.sizes:['ون سايز']).map(function(x){ return '<button class="pgo'+(x===pgSize?' on':'')+'" data-s="'+x+'">'+x+'</button>'; }).join('');
+  document.getElementById('pgcolors').innerHTML=(p.colors||[]).map(function(c){ return '<button class="pgo'+(c===pgColor?' on':'')+'" data-col="'+c+'">'+c+'</button>'; }).join('');
+  document.getElementById('pgwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('عايز أطلب: '+p.name+' — مقاس '+pgSize+(pgColor?' — لون '+pgColor:'')+' — '+pr(p.price));
+}
+document.getElementById('pgx').onclick=function(){ pg.classList.remove('on'); };
+document.getElementById('pgsizes').addEventListener('click',function(e){
+  var b=e.target.closest('[data-s]'); if(!b) return; pgSize=b.getAttribute('data-s');
+  [].slice.call(this.querySelectorAll('.pgo')).forEach(function(o){ o.classList.toggle('on',o===b); }); pgPaint();
+});
+document.getElementById('pgcolors').addEventListener('click',function(e){
+  var b=e.target.closest('[data-col]'); if(!b) return; pgColor=b.getAttribute('data-col');
+  [].slice.call(this.querySelectorAll('.pgo')).forEach(function(o){ o.classList.toggle('on',o===b); }); pgPaint();
+});
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-id]'); if(!c) return;
+  var id=c.getAttribute('data-id');
+  openPdp(ALL.filter(function(x){return x.id===id;})[0]);
+});
 
 /* كشف الكروت + إطار بيتحرك */
 var io=new IntersectionObserver(function(es){
