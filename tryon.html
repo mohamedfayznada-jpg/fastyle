@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>جرّب القطعة — Fastyle</title>
-<meta name="theme-color" content="#100C08">
+<meta name="theme-color" content="#FFF3E2">
 <link rel="icon" href="favicon.png" type="image/png">
 <style>
 @font-face{font-family:'Lemonada';font-style:normal;font-weight:300 700;font-display:swap;
@@ -12,11 +12,11 @@
 @font-face{font-family:'Lemonada';font-style:normal;font-weight:300 700;font-display:swap;
   src:url('lemonada-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 :root{
-  --gold:#E9C463; --gold-d:#C79A2E; --ink:#100C08; --cream:#F3E7D2;
+  --gold:#FF7A18; --gold-d:#E2620A; --ink:#FFF3E2; --cream:#2A2118;
   --pad:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#0B0806;color:var(--cream);
+html,body{margin:0;height:100%;overflow:hidden;background:#FFF7EC;color:var(--cream);
   font-family:'Lemonada',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:400}
 canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #ui:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
@@ -31,8 +31,8 @@ canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
   padding:7px 13px 7px 10px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .brand img{width:26px;height:26px;display:block}
 .brand span{display:flex;flex-direction:column;line-height:1.05;font-size:12.5px;color:var(--gold);font-weight:600}
-.brand em{font-style:normal;font-size:7.6px;letter-spacing:.16em;color:#9A8B72;font-weight:500}
-.back{font-size:11.5px;color:#CDBE9F;text-decoration:none;background:rgba(16,12,8,.62);
+.brand em{font-style:normal;font-size:7.6px;letter-spacing:.16em;color:#8A7A66;font-weight:500}
+.back{font-size:11.5px;color:#D8C9B4;text-decoration:none;background:rgba(16,12,8,.62);
   border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:9px 14px;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .pill{position:absolute;top:calc(64px + env(safe-area-inset-top));inset-inline-start:50%;transform:translateX(50%);
@@ -42,21 +42,21 @@ canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 .picks{position:absolute;right:12px;top:50%;transform:translateY(-50%);
   display:flex;flex-direction:column;gap:12px}
 .pick{width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.16);
-  background:#1A1510 center/cover no-repeat;position:relative;overflow:hidden;padding:0;cursor:pointer;
-  box-shadow:0 8px 20px rgba(0,0,0,.45);transition:border-color .2s,transform .2s}
+  background:#FFFFFF center/cover no-repeat;position:relative;overflow:hidden;padding:0;cursor:pointer;
+  box-shadow:0 8px 20px rgba(90,60,30,.14);transition:border-color .2s,transform .2s}
 .pick img{width:100%;height:100%;object-fit:cover;display:block}
 .pick:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.35))}
-.pick.on{border-color:var(--gold);transform:scale(1.06);box-shadow:0 0 0 3px rgba(233,196,99,.18),0 10px 24px rgba(0,0,0,.5)}
+.pick.on{border-color:var(--gold);transform:scale(1.06);box-shadow:0 0 0 3px rgba(233,196,99,.18),0 10px 24px rgba(90,60,30,.16)}
 .pick.on:before{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(233,196,99,.45)}
 .bottom{position:absolute;inset-inline:0;bottom:0;padding:12px var(--pad) calc(14px + env(safe-area-inset-bottom));
   display:flex;align-items:center;gap:12px;
-  background:linear-gradient(180deg,rgba(11,8,6,0),rgba(11,8,6,.82) 38%,rgba(11,8,6,.96))}
+  background:linear-gradient(180deg,rgba(255,247,236,0),rgba(11,8,6,.82) 38%,rgba(255,247,236,.96))}
 .price{display:flex;flex-direction:column;line-height:1.1;min-width:0}
 .price b{font-size:20px;color:var(--gold);font-weight:700}
-.price span{font-size:9.5px;color:#9A8B72;letter-spacing:.04em}
-.price i{font-style:normal;font-size:10px;color:#B9AA8E;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price span{font-size:9.5px;color:#8A7A66;letter-spacing:.04em}
+.price i{font-style:normal;font-size:10px;color:#A99A86;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sel{flex:1;border:0;border-radius:16px;padding:13px 18px;cursor:pointer;
-  background:linear-gradient(180deg,#F6DE9F,var(--gold));color:#150F03;font-family:inherit;
+  background:linear-gradient(180deg,#FFA24B,var(--gold));color:#3B1E00;font-family:inherit;
   font-weight:700;font-size:15px;line-height:1.1;box-shadow:0 10px 24px rgba(233,196,99,.22);
   display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s}
 .sel:active{transform:scale(.985)}
@@ -64,11 +64,11 @@ canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 .hint{position:absolute;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));text-align:center;
   font-size:10px;color:rgba(243,231,210,.5);transition:opacity .6s;pointer-events:none}
 .hint.gone{opacity:0}
-#load{position:fixed;inset:0;z-index:20;background:#0B0806;display:flex;align-items:center;justify-content:center;
+#load{position:fixed;inset:0;z-index:20;background:#FFF7EC;display:flex;align-items:center;justify-content:center;
   flex-direction:column;gap:14px;transition:opacity .5s}
 #load.gone{opacity:0;pointer-events:none}
 #load img{width:54px;opacity:.9}
-#load span{font-size:11px;color:#7E7361;letter-spacing:.14em}
+#load span{font-size:11px;color:#7A6A58;letter-spacing:.14em}
 @media(min-width:820px){
   .picks{right:5vw;gap:14px}
   .pick{width:74px;height:74px}
@@ -117,7 +117,7 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 } catch (e) {
-  document.getElementById('load').innerHTML = '<span>المتصفح مش بيشغّل العرض ٣د. <a href="v7.html" style="color:#E9C463">افتح المتجر</a></span>';
+  document.getElementById('load').innerHTML = '<span>المتصفح مش بيشغّل العرض ٣د. <a href="v7.html" style="color:#FF7A18">افتح المتجر</a></span>';
   throw e;
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -404,7 +404,7 @@ function dressLook(look, animate) {
   const c = document.createElement('canvas'); c.width = 128; c.height = 128;
   const g = c.getContext('2d');
   const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
-  gr.addColorStop(0, 'rgba(0,0,0,.6)'); gr.addColorStop(.5, 'rgba(0,0,0,.26)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  gr.addColorStop(0, 'rgba(90,60,30,.2)'); gr.addColorStop(.5, 'rgba(0,0,0,.26)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .82),
     new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, opacity: .6 }));
