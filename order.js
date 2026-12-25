@@ -22,8 +22,9 @@
   function subtotal() {
     return items.reduce(function (s, it) { return s + it.price * it.qty; }, 0);
   }
-  var ship = STORE.shipping;
-  var total = subtotal() + ship;
+  /* مفيش شحن ثابت: الشحن بيتحدد من المحافظة (جدول آنجزني)، ولو مش معروف يبقى «يتحدد عند التأكيد». */
+  var ship = null;
+  function totalNow() { return subtotal() + (ship || 0); }
 
   function emptyState(msg, link, linkText) {
     root.innerHTML = '<div class="panel" style="grid-column:1/-1"><div class="empty-state">' +
@@ -61,15 +62,16 @@
         '<div class="order-items">' + itemsHtml() + '</div>' +
         '<div style="margin-top:14px">' +
           '<div class="sum-row"><span>الإجمالي الفرعي (' + orderQtyText(items) + ' قطعة)</span><span>' + priceText(subtotal()) + '</span></div>' +
-          '<div class="sum-row"><span>الشحن لكل المحافظات</span><span>' + priceText(ship) + '</span></div>' +
-          '<div class="sum-row total"><span>الإجمالي</span><b>' + priceText(total) + '</b></div>' +
+          '<div class="sum-row"><span>الشحن</span><span id="shipVal">يتحدد حسب المحافظة</span></div>' +
+          '<div class="sum-row total"><span>الإجمالي</span><b id="totVal">' + priceText(subtotal()) + '</b></div>' +
+          '<div class="hint-line" id="shipHint" style="margin-top:8px">الشحن بيتحدد حسب المحافظة — اختار محافظتك وبيظهر هنا.</div>' +
         '</div>' +
       '</div>' +
       '<div class="panel" style="margin-top:12px">' +
         '<h2>الشحن والدفع</h2>' +
         '<ul class="note-list">' +
-          '<li><b>الدفع:</b> كاش عند الاستلام لمندوب التوصيل — مفيش دفع أونلاين ولا فيزا.</li>' +
-          '<li><b>الشحن:</b> ' + priceText(ship) + ' لكل المحافظات، بيتحسب فوق سعر القطعة.</li>' +
+          '<li><b>الدفع:</b> الدفع عند الاستلام — بتعاين الشحنة الأول. لو رفضت الاستلام، مصاريف الشحن بتتحسب عليك.</li>' +
+          '<li><b>الشحن:</b> بيتحدد حسب المحافظة من جدول آنجزني، وبيظهر هنا أول ما تختار المحافظة. مفيش شحن ثابت.</li>' +
           '<li><b>التوصيل:</b> من ٣ لـ٥ أيام عمل بعد تأكيد الطلب بالتليفون.</li>' +
           '<li><b>للاستفسار:</b> واتساب ' + STORE.whatsappDisplay + ' — للاستفسار بس، الطلب بيتم من الصفحة دي.</li>' +
         '</ul>' +
@@ -98,7 +100,7 @@
           '<textarea id="o-notes" name="notes" placeholder="مثال: كلمني قبل التوصيل"></textarea></div>' +
         '<div id="formError" class="notice" style="display:none;border-color:rgba(224,105,63,.55)"></div>' +
         '<button class="btn btn-gold btn-block" id="submitBtn" type="submit" style="margin-top:4px">أكد الطلب</button>' +
-        '<p class="hint-line" style="margin-top:10px;text-align:center">الدفع عند الاستلام · الإجمالي ' + priceText(total) + '<br>هنكلمك على رقمك لتأكيد الطلب قبل الشحن.</p>' +
+        '<p class="hint-line" style="margin-top:10px;text-align:center">الدفع عند الاستلام · بتعاين الشحنة الأول<br>الشحن بيتحدد حسب المحافظة · هنكلمك على رقمك لتأكيد الطلب قبل الشحن.</p>' +
       '</form>' +
     '</div>';
 
@@ -130,7 +132,18 @@
     freeWrap.style.display = areaSel.value === '__other__' ? '' : 'none';
   }
 
-  gov.addEventListener('change', fillAreas);
+  function refreshShip() {
+    ship = (typeof shipFor === 'function') ? shipFor(gov.value) : null;
+    var sv = document.getElementById('shipVal');
+    var tv = document.getElementById('totVal');
+    var hint = document.getElementById('shipHint');
+    if (sv) sv.textContent = ship === null ? 'يتحدد عند التأكيد' : priceText(ship);
+    if (tv) tv.textContent = priceText(totalNow());
+    if (hint) hint.textContent = !gov.value
+      ? 'الشحن بيتحدد حسب المحافظة — اختار محافظتك وبيظهر هنا.'
+      : (ship === null ? 'الشحن للمحافظة دي بيتحدد عند التأكيد معانا على التليفون.' : 'الشحن حسب المحافظة: ' + priceText(ship) + '.');
+  }
+  gov.addEventListener('change', function () { fillAreas(); refreshShip(); });
   areaSel.addEventListener('change', toggleFree);
   fillAreas();
 
@@ -228,8 +241,8 @@
           '<span>وقت الطلب</span><b>' + fmtDate(o.created_at) + '</b>' +
           '<span>طريقة الدفع</span><b>الدفع عند الاستلام (كاش)</b>' +
           '<span>الإجمالي الفرعي</span><b>' + priceText(o.subtotal) + '</b>' +
-          '<span>الشحن</span><b>' + priceText(o.shipping) + '</b>' +
-          '<span>الإجمالي</span><b style="color:var(--gold)">' + priceText(o.total) + '</b>' +
+          '<span>الشحن</span><b>' + (o.shipping == null ? 'يتحدد عند التأكيد' : priceText(o.shipping)) + '</b>' +
+          '<span>الإجمالي</span><b style="color:var(--gold)">' + priceText(o.total) + (o.shipping == null ? ' + الشحن' : '') + '</b>' +
           '<span>التوصيل</span><b>من ٣ لـ٥ أيام عمل</b>' +
         '</div>' +
         '<div class="order-box">' + lines.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>' +
@@ -238,7 +251,7 @@
           '<a class="btn btn-gold" href="track.html">تتبع الطلب</a>' +
           '<a class="btn btn-ghost" href="' + orderInquiryLink(o.order_no) + '" target="_blank" rel="noopener">استفسار على واتساب</a>' +
         '</div>' +
-        '<p class="hint-line" style="margin-top:12px">الدفع عند الاستلام · الشحن ' + priceText(o.shipping) + ' · الإجمالي ' + priceText(o.total) + '</p>' +
+        '<p class="hint-line" style="margin-top:12px">الدفع عند الاستلام — بتعاين الشحنة الأول. لو رفضت الاستلام، مصاريف الشحن بتتحسب عليك.<br>الشحن ' + (o.shipping == null ? 'يتحدد عند التأكيد' : priceText(o.shipping)) + ' · الإجمالي ' + priceText(o.total) + (o.shipping == null ? ' + الشحن' : '') + '</p>' +
       '</div></div>' +
       '<div class="panel" style="margin-top:12px"><div class="empty-state" style="padding:8px">' +
         '<a class="btn btn-ghost" href="index.html">اتفرج على منتجات تانية</a>' +
