@@ -37,7 +37,6 @@
     var sub = cartSubtotal();
     summaryEl.innerHTML =
       '<div class="row"><span>الإجمالي الفرعي</span><span>' + priceText(sub) + '</span></div>' +
-      '<div class="row"><span>إجمالي المنتجات</span><span>' + priceText(sub) + '</span></div>' +
       '<div class="row"><span>الشحن</span><span>يتحدد حسب المحافظة</span></div>' +
       '<div class="row total"><span>الإجمالي قبل الشحن</span><b>' + priceText(sub) + '</b></div>' +
       '<div class="hint-line" style="margin-top:8px">الشحن بيتحدد حسب المحافظة، وبيظهر في صفحة الطلب بعد ما تختارها.</div>' +
