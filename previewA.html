@@ -24,7 +24,8 @@ a{text-decoration:none;color:inherit}
 .marq span{font-size:11px;font-weight:700;color:#3B1E00;letter-spacing:.3px}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .top{position:absolute;top:40px;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 14px;transition:opacity .3s,transform .3s}
-.top.hide{opacity:0;transform:translateY(-12px)}
+.top .brand-chip{transition:opacity .3s,transform .3s}
+.top.hide .brand-chip{opacity:0;transform:translateY(-12px)}
 .brand-chip{background:rgba(255,255,255,.9);border-radius:999px;padding:7px 12px;box-shadow:0 6px 18px rgba(180,110,40,.16)}
 .brand-chip img{height:20px;width:auto;display:block}
 .price-chip{background:linear-gradient(180deg,#FFB055,var(--orange) 60%,var(--orange2));color:#3B1E00;font-weight:700;font-size:15px;border-radius:999px;padding:9px 15px;box-shadow:0 8px 20px rgba(226,98,10,.28)}
