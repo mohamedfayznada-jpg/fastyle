@@ -48,8 +48,9 @@ a{text-decoration:none;color:inherit}
 .intro p{font-size:13px;line-height:2;color:var(--ink2);margin:0}
 .intro .cue{margin-top:16px;font-size:11.5px;color:var(--ink2);opacity:.8}
 /* فيديو الورشة */
-.vidwrap{position:relative;z-index:3;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.vidwrap video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block;background:var(--cream2)}
+.vidwrap{position:relative;z-index:3;padding:0 14px;display:grid;grid-template-columns:1fr;gap:10px}
+.vidwrap video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;background:var(--cream2)}
+.vidwrap video:last-child{aspect-ratio:16/9}
 .vidcap{position:relative;z-index:3;padding:12px 18px 0;font-size:12px;color:var(--ink2);text-align:center}
 /* بار سفلي ثابت */
 .bar{position:fixed;bottom:0;left:0;right:0;z-index:10;height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 12px;background:rgba(255,247,236,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(42,33,24,.1)}
@@ -96,7 +97,7 @@ a{text-decoration:none;color:inherit}
     +'<div class="cue">اسحب لفوق وشوف القطع ↓</div>'
     +'</div></section>';
 
-  html+='<section class="slide mid"><div class="vidwrap">'
+  html+='<section class="slide mid"><div style="position:relative;z-index:3;padding:0 18px 10px;font-size:11.5px;font-weight:700;color:var(--orange2)">من الورشة · فيديو حقيقي</div><div class="vidwrap">'
     +'<video src="3135-bts1.mp4" muted loop playsinline autoplay preload="metadata"></video>'
     +'<video src="3135-bts2.mp4" muted loop playsinline autoplay preload="metadata"></video>'
     +'</div><div class="vidcap">من الورشة — بنكوي وبنغلّف طلبك</div></section>';
