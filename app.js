@@ -36,7 +36,7 @@ function cartSubtotal() {
 }
 
 function cartTotal() {
-  return getCart().length ? cartSubtotal() + STORE.shipping : 0;
+  return getCart().length ? cartSubtotal() : 0;
 }
 
 function updateCartCount() {
@@ -118,7 +118,8 @@ function orderText(order) {
     lines.push((i + 1) + ') ' + itemLine(it) + ' — ' + it.qty + ' × ' + money(it.price) + ' = ' + money(it.price * it.qty) + ' ' + STORE.currency);
   });
   lines.push('');
-  lines.push('الشحن: ' + money(STORE.shipping) + ' ' + STORE.currency);
+  if (order.shipping != null) lines.push('الشحن: ' + money(order.shipping) + ' ' + STORE.currency);
+  else lines.push('الشحن: يتحدد حسب المحافظة عند التأكيد');
   lines.push('الإجمالي: ' + money(order.total) + ' ' + STORE.currency + ' (الدفع عند الاستلام)');
   if (order.ref) lines.push('رقم الطلب: ' + order.ref);
   return lines.join('\n');
