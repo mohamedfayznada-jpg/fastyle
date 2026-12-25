@@ -73,9 +73,11 @@ a{text-decoration:none;color:inherit}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.7,.3,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .marq div{animation:none}
-  .reveal{opacity:1!important;transform:none!important;transition:none!important}
-  *{transition:none!important}
+  .marq div{animation-duration:120s}
+  .reveal{transform:none;transition:opacity .35s linear}
+  .reveal.in{opacity:1}
+  .rail,.railx{scroll-behavior:auto}
+  *{transition-duration:.16s}
 }
 </style>
 </head>
@@ -165,14 +167,14 @@ a{text-decoration:none;color:inherit}
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
   [].slice.call(document.querySelectorAll('.reveal')).forEach(function(el,i){
-    el.style.transitionDelay=(i%3)*70+'ms'; io.observe(el);
+    el.style.transitionDelay=(window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:(i%3)*70)+'ms'; io.observe(el);
   });
 
   // عداد
   var cnt=document.getElementById('cnt'), done=false;
   var cio=new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting && !done){ done=true; var t0=null;
-      function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/1200);
+      function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/(window.matchMedia('(prefers-reduced-motion: reduce)').matches?350:1200));
         cnt.textContent=ar(Math.round(all.length*(1-Math.pow(1-k,3))));
         if(k<1) requestAnimationFrame(step); }
       requestAnimationFrame(step); } });
