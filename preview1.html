@@ -117,6 +117,8 @@ h1.title.in span{transform:none;opacity:1}
 .pg p{font-size:12.5px;line-height:1.9;color:var(--ink2);margin-top:12px;white-space:pre-line}
 .pg .wa{margin-top:16px}
 
+.tst{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:999px;opacity:0;transition:opacity .25s,transform .25s;z-index:70;pointer-events:none}
+.tst.on{opacity:1;transform:translateX(-50%) translateY(0)}
 /* كولوفون */
 .colo{margin:26px 0 80px;border-top:2px solid var(--ink);padding-top:10px}
 .colo h5{font-size:16px;font-weight:700;margin-bottom:6px}
@@ -181,13 +183,14 @@ h1.title.in span{transform:none;opacity:1}
   <footer class="colo">
     <h5>فاستايل — مطبعة الملابس</h5>
     <p>كتالوج أونلاين بيشتغل من غير ما تسيب مكانك. كل قطعة مكتوب عليها مقاساتها وألوانها وسعرها، والدفع كاش وقت الاستلام بعد ما تعاين الطرد بنفسك.</p>
-    <a class="wa" id="waLink" href="#">اطلب على واتساب</a>
+    <a class="wa" id="waLink" href="index.html">اعمل أوردر</a>
   </footer>
 </div>
 
 <div class="bar">
   <span class="t" id="barT">٦٤ قطعة · S→4XL</span>
-  <button class="go" id="barGo">شوف الكتالوج</button>
+  <a class="go" id="barCart" href="index.html">السلة <b id="barN">٠</b></a>
+  <button class="go" id="barGo" style="background:var(--ink)">شوف الكتالوج</button>
 </div>
 
 <div class="overlay" id="overlay">
@@ -207,7 +210,8 @@ h1.title.in span{transform:none;opacity:1}
     <div class="pgrow"><b>المقاسات</b><div class="pgopts" id="pgsizes"></div></div>
     <div class="pgrow"><b>الألوان</b><div class="pgopts" id="pgcolors"></div></div>
     <p id="pgdesc"></p>
-    <a class="wa" id="pgwa" href="#"><span>اطلب القطعة دي على واتساب</span></a>
+    <button class="wa" id="pgadd">ضيف للسلة</button>
+    <a class="wa" id="pgwa" href="index.html" style="background:var(--ink);margin-top:8px">السلة وكمّل الطلب</a>
   </div>
 </div>
 
@@ -219,7 +223,25 @@ function ar(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤
 function pr(p){ return ar(p)+' ج.م'; }
 var ALL=(typeof PRODUCTS!=='undefined')?PRODUCTS.slice():[];
 var WA=(typeof STORE!=='undefined'&&STORE.whatsapp)?STORE.whatsapp:'201102057395';
-document.getElementById('waLink').href='https://wa.me/'+WA+'?text='+encodeURIComponent('عايز أطلب من Fastyle');
+document.getElementById('waLink').href='index.html';
+
+/* السلة — نفس سلة المتجر (localStorage fastyle_cart_v1) */
+var CKEY='fastyle_cart_v1';
+function cartGet(){ try{ var a=JSON.parse(localStorage.getItem(CKEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function cartPaint(){ var n=cartGet().reduce(function(s,i){return s+(Number(i.qty)||0);},0);
+  var el=document.getElementById('barN'); if(el) el.textContent=ar(n); }
+function cartAdd(p,size,color){
+  var items=cartGet(), key=p.id+'|'+size+'|'+color;
+  var hit=items.filter(function(i){return i.key===key;})[0];
+  if(hit) hit.qty=Math.min(99,(Number(hit.qty)||0)+1);
+  else items.push({key:key,id:p.id,name:p.name,price:p.price,size:size,color:color,image:p.image,qty:1});
+  try{ localStorage.setItem(CKEY,JSON.stringify(items)); }catch(e){}
+  cartPaint(); toastBox('اتضافت للسلة ✓');
+}
+function toastBox(t){ var el=document.getElementById('tst');
+  if(!el){ el=document.createElement('div'); el.id='tst'; document.body.appendChild(el); }
+  el.textContent=t; el.className='tst on'; clearTimeout(el._t); el._t=setTimeout(function(){ el.className='tst'; },1800); }
+cartPaint();
 
 /* شريط الأسعار */
 var run='';
@@ -328,9 +350,10 @@ function pgPaint(){
   document.getElementById('pgdesc').textContent=p.desc||'';
   document.getElementById('pgsizes').innerHTML=(p.sizes&&p.sizes.length?p.sizes:['ون سايز']).map(function(x){ return '<button class="pgo'+(x===pgSize?' on':'')+'" data-s="'+x+'">'+x+'</button>'; }).join('');
   document.getElementById('pgcolors').innerHTML=(p.colors||[]).map(function(c){ return '<button class="pgo'+(c===pgColor?' on':'')+'" data-col="'+c+'">'+c+'</button>'; }).join('');
-  document.getElementById('pgwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('عايز أطلب: '+p.name+' — مقاس '+pgSize+(pgColor?' — لون '+pgColor:'')+' — '+pr(p.price));
+
 }
 document.getElementById('pgx').onclick=function(){ pg.classList.remove('on'); };
+document.getElementById('pgadd').onclick=function(){ if(pgP) cartAdd(pgP,pgSize,pgColor); };
 document.getElementById('pgsizes').addEventListener('click',function(e){
   var b=e.target.closest('[data-s]'); if(!b) return; pgSize=b.getAttribute('data-s');
   [].slice.call(this.querySelectorAll('.pgo')).forEach(function(o){ o.classList.toggle('on',o===b); }); pgPaint();
