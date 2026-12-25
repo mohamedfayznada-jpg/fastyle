@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فاستايل — العدد ٧</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF3E6; --cream2:#F4E8D6; --ink:#2A211B; --orange:#DA5218; --gold:#A97C2C;
+  --rule:rgba(42,33,27,.20); --rule2:rgba(42,33,27,.42);
+  --pad:17px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:'Amiri',serif;font-size:16px;line-height:1.62;
+  overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* ===== paper + print marks ===== */
+.paper{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.30'/></svg>")}
+.marks i{position:fixed;width:13px;height:13px;z-index:61;pointer-events:none;opacity:.5}
+.marks i::before,.marks i::after{content:"";position:absolute;background:var(--ink)}
+.marks i::before{width:13px;height:1px;top:6px}
+.marks i::after{height:13px;width:1px;right:6px}
+.marks i:nth-child(1){top:7px;right:7px}
+.marks i:nth-child(2){top:7px;left:7px}
+.marks i:nth-child(3){bottom:7px;right:7px}
+.marks i:nth-child(4){bottom:7px;left:7px}
+
+/* ===== masthead ===== */
+.mast{padding:20px var(--pad) 0}
+.mast .row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.mast .l{font-family:'Bodoni Moda',serif;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;line-height:1.9}
+.mast .l b{display:block;font-weight:400;letter-spacing:.34em}
+.mast .brand{height:31px;width:auto;opacity:.94}
+.hair{height:1px;background:var(--rule2);margin:11px 0}
+.hair.thin{background:var(--rule);margin:7px 0}
+.mast .kicker{display:flex;justify-content:space-between;font-family:'Bodoni Moda',serif;font-size:9px;
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(42,33,27,.72)}
+
+/* ===== cover ===== */
+.cover{position:relative;padding-top:8px}
+.cover .word{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:24.5vw;line-height:.92;letter-spacing:-.01em;
+  padding:0 2px 0 0;margin:0;position:relative;z-index:3;color:var(--ink)}
+.cover .word span{display:block;color:var(--orange);margin-top:-.42em;margin-right:.30em;font-size:.70em}
+.cover .shot{position:relative;z-index:1;margin:-52px -40px 0 26px}
+.cover .shot img{width:100%;height:auto}
+.cover .shot .reg{position:absolute;left:-9px;top:22px;font-family:'Bodoni Moda',serif;font-size:9px;letter-spacing:.18em;
+  transform:rotate(-90deg);transform-origin:left top;color:rgba(42,33,27,.55)}
+.cover .col{margin:16px 0 0 40%;position:relative;z-index:3}
+.cover .col p{font-size:15px;line-height:1.75;margin:0;text-align:justify;text-justify:inter-word}
+.cover .col p::first-letter{font-family:'Aref Ruqaa',serif;font-size:2.6em;float:right;line-height:.8;
+  padding:6px 0 0 7px;color:var(--orange)}
+.cover .note{margin:20px 34% 0 var(--pad);padding-top:9px;border-top:1px solid var(--rule2)}
+.cover .note .nl{font-family:'Bodoni Moda',serif;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--orange);display:block;margin-bottom:4px}
+.cover .note p{font-size:12.5px;line-height:1.7;margin:0;color:rgba(42,33,27,.8)}
+.pull{margin:34px var(--pad) 4px;padding:16px 0 14px;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);
+  font-family:'Aref Ruqaa',serif;font-size:25px;line-height:1.35;position:relative;text-align:center;color:var(--ink)}
+.pull .lbl{display:block;font-family:'Bodoni Moda',serif;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:8px}
+.cover .cue{margin:22px var(--pad) 0;display:flex;align-items:center;gap:9px;font-family:'Bodoni Moda',serif;
+  font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(42,33,27,.6)}
+.cover .cue svg{width:34px;height:9px;overflow:visible}
+
+/* ===== index / chapters ===== */
+.chapters{margin:26px var(--pad) 0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);
+  padding:9px 0;display:flex;gap:0}
+.chapters button{flex:1;font-family:'Amiri',serif;font-size:19px;color:rgba(42,33,27,.4);text-align:center;
+  position:relative;transition:color .2s}
+.chapters button.on{color:var(--ink)}
+.chapters button.on::after{content:"";position:absolute;left:22%;right:22%;bottom:-10px;height:2px;background:var(--orange)}
+.idx{margin:0 var(--pad);padding:11px 0 0;display:flex;flex-wrap:wrap;gap:0 0}
+.idx button{font-family:'Amiri',serif;font-size:14.5px;color:rgba(42,33,27,.62);padding:2px 0;display:flex;
+  align-items:baseline;gap:5px}
+.idx button+button::before{content:"·";padding:0 8px;color:rgba(42,33,27,.35)}
+.idx button.on{color:var(--orange)}
+.idx .n{font-family:'Bodoni Moda',serif;font-size:9px;letter-spacing:.06em;vertical-align:super;opacity:.7}
+
+/* ===== plates (editorial product layout) ===== */
+#plates{padding:0 var(--pad)}
+.plate{margin:34px 0 0;position:relative}
+.plate .no{font-family:'Bodoni Moda',serif;font-style:italic;font-size:11px;letter-spacing:.16em;color:var(--orange);
+  display:block;margin-bottom:5px}
+.plate .head{font-family:'Aref Ruqaa',serif;font-size:33px;line-height:1.06;margin:0;letter-spacing:-.01em}
+.plate .head em{font-style:normal;color:var(--orange)}
+.plate .sub{font-family:'Bodoni Moda',serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(42,33,27,.55);margin-top:5px}
+
+/* A: big plate, image bleeds left */
+.plate.a .frame{margin:9px -17px 0 22px;position:relative}
+.plate.a .frame img{width:100%}
+.plate.a .cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:7px 0 0 22px;
+  border-top:1px solid var(--rule);padding-top:6px}
+.plate.a .cap .t{font-size:13.5px;line-height:1.4;max-width:62%}
+.plate.a .price{font-family:'Bodoni Moda',serif;font-size:15px;letter-spacing:.02em;white-space:nowrap}
+.plate.a .price small{font-family:'Amiri',serif;font-size:11px;letter-spacing:0;color:rgba(42,33,27,.6)}
+
+/* B: wide + narrow two-column spread */
+.plate.b{display:grid;grid-template-columns:38% 1fr;gap:0;align-items:start;margin-top:30px}
+.plate.b .frame{grid-column:2;position:relative;margin-left:-17px}
+.plate.b .frame img{width:100%}
+.plate.b .side{grid-column:1;padding:2px 0 0 12px;border-left:1px solid var(--rule);margin-left:12px}
+.plate.b .side .name{font-family:'Aref Ruqaa',serif;font-size:21px;line-height:1.2;margin:0 0 6px}
+.plate.b .side .meta{font-size:12.5px;line-height:1.65;color:rgba(42,33,27,.7)}
+.plate.b .side .price{font-family:'Bodoni Moda',serif;font-size:14px;margin-top:9px;padding-top:7px;
+  border-top:1px solid var(--rule)}
+
+/* C: narrow pair, captions below, uneven widths */
+.plate.c{display:grid;grid-template-columns:56% 1fr;gap:10px;align-items:start;margin-top:34px}
+.plate.c figure{margin:0}
+.plate.c figure img{width:100%}
+.plate.c figure:last-child{margin-top:46px;margin-bottom:6px}
+.plate.c figcaption{font-size:12.5px;line-height:1.45;margin-top:6px;border-top:1px solid var(--rule);padding-top:5px}
+.plate.c figcaption b{font-weight:400;font-family:'Aref Ruqaa',serif;font-size:14.5px;display:block}
+.plate.c figcaption i{font-family:'Bodoni Moda',serif;font-style:normal;font-size:12px;display:block;margin-top:2px}
+
+/* section break */
+.break{margin:40px var(--pad) 0;display:flex;align-items:center;gap:12px}
+.break .num{font-family:'Bodoni Moda',serif;font-size:44px;line-height:.8;color:var(--orange);font-style:italic}
+.break .txt{font-family:'Aref Ruqaa',serif;font-size:19px;line-height:1.2;flex:1}
+.break .line{height:1px;background:var(--rule2);flex:0 0 22px}
+
+/* ===== colophon ===== */
+.colo{margin:52px 0 0;padding:26px var(--pad) 96px;background:var(--cream2);border-top:1px solid var(--rule2)}
+.colo .fl{height:104px;width:auto;margin:0 auto 14px;display:block}
+.colo p{font-size:13px;line-height:1.8;text-align:center;margin:0;color:rgba(42,33,27,.75)}
+.colo .tiny{font-family:'Bodoni Moda',serif;font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;
+  margin-top:14px;color:rgba(42,33,27,.5)}
+
+/* ===== cart bar ===== */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--cream);border-top:1px solid var(--rule2);
+  padding:9px var(--pad) calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .left{display:flex;align-items:baseline;gap:7px;font-size:14px}
+.bar .left b{font-family:'Bodoni Moda',serif;font-size:15px}
+.bar .go{background:var(--orange);color:#fff;padding:9px 18px;font-size:14px;letter-spacing:.02em}
+.bar .go:disabled{opacity:.4}
+
+/* ===== product sheet ===== */
+.veil{position:fixed;inset:0;background:rgba(42,33,27,.42);opacity:0;pointer-events:none;transition:opacity .28s;z-index:70}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset:0;z-index:71;background:var(--cream);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  transform:translateY(100%);transition:transform .36s cubic-bezier(.2,.7,.2,1);padding-bottom:80px}
+.sheet.on{transform:none}
+.sheet .top{position:sticky;top:0;background:var(--cream);z-index:2;display:flex;justify-content:space-between;
+  align-items:center;padding:12px var(--pad);border-bottom:1px solid var(--rule)}
+.sheet .top .cl{font-family:'Bodoni Moda',serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.sheet .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  gap:6px;margin:0;padding:0 0 0 0;scrollbar-width:none}
+.sheet .gal::-webkit-scrollbar{display:none}
+.sheet .gal figure{margin:0;flex:0 0 88%;scroll-snap-align:start;background:var(--cream2)}
+.sheet .gal figure:first-child{flex-basis:100%}
+.sheet .gal img{width:100%;height:auto;display:block}
+.sheet .gal .cap{font-family:'Bodoni Moda',serif;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(42,33,27,.5);padding:6px 10px 8px}
+.sheet .body{padding:16px var(--pad) 0}
+.sheet .k{font-family:'Bodoni Moda',serif;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange)}
+.sheet h2{font-family:'Aref Ruqaa',serif;font-size:31px;line-height:1.08;margin:5px 0 0}
+.sheet .p{font-family:'Bodoni Moda',serif;font-size:22px;margin:10px 0 0;padding-bottom:12px;border-bottom:1px solid var(--rule2)}
+.sheet .p small{font-family:'Amiri',serif;font-size:12px;color:rgba(42,33,27,.6);margin-right:6px}
+.spec{margin:14px 0 0;border-top:1px solid var(--rule)}
+.spec .r{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px;align-items:flex-start}
+.spec .r .opts{flex:1;min-width:0;justify-content:flex-start}
+.spec .r span:first-child{flex:0 0 74px;font-family:'Bodoni Moda',serif;font-size:9.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(42,33,27,.55);padding-top:4px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{border:1px solid var(--rule2);padding:5px 11px;font-size:13px;line-height:1.3}
+.opts button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.opts button:disabled{opacity:.32;text-decoration:line-through}
+.sheet .desc{font-size:15px;line-height:1.8;margin:16px 0 0;text-align:justify;white-space:pre-line}
+.sheet .add{margin:20px var(--pad) 0;display:flex;flex-direction:column;gap:9px}
+.sheet .add .b1{background:var(--orange);color:#fff;padding:15px;font-size:16.5px;text-align:center}
+.sheet .add .b2{border:1px solid var(--ink);padding:13px;font-size:14.5px;text-align:center}
+.sheet .add .note{font-size:12px;color:rgba(42,33,27,.6);text-align:center;margin-top:2px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="paper"></div>
+<div class="marks"><i></i><i></i><i></i><i></i></div>
+
+<header class="mast">
+  <div class="row">
+    <div class="l"><b>FASTYLE</b>CLOTHING · CAIRO</div>
+    <img class="brand" src="logo-head.png" alt="FASTYLE">
+  </div>
+  <div class="hair"></div>
+  <div class="kicker"><span>العدد السابع · شتاء ٢٠٢٦</span><span>الدفع عند الاستلام</span></div>
+  <div class="hair thin"></div>
+</header>
+
+<section class="cover">
+  <h1 class="word">فاستايل<span>شتاء</span></h1>
+  <div class="shot">
+    <span class="reg">PLATE 01 · FASTYLE</span>
+    <img id="coverImg" src="" alt="">
+  </div>
+  <div class="col">
+    <p id="coverCopy">ملابس بتتفصّل على مقاس اليوم: ترنجات وبنطلونات وقمصان، أسعار مكتوبة، ومقاسات من S لـ4XL. تتفرّج، تختار، وتطلب — والدفع عند الاستلام بعد ما تعاين الطرد بإيدك.</p>
+  </div>
+  <div class="note">
+    <span class="nl">من المحرّر</span>
+    <p>العدد ده مش كتالوج: كل قطعة ليها لوحة ورقم، والسعر مكتوب جانبها بالجنيه. اختار بالعين، ودوس على أي صورة تشوف المقاسات والألوان كلها.</p>
+  </div>
+  <div class="cue">
+    <svg viewBox="0 0 34 9" fill="none"><path d="M34 4.5H1M1 4.5l5-3.4M1 4.5l5 3.4" stroke="#2A211B" stroke-width=".9" stroke-linecap="round"/></svg>
+    <span>اقلب الصفحة</span>
+  </div>
+</section>
+
+<nav class="chapters" id="chapters">
+  <button data-g="m" class="on">رجالي</button>
+  <button data-g="w">حريمي</button>
+</nav>
+<div class="idx" id="idx"></div>
+
+<blockquote class="pull">
+  <span class="lbl">من العدد</span>
+  مقاسك موجود، والسعر مكتوب،<br>والدفع بعد ما تعاين.
+</blockquote>
+
+<main id="plates"></main>
+
+<footer class="colo">
+  <img class="fl" src="logo-full.png" alt="FASTYLE — CLOTHING BRAND — EST. 2024">
+  <p>فاستايل · ملابس رجالي وحريمي<br>توصيل لكل المحافظات · الدفع عند الاستلام بعد معاينة الطرد</p>
+  <div class="tiny">EST. 2024 · CAIRO · ISSUE 07</div>
+</footer>
+
+<div class="bar">
+  <div class="left"><span>السلة</span><b id="cartN">٠</b><span id="cartSum"></span></div>
+  <button class="go" id="goCart">كمّل الطلب</button>
+</div>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet">
+  <div class="top"><span class="k" id="shK">قطعة</span><button class="cl" id="shClose">إقفال</button></div>
+  <div id="shBody"></div>
+</div>
+
+<script src="data-v2.js"></script>
+<script>
+(function(){
+  var CART_KEY='fastyle_cart_v1', CUR='ج.م';
+  var WOMEN_CATS=['فساتين','بالطو وترنش','نسائي'];
+  var ALL=(typeof PRODUCTS!=='undefined'?PRODUCTS:[]);
+  function isW(p){return WOMEN_CATS.indexOf(p.category)>-1}
+  var state={g:'m',cat:'الكل'};
+  function num(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+  function money(n){return num(n)+' '+CUR}
+
+  /* ---- cover ---- */
+  var cv=ALL.filter(function(p){return p.id!=='3135'&&p.image})[1]||ALL[0];
+  document.getElementById('coverImg').src=cv.image;
+
+  /* ---- chapters + index ---- */
+  function pool(){return ALL.filter(function(p){return state.g==='w'?isW(p):!isW(p)})}
+  function cats(){var s=[];pool().forEach(function(p){if(s.indexOf(p.category)<0)s.push(p.category)});return s}
+  function renderIdx(){
+    var el=document.getElementById('idx'),c=cats(),h='';
+    h+='<button data-c="الكل" class="'+(state.cat==='الكل'?'on':'')+'">الكل <span class="n">'+num(pool().length)+'</span></button>';
+    c.forEach(function(k){
+      var n=pool().filter(function(p){return p.category===k}).length;
+      h+='<button data-c="'+k+'" class="'+(state.cat===k?'on':'')+'">'+k+' <span class="n">'+num(n)+'</span></button>';
+    });
+    el.innerHTML=h;
+    [].forEach.call(el.querySelectorAll('button'),function(b){b.onclick=function(){state.cat=b.dataset.c;renderIdx();render()}});
+  }
+
+  /* ---- plates ---- */
+  function order(){
+    var list=pool().filter(function(p){return state.cat==='الكل'||p.category===state.cat});
+    var big=list.filter(function(p){return p.id!=='3135'}), small=list.filter(function(p){return p.id==='3135'});
+    return big.concat(small);
+  }
+  function nameHead(p){
+    var w=p.name.split(' ');
+    if(w.length===2) return w[0]+' <em>'+w[1]+'</em>';
+    if(w.length===3) return w.slice(0,2).join(' ')+' <em>'+w[2]+'</em>';
+    return p.name;
+  }
+  function render(){
+    var list=order(),h='',i=0,k=0;
+    while(i<list.length){
+      var p=list[i];
+      if(k%3===0){
+        h+='<article class="plate a" data-id="'+p.id+'">'
+         + '<span class="no">لوحة '+num(k+1)+'</span>'
+         + '<h2 class="head">'+nameHead(p)+'</h2>'
+         + '<div class="sub">'+p.category+' · '+p.sizes.join(' · ')+'</div>'
+         + '<div class="frame"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'"></div>'
+         + '<div class="cap"><div class="t">'+p.colors.slice(0,3).join(' / ')+'</div>'
+         + '<div class="price">'+money(p.price)+' <small>كاش</small></div></div>'
+         + '</article>';
+        i++;
+      } else if(k%3===1){
+        h+='<article class="plate b" data-id="'+p.id+'">'
+         + '<div class="frame"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'"></div>'
+         + '<div class="side"><span class="no">لوحة '+num(k+1)+'</span>'
+         + '<h3 class="name">'+p.name+'</h3>'
+         + '<div class="meta">'+p.category+'<br>'+p.sizes.join(' · ')+'<br>'+p.colors.slice(0,3).join(' / ')+'</div>'
+         + '<div class="price">'+money(p.price)+'</div></div></article>';
+        i++;
+      } else {
+        var q=list[i+1];
+        h+='<article class="plate c">'
+         + '<figure data-id="'+p.id+'"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'">'
+         + '<figcaption><b>'+p.name+'</b><i>'+money(p.price)+'</i></figcaption></figure>';
+        if(q){
+          h+='<figure data-id="'+q.id+'"><img loading="lazy" src="'+q.image+'" alt="'+q.name+'">'
+           + '<figcaption><b>'+q.name+'</b><i>'+money(q.price)+'</i></figcaption></figure>';
+          i+=2;
+        } else { i++; }
+        h+='</article>';
+      }
+      k++;
+      if(k===3){
+        h+='<div class="break"><span class="num">٠٢</span><span class="line"></span><span class="txt">'+state.cat+' — بقية العدد</span></div>';
+      }
+    }
+    document.getElementById('plates').innerHTML=h;
+    [].forEach.call(document.querySelectorAll('[data-id]'),function(el){
+      el.addEventListener('click',function(){open(el.dataset.id)});
+    });
+  }
+
+  /* ---- cart ---- */
+  function cart(){try{return JSON.parse(localStorage.getItem(CART_KEY)||'[]')}catch(e){return []}}
+  function save(c){localStorage.setItem(CART_KEY,JSON.stringify(c));badge()}
+  function badge(){
+    var c=cart(),n=0,s=0;
+    c.forEach(function(it){n+=(it.qty||1);s+=(it.price||0)*(it.qty||1)});
+    document.getElementById('cartN').textContent=num(n);
+    document.getElementById('cartSum').textContent=n?('· '+money(s)):'';
+  }
+  function add(p,size,color,img){
+    var c=cart(),key=p.id+'|'+size+'|'+color,hit=null;
+    c.forEach(function(it){if(it.key===key)hit=it});
+    if(hit) hit.qty=(hit.qty||1)+1;
+    else c.push({key:key,id:p.id,name:p.name,price:p.price,size:size,color:color,image:img,qty:1});
+    save(c);
+  }
+
+  /* ---- product sheet ---- */
+  var sh=document.getElementById('sheet'),veil=document.getElementById('veil');
+  function open(id){
+    var p=ALL.filter(function(x){return x.id===id})[0]; if(!p) return;
+    var gal=(p.gallery&&p.gallery.length?p.gallery:[p.image]);
+    var colors=p.colors.slice(), sizes=p.sizes.slice();
+    var curC=colors[0], curS=sizes[0];
+    function imgFor(c){var m=p.colorImages&&p.colorImages[c];return (m&&m.length)?m[0]:p.image}
+    var h='<div class="gal" id="gal">'
+      + gal.map(function(g,i){return '<figure><img loading="eager" src="'+g+'" alt="'+p.name+'" onerror="this.src=\''+p.image+'\'">'
+        + '<div class="cap">'+num(i+1)+' / '+num(gal.length)+'</div></figure>'}).join('')
+      + '</div>'
+      + '<div class="body"><span class="k">'+p.category+' · '+p.id+'</span>'
+      + '<h2>'+p.name+'</h2>'
+      + '<div class="p">'+money(p.price)+' <small>الدفع عند الاستلام</small></div>'
+      + '<div class="spec">'
+      + '<div class="r"><span>المقاس</span><div class="opts" id="sizes">'+sizes.map(function(s,i){return '<button data-s="'+s+'" class="'+(i===0?'on':'')+'">'+s+'</button>'}).join('')+'</div></div>'
+      + '<div class="r"><span>اللون</span><div class="opts" id="colors">'+colors.map(function(c,i){return '<button data-c="'+c+'" class="'+(i===0?'on':'')+'">'+c+'</button>'}).join('')+'</div></div>'
+      + '<div class="r"><span>القسم</span><div class="opts" style="opacity:.75">'+p.category+' · '+(p.stock>0?'متاح':'حسب المتاح')+'</div></div>'
+      + '</div>'
+      + '<p class="desc">'+p.desc+'</p></div>'
+      + '<div class="add"><button class="b1" id="addBtn">ضيف للسلة</button>'
+      + '<button class="b2" id="goBtn">السلة وكمّل الطلب</button>'
+      + '<div class="note">معاينة الطرد قبل الدفع · توصيل لكل المحافظات</div></div>';
+    document.getElementById('shBody').innerHTML=h;
+    document.getElementById('shK').textContent=p.category;
+    sh.classList.add('on'); veil.classList.add('on'); sh.scrollTop=0;
+    function pick(sel,cls,fn){
+      [].forEach.call(sh.querySelectorAll(sel+' button'),function(b){
+        b.onclick=function(){
+          [].forEach.call(sh.querySelectorAll(sel+' button'),function(x){x.classList.remove('on')});
+          b.classList.add('on'); fn(b);
+        };
+      });
+    }
+    pick('#sizes','s',function(b){curS=b.dataset.s});
+    pick('#colors','c',function(b){curC=b.dataset.c;var g=sh.querySelector('.gal figure img');if(g)g.src=imgFor(curC)});
+    document.getElementById('addBtn').onclick=function(){
+      add(p,curS,curC,imgFor(curC));
+      this.textContent='اتضافت ✓';
+      var self=this; setTimeout(function(){self.textContent='ضيف للسلة'},1400);
+    };
+    document.getElementById('goBtn').onclick=function(){location.href='index.html'};
+  }
+  function close(){sh.classList.remove('on');veil.classList.remove('on')}
+  document.getElementById('shClose').onclick=close;
+  veil.onclick=close;
+  document.getElementById('goCart').onclick=function(){location.href='index.html'};
+
+  /* ---- boot ---- */
+  [].forEach.call(document.querySelectorAll('#chapters button'),function(b){
+    b.onclick=function(){
+      [].forEach.call(document.querySelectorAll('#chapters button'),function(x){x.classList.remove('on')});
+      b.classList.add('on'); state.g=b.dataset.g; state.cat='الكل'; renderIdx(); render();
+    };
+  });
+  renderIdx(); render(); badge();
+})();
+</script>
+</body>
+</html>
