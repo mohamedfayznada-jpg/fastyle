@@ -1683,3 +1683,12 @@ const EO_GEO = {
 ]
 }
 };
+
+/* أسعار الشحن: مفيش شحن ثابت في المتجر. الشحن بيتحدد من المحافظة (جدول آنجزني).
+   أي محافظة مش موجودة هنا = «يتحدد عند التأكيد» — مفيش رقم مخترع. */
+var EO_SHIP = {};
+function shipFor(gov) {
+  if (!gov) return null;
+  var v = EO_SHIP[gov];
+  return (typeof v === 'number' && v > 0) ? v : null;
+}
