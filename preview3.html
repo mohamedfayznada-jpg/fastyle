@@ -200,7 +200,7 @@ img{display:block;max-width:100%}
   <button class="on" id="navTop"><b>⌂</b>الرئيسية</button>
   <button id="navCats"><b>☰</b>الأقسام</button>
   <button id="navCart"><b>🛍</b>السلة</button>
-  <a class="wa" id="navWa" href="#"><b>✆</b>اطلب واتساب</a>
+  <a class="wa" id="navWa" href="index.html"><b>🛍</b>اطلب</a>
 </nav>
 
 <div class="veil" id="veil"></div>
@@ -246,7 +246,7 @@ var ALL = (typeof PRODUCTS!=='undefined')? PRODUCTS.slice() : [];
 /* المنتج اللي عليه لوجو براند (3135) يروح آخر القايمة — ترتيب مؤقت لحد قرار الصور */
 (function(){ var b=ALL.filter(function(p){return p.image==='3135.jpg';}), o=ALL.filter(function(p){return p.image!=='3135.jpg';}); ALL=o.concat(b); })();
 var WA = (typeof STORE!=='undefined' && STORE.whatsapp)? STORE.whatsapp : '201102057395';
-document.getElementById('navWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('عايز أطلب من Fastyle');
+document.getElementById('navWa').href='index.html';
 
 /* فلاتر */
 var cats=[]; ALL.forEach(function(p){ if(p.category && cats.indexOf(p.category)<0) cats.push(p.category); });
