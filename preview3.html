@@ -171,6 +171,8 @@ img{display:block;max-width:100%}
  .sheet,.veil,.toast,.chip{transition-duration:.16s}
  .card img{transform:none!important}
 }
+.hd .brand{height:34px;width:auto;display:block}
+.hero .logofull{height:104px;width:auto;display:block;margin:0 auto 6px}
 </style>
 </head>
 <body>
@@ -178,7 +180,7 @@ img{display:block;max-width:100%}
 <div class="topbar"><div class="tk" id="tk"></div></div>
 
 <header class="hd">
-  <div class="lockup"><b dir="ltr">mf.</b><span>FASTYLE</span></div>
+  <img class="brand" src="logo-head.png" alt="FASTYLE">
   <div class="acts">
     <button class="ic" id="searchIc">بحث</button>
     <button class="ic" id="cartIc">السلة <b id="cartN">٠</b></button>
@@ -275,7 +277,7 @@ function list(){ return ALL.filter(function(p){
 function render(anim){
   var items=list();
   var h='<section class="slide hero">'
-   +'<div class="lockup big"><b dir="ltr">mf.</b><span>FASTYLE</span></div>'
+   +'<img class="logofull" src="logo-full.png" alt="FASTYLE — CLOTHING BRAND — EST. 2024">'
    +'<h1>كل اللي محتاجه<br><em>في مكان واحد</em></h1>'
    +'<div class="pulse"><i class="ring"></i><i class="ring"></i><span class="n" id="cnt">٠</span></div>'
    +'<div class="sub">'+ar(items.length)+' قطعة جاهزة للتوصيل · من S لـ4XL</div>'
