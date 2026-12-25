@@ -260,6 +260,8 @@ function isW(p){ return /^fs-w/i.test(p.id)||W_CATS.indexOf(p.category)>=0; }
 var curG='m', curCat='*', POOL=[];
 function build(){
  POOL=ALL.filter(function(p){ return isW(p)===(curG==='w'); });
+ /* 3135 (لوجو براند) يروح آخر القايمة — ترتيب مؤقت */
+ POOL=POOL.filter(function(p){return p.image!=='3135.jpg';}).concat(POOL.filter(function(p){return p.image==='3135.jpg';}));
  var clean=POOL.filter(function(p){ return p.image!=='3135.jpg'; });
  var lead=clean[0]||POOL[0]||ALL[0], m1=clean[1]||POOL[1]||POOL[0], m2=clean[2]||POOL[2]||POOL[0];
  var cats=[]; POOL.forEach(function(p){ if(p.category&&cats.indexOf(p.category)<0) cats.push(p.category); });
