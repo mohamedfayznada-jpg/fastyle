@@ -178,3 +178,6 @@ body{background:
 .hero h1{font-size:clamp(23px,6.4vw,29px) !important;line-height:1.4 !important}
 .hero p{font-size:13px !important;line-height:1.95 !important}
 .hero .eyebrow{font-size:11px !important}
+
+/* منع أي تجاوز للنص خارج الشاشة */
+.hero h1,.hero p,.hero .eyebrow{padding-inline-end:26px !important;padding-inline-start:2px !important;box-sizing:border-box !important}
