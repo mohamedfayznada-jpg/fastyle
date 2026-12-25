@@ -60,14 +60,15 @@
           '<span>المحافظة</span><b>' + (o.governorate || '—') + '</b>' +
           '<span>طريقة الدفع</span><b>الدفع عند الاستلام (كاش)</b>' +
           '<span>مدة التوصيل</span><b>من ٣ لـ٥ أيام عمل</b>' +
-          '<span>الإجمالي</span><b style="color:var(--gold)">' + priceText(o.total) + ' (شامل شحن ' + priceText(o.shipping) + ')</b>' +
+          '<span>الشحن</span><b>' + (o.shipping == null ? 'يتحدد عند التأكيد' : priceText(o.shipping)) + '</b>' +
+          '<span>الإجمالي</span><b style="color:var(--gold)">' + priceText(o.total) + (o.shipping == null ? ' + الشحن' : '') + '</b>' +
         '</div>' +
         (o.admin_note ? '<div class="notice"><b>ملاحظة من المتجر:</b> ' + o.admin_note + '</div>' : '') +
         '<div class="order-box">' + lines.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>' +
         '<div class="buy-row" style="justify-content:center">' +
           '<a class="btn btn-ghost" href="' + orderInquiryLink(o.order_no) + '" target="_blank" rel="noopener">استفسار على واتساب</a>' +
         '</div>' +
-        '<p class="hint-line" style="margin-top:10px">الحالة بتتحدث من المتجر — ارجع للصفحة دي في أي وقت بنفس رقم الطلب.</p>' +
+        '<p class="hint-line" style="margin-top:10px">الدفع عند الاستلام — بتعاين الشحنة الأول. لو رفضت الاستلام، مصاريف الشحن بتتحسب عليك.<br>الحالة بتتحدث من المتجر — ارجع للصفحة دي في أي وقت بنفس رقم الطلب.</p>' +
       '</div>';
   }
 
