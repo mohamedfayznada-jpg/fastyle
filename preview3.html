@@ -227,7 +227,7 @@ function render(anim){
    +'<h1>كل اللي محتاجه<br><em>في مكان واحد</em></h1>'
    +'<div class="pulse"><i class="ring"></i><i class="ring"></i><span class="n" id="cnt">٠</span></div>'
    +'<div class="sub">'+ar(items.length)+' قطعة جاهزة للتوصيل · من S لـ4XL</div>'
-   +'<div class="stats"><div><b>٦٤</b>قطعة</div><div><b>S→4XL</b>مقاسات</div><div><b>كاش</b>عند الاستلام</div></div>'
+   +'<div class="stats"><div><b id="statN">'+ar(items.length)+'</b>قطعة</div><div><b>S→4XL</b>مقاسات</div><div><b>كاش</b>عند الاستلام</div></div>'
    +'<div class="cue"><i></i>اسحب لفوق وشوف القطع</div>'
    +'</section>';
   items.forEach(function(p,i){
@@ -246,6 +246,7 @@ function render(anim){
   feed.scrollTop=0;
   counter(); parallax(); observe();
   document.getElementById('idx').textContent='١ / '+ar(items.length);
+  var sn=document.getElementById('statN'); if(sn) sn.textContent=ar(items.length);
 }
 
 function counter(){
@@ -321,7 +322,8 @@ function paintCart(){
 }
 function toast(t){ var el=document.getElementById('toast'); el.textContent=t; el.classList.add('on');
   setTimeout(function(){ el.classList.remove('on'); },1500); }
-function openSheet(v){ document.getElementById('sheet').classList.toggle('on',v); document.getElementById('veil').classList.toggle('on',v); }
+function openSheet(v){ document.getElementById('sheet').classList.toggle('on',v); document.getElementById('veil').classList.toggle('on',v);
+  if(v) document.getElementById('toast').classList.remove('on'); }
 
 feed.addEventListener('click',function(e){
   var b=e.target.closest('[data-add]'); if(!b) return;
