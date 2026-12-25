@@ -314,6 +314,13 @@ body.pdp-open .buybar{display:flex}
   .pdp .gal-main{aspect-ratio:4/5}
 }
 .toast{background:linear-gradient(180deg,#FFB055,#FF7A18);color:#3B1E00}
+
+.bts{display:flex;gap:10px;overflow-x:auto;padding:12px var(--pad) 0;scrollbar-width:none}
+.bts::-webkit-scrollbar{display:none}
+.bts-item{margin:0;flex:0 0 auto;width:180px;border-radius:16px;overflow:hidden;background:#fff;
+  box-shadow:0 6px 18px rgba(255,122,24,.12);border:1px solid var(--line)}
+.bts-item video{display:block;width:100%;height:auto;background:#FFF3E2}
+.bts-item figcaption{font-size:11px;color:var(--muted);padding:6px 8px;text-align:center}
 </style>
 </head>
 <body>
@@ -591,6 +598,10 @@ body.pdp-open .buybar{display:flex}
             (g.length > 1 ? '<div class="gal-dots">' + g.map(function (_, i) { return '<i class="' + (i === pv.gi ? 'on' : '') + '"></i>'; }).join('') + '</div>' : '') +
           '</div>' +
           (g.length > 1 ? '<div class="thumbs" id="thumbs">' + thumbs + '</div>' : '') +
+          ((p.videos && p.videos.length) ? '<div class="bts">' + p.videos.map(function (v) {
+            return '<figure class="bts-item"><video src="' + v + '" muted loop playsinline preload="metadata" controls playsinline></video>' +
+              '<figcaption>بنكوي وبنغلّف طلبك</figcaption></figure>';
+          }).join('') + '</div>' : '') +
         '</div>' +
         '<div class="pdp-info">' +
           '<div class="pdp-cat">' + p.category + '</div>' +
