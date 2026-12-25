@@ -27,7 +27,12 @@ img{display:block;max-width:100%}
 /* هيدر */
 .hd{position:fixed;top:30px;left:0;right:0;height:58px;background:rgba(255,247,236,.92);backdrop-filter:blur(10px);
  display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:39;border-bottom:1px solid var(--line)}
-.hd img{height:26px;width:auto}
+.lockup{display:flex;align-items:baseline;gap:7px}
+.lockup b{font-family:Lemonada,sans-serif;font-size:23px;font-weight:700;color:var(--gold);letter-spacing:-.03em;line-height:1}
+.lockup span{font-size:11.5px;font-weight:700;letter-spacing:.24em;color:var(--ink)}
+.lockup.big b{font-size:34px}.lockup.big span{font-size:14px}
+.hd img{display:none}
+
 .hd .acts{display:flex;align-items:center;gap:8px}
 .hd .ic{height:34px;min-width:34px;padding:0 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);
  display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink)}
@@ -150,7 +155,7 @@ img{display:block;max-width:100%}
 <div class="topbar"><div class="tk" id="tk"></div></div>
 
 <header class="hd">
-  <img src="logo-header-s.png" alt="Fastyle">
+  <div class="lockup"><b dir="ltr">mf.</b><span>FASTYLE</span></div>
   <div class="acts">
     <button class="ic" id="searchIc">بحث</button>
     <button class="ic" id="cartIc">السلة <b id="cartN">٠</b></button>
@@ -223,7 +228,7 @@ function list(){ return ALL.filter(function(p){
 function render(anim){
   var items=list();
   var h='<section class="slide hero">'
-   +'<img class="logo" src="logo-header-s.png" alt="Fastyle">'
+   +'<div class="lockup big"><b dir="ltr">mf.</b><span>FASTYLE</span></div>'
    +'<h1>كل اللي محتاجه<br><em>في مكان واحد</em></h1>'
    +'<div class="pulse"><i class="ring"></i><i class="ring"></i><span class="n" id="cnt">٠</span></div>'
    +'<div class="sub">'+ar(items.length)+' قطعة جاهزة للتوصيل · من S لـ4XL</div>'
