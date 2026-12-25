@@ -95,7 +95,11 @@ const PRODUCTS = [
     83,
     95
    ]
-  }
+  },
+  "videos": [
+   "3135-bts1.mp4",
+   "3135-bts2.mp4"
+  ]
  },
  {
   "id": "3057",
