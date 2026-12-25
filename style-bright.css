@@ -1,0 +1,29 @@
+/* Fastyle — bright theme (v8 palette) for cart / order / track pages.
+   Loaded AFTER style.css so it only re-colours; no layout changes. */
+:root{
+  --gold:#FF7A18; --gold-2:#E2620A; --gold-soft:rgba(255,122,24,.12);
+  --bg:#FFF7EC; --panel:#FFFFFF; --panel-2:#FFF6E8;
+  --line:rgba(255,122,24,.20); --line-strong:rgba(255,122,24,.34);
+  --text:#2A2118; --muted:#7A6A58; --ok:#12A150; --danger:#D94F2A;
+}
+body{background:var(--bg);color:var(--text)}
+body::before{background:
+  radial-gradient(900px 420px at 80% -8%, rgba(255,122,24,.10), transparent 70%),
+  radial-gradient(700px 380px at 10% 105%, rgba(255,162,75,.10), transparent 70%)}
+.site-header{background:rgba(255,255,255,.92)}
+.site-footer{background:#FFF3E2}
+.btn-gold{background:linear-gradient(180deg,#FFB055,var(--gold) 45%,var(--gold-2));color:#3B1E00;
+  box-shadow:0 10px 24px rgba(255,122,24,.22)}
+.cart-count{color:#FFFFFF}
+.chip.on{color:#3B1E00;background:linear-gradient(180deg,#FFB055,var(--gold-2))}
+.badge.low{color:#3B1E00;background:linear-gradient(180deg,#FFB055,var(--gold-2))}
+.card-media,.pdp-media,.feature-media{background:#FFF3E2}
+.feature{background:linear-gradient(160deg,#FFF3E2,#FFF7EC 60%)}
+.order-box,.track-form input,.calc-row input,.tl-step .dot,.order-no,.thumbs,.thumb{background:#FFF6E8}
+.tl-step.on .dot{color:#3B1E00;background:linear-gradient(180deg,#FFB055,var(--gold-2))}
+.thumbs{border-top:1px solid var(--line)}
+.thumb{border:1px solid var(--line)}
+.toast{background:#FFF6E8;color:var(--gold-2)}
+.skeleton{background:linear-gradient(90deg,#FFE9CE 25%,#FFF6E8 37%,#FFE9CE 63%);background-size:400% 100%}
+.zoom-btn{background:rgba(255,255,255,.88);color:var(--gold-2)}
+.btn-wa{background:#1FA855;color:#fff}
