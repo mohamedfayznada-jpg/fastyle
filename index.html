@@ -661,7 +661,7 @@ body.pdp-open .buybar{display:flex}
     document.title = 'Fastyle — متجر ملابس رجالي ونسائي | دفع عند الاستلام وشحن ٨٠ ج.م';
   }
   function route() {
-    var m = (location.hash || '').match(/^#\/p\/(\d+)/);
+    var m = (location.hash || '').match(/^#\/p\/([A-Za-z0-9_-]+)/);
     if (m) openPDP(m[1]); else closePDP();
   }
 
