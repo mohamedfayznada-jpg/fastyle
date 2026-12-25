@@ -118,6 +118,29 @@ img{display:block;max-width:100%}
 /* درج السلة */
 .veil{position:fixed;inset:0;background:rgba(42,33,28,.35);opacity:0;pointer-events:none;transition:opacity .28s;z-index:50}
 .veil.on{opacity:1;pointer-events:auto}
+/* PDP — شيت تفاصيل المنتج */
+.pdp{position:fixed;left:0;right:0;bottom:0;top:5%;background:var(--paper);border-radius:22px 22px 0 0;z-index:60;transform:translateY(102%);transition:transform .42s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;overflow:hidden}
+.pdp.on{transform:translateY(0)}
+.pdp .grip{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:42px;height:4px;border-radius:4px;background:rgba(42,33,28,.18);z-index:3}
+.pdp .x{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--line);z-index:3;font-size:15px;line-height:1}
+.pdp .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;flex:0 0 auto;height:44vh;background:#F3E7D3}
+.pdp .gal::-webkit-scrollbar{display:none}
+.pdp .gal img{flex:0 0 100%;width:100%;height:44vh;object-fit:cover;scroll-snap-align:center}
+.pdp .pdbody{padding:14px 16px 96px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pdp .cat{font-size:10.5px;letter-spacing:.16em;color:var(--orange2);font-weight:700}
+.pdp h2{font-size:20px;margin:5px 0 4px}
+.pdp .pdprice{font-size:21px;font-weight:700;color:var(--orange2)}
+.pdp .pdrow{margin-top:13px}
+.pdp .pdrow>b{font-size:11.5px;color:var(--ink2);display:block;margin-bottom:6px}
+.pdp .opts{display:flex;gap:8px;flex-wrap:wrap}
+.pdp .opt{height:34px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--paper2);font-size:12.5px;font-weight:700}
+.pdp .opt.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.pdp .pddesc{font-size:12.5px;line-height:1.9;color:var(--ink2);margin-top:14px;white-space:pre-line}
+.pdp .pdbar{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 14px;background:linear-gradient(180deg,rgba(255,247,236,0),var(--paper) 45%)}
+.pdp .pdbar button{height:50px;border-radius:14px;background:linear-gradient(180deg,#FF8A3D,var(--orange2));color:#fff;font-size:15px;font-weight:700;width:100%}
+.chip.g{background:var(--paper2);border-color:var(--ink);font-weight:700}
+.chip.g.on{background:var(--orange2);border-color:var(--orange2);color:#fff}
+
 .sheet{position:fixed;left:0;right:0;bottom:0;max-height:76%;background:var(--paper);border-radius:22px 22px 0 0;z-index:51;
  transform:translateY(102%);transition:transform .34s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;padding:8px 14px 14px}
 .sheet.on{transform:translateY(0)}
@@ -187,6 +210,20 @@ img{display:block;max-width:100%}
   <button class="go" id="go">كمّل الطلب</button>
   <div class="note">الشحن بيتحسب حسب محافظتك · الدفع عند الاستلام بعد المعاينة</div>
 </div>
+<div class="pdp" id="pdp">
+  <div class="grip"></div>
+  <button class="x" id="pdpX">✕</button>
+  <div class="gal" id="pdpGal"></div>
+  <div class="pdbody">
+    <div class="cat" id="pdpCat"></div>
+    <h2 id="pdpName"></h2>
+    <div class="pdprice" id="pdpPrice"></div>
+    <div class="pdrow"><b>المقاسات</b><div class="opts" id="pdpSizes"></div></div>
+    <div class="pdrow"><b>الألوان</b><div class="opts" id="pdpColors"></div></div>
+    <p class="pddesc" id="pdpDesc"></p>
+  </div>
+  <div class="pdbar"><button id="pdpAdd">ضيف للسلة</button></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script src="data-v2.js"></script>
@@ -210,19 +247,27 @@ document.getElementById('navWa').href='https://wa.me/'+WA+'?text='+encodeURIComp
 /* فلاتر */
 var cats=[]; ALL.forEach(function(p){ if(p.category && cats.indexOf(p.category)<0) cats.push(p.category); });
 var filters=document.getElementById('filters');
-var chipHtml='<button class="chip on" data-c="*">الكل</button>';
-cats.forEach(function(c){ chipHtml+='<button class="chip" data-c="'+c+'">'+c+'</button>'; });
-filters.insertAdjacentHTML('beforeend', chipHtml);
-
-var curCat='*', curQ='';
+var W_CATS=['فساتين','بالطو وترنش','نسائي'];
+function isW(p){ return /^fs-w/i.test(p.id) || W_CATS.indexOf(p.category)>=0; }
+var curG='m', curCat='*', curQ='';
+function buildChips(){
+  var gs=[['m','رجالي'],['w','حريمي']];
+  var h='';
+  gs.forEach(function(g){ h+='<button class="chip g'+(curG===g[0]?' on':'')+'" data-g="'+g[0]+'">'+g[1]+'</button>'; });
+  var cs=[]; ALL.filter(function(p){ return isW(p)===(curG==='w'); }).forEach(function(p){ if(p.category && cs.indexOf(p.category)<0) cs.push(p.category); });
+  h+='<button class="chip'+(curCat==='*'?' on':'')+'" data-c="*">الكل</button>';
+  cs.forEach(function(c){ h+='<button class="chip'+(curCat===c?' on':'')+'" data-c="'+c+'">'+c+'</button>'; });
+  filters.innerHTML=h;
+}
 var feed=document.getElementById('feed');
 var cart=[];
 try{ cart=JSON.parse(sessionStorage.getItem('fastyle3cart')||'[]'); }catch(e){ cart=[]; }
 
 function list(){ return ALL.filter(function(p){
+  var okG = isW(p)===(curG==='w');
   var okC = curCat==='*' || p.category===curCat;
   var okQ = !curQ || (p.name+' '+(p.code||'')+' '+(p.colors||[]).join(' ')).toLowerCase().indexOf(curQ.toLowerCase())>=0;
-  return okC && okQ;
+  return okG && okC && okQ;
 }); }
 
 function render(anim){
@@ -244,7 +289,7 @@ function render(anim){
      +'<div class="rows"><div class="row"><b>مقاسات</b> '+((p.sizes||[]).join(' · ')||'—')+'</div>'
      +'<div class="row"><b>ألوان</b> '+((p.colors||[]).join(' · ')||'—')+'</div></div></div>'
      +'<div class="cta"><button class="add" data-add="'+p.id+'">ضيف للسلة</button>'
-     +'<a class="view" href="index.html#/p/'+p.id+'">التفاصيل</a></div>'
+     +'<button class="view" data-open="'+p.id+'">التفاصيل</button></div>'
      +'</section>';
   });
   feed.innerHTML=h;
@@ -299,8 +344,9 @@ feed.addEventListener('scroll',function(){
 /* فلاتر */
 filters.addEventListener('click',function(e){
   var b=e.target.closest('.chip'); if(!b) return;
-  [].slice.call(filters.querySelectorAll('.chip')).forEach(function(c){ c.classList.remove('on'); });
-  b.classList.add('on'); curCat=b.getAttribute('data-c'); render();
+  var g=b.getAttribute('data-g');
+  if(g){ if(g!==curG){ curG=g; curCat='*'; } buildChips(); render(); return; }
+  curCat=b.getAttribute('data-c'); buildChips(); render();
 });
 document.getElementById('q').addEventListener('input',function(e){ curQ=e.target.value.trim(); render(); });
 document.getElementById('searchIc').onclick=function(){ document.getElementById('q').focus(); };
@@ -345,12 +391,58 @@ document.getElementById('items').addEventListener('click',function(e){
 });
 document.getElementById('cartIc').onclick=function(){ openSheet(true); };
 document.getElementById('navCart').onclick=function(){ openSheet(true); };
-document.getElementById('veil').onclick=function(){ openSheet(false); };
+document.getElementById('veil').onclick=function(){ openSheet(false); closePdp(); };
+
+/* PDP */
+var pdp=document.getElementById('pdp'), pdpP=null, pdpSize='', pdpColor='';
+function closePdp(){ pdp.classList.remove('on'); if(!document.getElementById('sheet').classList.contains('on')) document.getElementById('veil').classList.remove('on'); }
+function pdpPaint(){
+  if(!pdpP) return;
+  var p=pdpP, gal=(p.gallery&&p.gallery.length)?p.gallery.slice():[p.image];
+  if(pdpColor && p.colorImages && p.colorImages[pdpColor] && p.colorImages[pdpColor][0]) gal[0]=p.colorImages[pdpColor][0];
+  document.getElementById('pdpGal').innerHTML=gal.filter(Boolean).map(function(g){ return '<img src="'+g+'" alt="'+(p.name||'')+'">'; }).join('');
+  document.getElementById('pdpCat').textContent=p.category||'';
+  document.getElementById('pdpName').textContent=p.name||'';
+  document.getElementById('pdpPrice').textContent=price(p.price);
+  document.getElementById('pdpDesc').textContent=p.desc||'';
+  document.getElementById('pdpSizes').innerHTML=(p.sizes&&p.sizes.length?p.sizes:['ون سايز']).map(function(x){ return '<button class="opt'+(x===pdpSize?' on':'')+'" data-s="'+x+'">'+x+'</button>'; }).join('');
+  document.getElementById('pdpColors').innerHTML=(p.colors||[]).map(function(c){ return '<button class="opt'+(c===pdpColor?' on':'')+'" data-col="'+c+'">'+c+'</button>'; }).join('');
+}
+function openPdp(id){
+  var p=ALL.filter(function(x){ return x.id===id; })[0]; if(!p) return;
+  pdpP=p; pdpSize=(p.sizes&&p.sizes[0])||'ون سايز'; pdpColor=(p.colors&&p.colors[0])||'';
+  pdpPaint();
+  document.getElementById('pdpGal').scrollLeft=0;
+  pdp.classList.add('on'); document.getElementById('veil').classList.add('on');
+}
+document.getElementById('pdpX').onclick=closePdp;
+document.getElementById('pdpSizes').addEventListener('click',function(e){
+  var b=e.target.closest('[data-s]'); if(!b) return; pdpSize=b.getAttribute('data-s');
+  [].slice.call(this.querySelectorAll('.opt')).forEach(function(o){ o.classList.toggle('on',o===b); });
+});
+document.getElementById('pdpColors').addEventListener('click',function(e){
+  var b=e.target.closest('[data-col]'); if(!b) return; pdpColor=b.getAttribute('data-col');
+  [].slice.call(this.querySelectorAll('.opt')).forEach(function(o){ o.classList.toggle('on',o===b); });
+  pdpPaint();
+});
+document.getElementById('pdpAdd').onclick=function(){
+  if(!pdpP) return;
+  var id=pdpP.id, hit=cart.filter(function(c){ return c.p.id===id && c.size===pdpSize; })[0];
+  if(hit) hit.q++; else cart.push({p:pdpP,size:pdpSize,q:1});
+  paintCart(); toast('اتضافت للسلة ✓'); closePdp(); openSheet(true);
+};
+feed.addEventListener('click',function(e){
+  var o=e.target.closest('[data-open]');
+  if(o){ openPdp(o.getAttribute('data-open')); return; }
+  if(e.target.closest('[data-add]')) return;
+  var card=e.target.closest('.prod');
+  if(card){ openPdp(card.getAttribute('data-id')); }
+});
 document.getElementById('go').onclick=function(){ if(!cart.length){ toast('سلتك فاضية'); return; } location.href='index.html'; };
 document.getElementById('navTop').onclick=function(){ feed.scrollTo({top:0,behavior:'smooth'}); };
 
 /* بدء */
-render(); paintCart();
+buildChips(); render(); paintCart();
 })();
 </script>
 </body>
