@@ -19,25 +19,25 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#FFF7EC;color:var(--cream);
   font-family:'Lemonada',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:400}
 canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#ui:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
-  background:radial-gradient(120% 80% at 50% 42%,rgba(0,0,0,0) 42%,rgba(20,12,6,.42) 100%),
-             linear-gradient(180deg,rgba(12,8,5,.42),rgba(12,8,5,0) 22%,rgba(12,8,5,0) 62%,rgba(12,8,5,.6))}
+#ui:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 80% at 50% 42%,rgba(0,0,0,0) 52%,rgba(90,60,30,.16) 100%),
+             linear-gradient(180deg,rgba(255,247,236,.55),rgba(255,247,236,0) 20%,rgba(255,247,236,0) 66%,rgba(255,247,236,.75))}
 #ui{position:fixed;inset:0;pointer-events:none;z-index:5}
 #ui a,#ui button{pointer-events:auto}
-.top{position:absolute;inset-inline:0;top:0;display:flex;align-items:center;justify-content:space-between;
+.top{position:absolute;z-index:3;inset-inline:0;top:0;display:flex;align-items:center;justify-content:space-between;
   padding:calc(10px + env(safe-area-inset-top)) var(--pad) 10px;gap:10px}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--cream);
-  background:rgba(16,12,8,.62);border:1px solid rgba(233,196,99,.28);border-radius:999px;
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#2A2118;
+  background:rgba(255,255,255,.92);border:1px solid rgba(255,122,24,.28);border-radius:999px;
   padding:7px 13px 7px 10px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.brand img{width:26px;height:26px;display:block}
+.brand img{height:26px;width:auto;display:block}
 .brand span{display:flex;flex-direction:column;line-height:1.05;font-size:12.5px;color:var(--gold);font-weight:600}
 .brand em{font-style:normal;font-size:7.6px;letter-spacing:.16em;color:#8A7A66;font-weight:500}
-.back{font-size:11.5px;color:#D8C9B4;text-decoration:none;background:rgba(16,12,8,.62);
+.back{font-size:11.5px;color:#2A2118;font-weight:600;text-decoration:none;background:rgba(255,255,255,.92);
   border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:9px 14px;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.pill{position:absolute;top:calc(64px + env(safe-area-inset-top));inset-inline-start:50%;transform:translateX(50%);
-  background:rgba(16,12,8,.6);border:1px solid rgba(233,196,99,.22);border-radius:999px;
-  padding:8px 18px;font-size:12px;color:var(--gold);white-space:nowrap;backdrop-filter:blur(14px);
+.pill{position:absolute;z-index:3;top:calc(64px + env(safe-area-inset-top));inset-inline-start:50%;transform:translateX(50%);
+  background:rgba(255,255,255,.94);border:1px solid rgba(255,122,24,.3);border-radius:999px;
+  padding:8px 18px;font-size:12px;color:#C25A00;font-weight:600;white-space:nowrap;backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);max-width:80vw;overflow:hidden;text-overflow:ellipsis}
 .picks{position:absolute;right:12px;top:50%;transform:translateY(-50%);
   display:flex;flex-direction:column;gap:12px}
@@ -47,10 +47,10 @@ canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 .pick img{width:100%;height:100%;object-fit:cover;display:block}
 .pick:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.35))}
 .pick.on{border-color:var(--gold);transform:scale(1.06);box-shadow:0 0 0 3px rgba(233,196,99,.18),0 10px 24px rgba(90,60,30,.16)}
-.pick.on:before{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(233,196,99,.45)}
-.bottom{position:absolute;inset-inline:0;bottom:0;padding:12px var(--pad) calc(14px + env(safe-area-inset-bottom));
+.pick.on:before{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid #FF7A18}
+.bottom{position:absolute;z-index:3;inset-inline:0;bottom:0;padding:12px var(--pad) calc(14px + env(safe-area-inset-bottom));
   display:flex;align-items:center;gap:12px;
-  background:linear-gradient(180deg,rgba(255,247,236,0),rgba(11,8,6,.82) 38%,rgba(255,247,236,.96))}
+  background:linear-gradient(180deg,rgba(255,247,236,0),rgba(255,247,236,.72) 34%,#FFF7EC)}
 .price{display:flex;flex-direction:column;line-height:1.1;min-width:0}
 .price b{font-size:20px;color:var(--gold);font-weight:700}
 .price span{font-size:9.5px;color:#8A7A66;letter-spacing:.04em}
@@ -60,9 +60,9 @@ canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
   font-weight:700;font-size:15px;line-height:1.1;box-shadow:0 10px 24px rgba(233,196,99,.22);
   display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s}
 .sel:active{transform:scale(.985)}
-.sel em{font-style:normal;font-size:9px;font-weight:500;color:rgba(21,15,3,.66);letter-spacing:.02em}
-.hint{position:absolute;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));text-align:center;
-  font-size:10px;color:rgba(243,231,210,.5);transition:opacity .6s;pointer-events:none}
+.sel em{font-style:normal;font-size:9px;font-weight:500;color:rgba(59,30,0,.75);letter-spacing:.02em}
+.hint{position:absolute;z-index:3;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));text-align:center;
+  font-size:10px;color:rgba(42,33,24,.55);transition:opacity .6s;pointer-events:none}
 .hint.gone{opacity:0}
 #load{position:fixed;inset:0;z-index:20;background:#FFF7EC;display:flex;align-items:center;justify-content:center;
   flex-direction:column;gap:14px;transition:opacity .5s}
@@ -81,8 +81,8 @@ canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 <canvas id="stage"></canvas>
 <div id="ui">
   <div class="top">
-    <a class="brand" href="v7.html"><img src="logo-mf.png" alt="mf."><span>Fastyle<em>MOHAMED FAYEZ</em></span></a>
-    <a class="back" href="v7.html">رجوع للمتجر</a>
+    <a class="brand" href="v8.html" aria-label="Fastyle"><img src="logo-header-s.png" alt="Fastyle — Clothing Brand"></a>
+    <a class="back" href="v8.html">رجوع للمتجر</a>
   </div>
   <div class="pill" id="pill">ترنج وتر بروف</div>
   <aside class="picks" id="picks"></aside>
@@ -92,7 +92,7 @@ canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
     <button class="sel" id="sel">Select<em>اعرض المنتج</em></button>
   </div>
 </div>
-<div id="load"><img src="logo-mf.png" alt=""><span>بنجهّز الأوضة…</span></div>
+<div id="load"><img src="logo-mark.png" alt=""><span>بنجهّز الأوضة…</span></div>
 <script src="data.js"></script>
 <script type="module">
 import * as THREE from './three.module.js';
@@ -105,7 +105,7 @@ const AR = {
 const hexOf = c => AR[c] !== undefined ? AR[c] : 0x2A2A2A;
 
 const LOOK_IDS = ['3135','2988','3051','3050'];
-const PREF = { '3135':'زيتي', '2988':'جملي', '3051':'نبيتي', '3050':'ابيض' };
+const PREF = { '3135':'زيتي', '2988':'انديجو', '3051':'نبيتي', '3050':'ابيض' };
 const LOOKS = LOOK_IDS.map(id => {
   const p = PRODUCTS.find(x => x.id === id) || PRODUCTS[0];
   const color = p.colors.indexOf(PREF[id]) >= 0 ? PREF[id] : p.colors[0];
@@ -117,7 +117,7 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 } catch (e) {
-  document.getElementById('load').innerHTML = '<span>المتصفح مش بيشغّل العرض ٣د. <a href="v7.html" style="color:#FF7A18">افتح المتجر</a></span>';
+  document.getElementById('load').innerHTML = '<span>المتصفح مش بيشغّل العرض ٣د. <a href="v8.html" style="color:#FF7A18">افتح المتجر</a></span>';
   throw e;
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -439,7 +439,7 @@ function choose(i) {
   spinTarget += (i % 2 ? -.22 : .22);
   document.getElementById('hint').classList.add('gone');
 }
-document.getElementById('sel').onclick = () => { location.href = 'v7.html#/p/' + LOOKS[idx].p.id; };
+document.getElementById('sel').onclick = () => { location.href = 'v8.html#/p/' + LOOKS[idx].p.id; };
 dressLook(LOOKS[0], false);
 
 /* ---------- interaction ---------- */
