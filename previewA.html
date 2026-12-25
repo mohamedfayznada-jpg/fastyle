@@ -62,10 +62,12 @@ a{text-decoration:none;color:inherit}
 .rail i{width:3px;height:12px;border-radius:2px;background:rgba(42,33,24,.16);transition:height .25s,background .25s}
 .rail i.on{height:24px;background:var(--orange)}
 @media (prefers-reduced-motion:reduce){
-  .marq div{animation:none}
-  .info{opacity:1!important;transform:none!important;transition:none!important}
+  .marq div{animation-duration:110s}
+  .info{opacity:1;transform:none;transition:opacity .3s linear}
   #feed{scroll-behavior:auto}
-  *{transition:none!important}
+  .slide .ph{transform:none!important}
+  .top,.top .brand-chip{transition:opacity .25s linear}
+  *{transition-duration:.16s}
 }
 </style>
 </head>
@@ -142,7 +144,7 @@ a{text-decoration:none;color:inherit}
   var cio=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(e.isIntersecting && !counted){
-        counted=true; var t0=null, dur=1100, target=all.length;
+        counted=true; var t0=null, dur=window.matchMedia('(prefers-reduced-motion: reduce)').matches?350:1100, target=all.length;
         function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/dur);
           cnt.textContent=ar(Math.round(target*(1-Math.pow(1-k,3))));
           if(k<1) requestAnimationFrame(step); }
