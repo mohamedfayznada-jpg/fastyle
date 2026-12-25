@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fastyle — غرفة القياس</title>
+<meta name="theme-color" content="#FFF7EC">
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+@font-face{font-family:'Lemonada';font-style:normal;font-weight:300 700;font-display:swap;src:url('lemonada-arabic.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Lemonada';font-style:normal;font-weight:300 700;font-display:swap;src:url('lemonada-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{
+  --bg:#FFF7EC; --gold:#FF7A18; --gold-2:#E2620A; --gold-hi:#FFA24B;
+  --ink:#2A2118; --muted:#7A6A58; --line:rgba(255,122,24,.22);
+  --teal:#12B5A5; --lemon:#FFC93C; --card:#FFFFFF;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lemonada',system-ui,sans-serif;
+  overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+
+.stage{position:fixed;inset:0;overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 80% 0%,#FFE9CE,transparent 62%),
+    radial-gradient(100% 60% at 0% 100%,#FFF0DC,transparent 60%),
+    linear-gradient(180deg,#FFF9F1,#FFF1DF);}
+/* photo layer */
+.photo{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
+.photo .bgblur{display:none}
+.track{position:absolute;inset:0;display:flex;direction:ltr;will-change:transform;
+  transition:transform .34s cubic-bezier(.2,.7,.2,1)}
+.slide{flex:0 0 100%;height:100%;overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(202px + env(safe-area-inset-bottom));
+  display:flex;gap:5px;z-index:19;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.72);
+  backdrop-filter:blur(6px)}
+.dots i{display:block;width:6px;height:6px;border-radius:99px;background:rgba(255,122,24,.30);transition:.22s}
+.dots i.on{background:var(--gold);width:15px}
+.spin{position:absolute;right:14px;bottom:calc(238px + env(safe-area-inset-bottom));z-index:26;
+  display:none;align-items:center;gap:6px;font-family:inherit;font-size:11px;font-weight:700;
+  color:#fff;background:linear-gradient(135deg,#FF8A2B,#F2631A);border:0;border-radius:999px;
+  padding:8px 13px;box-shadow:0 8px 18px rgba(242,99,26,.32)}
+.spin.on{display:inline-flex}
+.spin:active{transform:scale(.97)}
+.hint{position:absolute;left:14px;bottom:calc(212px + env(safe-area-inset-bottom));z-index:19;
+  font-size:10px;color:var(--gold-2);background:rgba(255,255,255,.82);border:1px solid var(--line);
+  border-radius:999px;padding:5px 10px;transition:opacity .4s}
+.hint.off{opacity:0}
+.photo .ghost{position:absolute;inset:0;display:grid;place-items:center;padding:0 90px;
+  color:var(--muted);font-size:12.5px;text-align:center;line-height:2;opacity:0;transition:opacity .3s}
+.photo .ghost.on{opacity:1}
+.photo .ghost b{display:block;font-size:15px;color:var(--gold);margin-bottom:6px}
+
+/* top bar */
+.top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 26px;
+  background:linear-gradient(180deg,rgba(255,247,236,.96),rgba(255,247,236,.72) 55%,rgba(255,247,236,0))}
+.who{display:flex;align-items:center;gap:9px}
+.who .av{width:42px;height:42px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid var(--gold);
+  box-shadow:0 6px 16px rgba(226,98,10,.22);display:grid;place-items:center}
+.who .av img{width:100%;height:100%;object-fit:cover}
+.who .txt b{display:block;font-size:13px;line-height:1.35}
+.who .txt span{display:block;font-size:10px;color:var(--muted);letter-spacing:.06em}
+.top .acts{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:8px 12px;font-size:11.5px;font-weight:600;color:var(--gold-2);
+  box-shadow:0 6px 16px rgba(122,106,88,.10)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
+
+/* garment pickers — right rail */
+.rail{position:absolute;right:10px;top:50%;transform:translateY(-46%);z-index:18;
+  display:flex;flex-direction:column;gap:10px;max-height:66vh;overflow-y:auto;padding:4px 2px;
+  scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.pk{position:relative;width:56px;height:56px;border-radius:50%;background:#fff;padding:3px;
+  border:2px solid rgba(255,122,24,.20);box-shadow:0 8px 18px rgba(122,106,88,.16);
+  transition:transform .22s,border-color .22s,box-shadow .22s}
+.pk img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 22%}
+.pk.sel{border-color:var(--gold);transform:scale(1.06);box-shadow:0 10px 22px rgba(226,98,10,.34)}
+.pk.soon:after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,247,236,.62)}
+.pk.soon b{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;color:var(--gold-2);z-index:2}
+
+/* bottom sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:22;
+  padding:15px 14px calc(14px + env(safe-area-inset-bottom));
+  background:#FFFFFF;border-radius:22px 22px 0 0;
+  box-shadow:0 -12px 34px rgba(122,106,88,.16),0 -1px 0 rgba(255,122,24,.14);
+  display:flex;flex-direction:column;gap:10px}
+.title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.title-row h1{margin:0;font-size:17px;line-height:1.4}
+.title-row .meta{font-size:10.5px;color:var(--muted);margin-top:3px}
+.price{text-align:left;white-space:nowrap}
+.price b{font-size:19px;color:var(--gold-2)}
+.price small{display:block;font-size:9.5px;color:var(--muted)}
+.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.sw{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);background:#fff}
+.sw.on{border-color:var(--gold);color:var(--gold-2);font-weight:700;background:#FFF3E4}
+.select{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:16px;
+  padding:15px 18px;font-size:15px;font-weight:700;color:#3B1E00;
+  background:linear-gradient(180deg,#FFB055,var(--gold) 48%,var(--gold-2));
+  box-shadow:0 14px 30px rgba(226,98,10,.30),inset 0 1px 0 rgba(255,255,255,.5)}
+.select:active{transform:scale(.985)}
+.select[disabled]{background:#EFE2D2;color:#A2917D;box-shadow:none}
+.back{position:absolute;top:calc(58px + env(safe-area-inset-top));right:14px;z-index:21;
+  width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;
+  box-shadow:0 6px 16px rgba(122,106,88,.14);font-size:15px;color:var(--gold-2)}
+.toast{position:fixed;left:50%;bottom:118px;transform:translate(-50%,14px);z-index:40;
+  background:#fff;color:var(--gold-2);border:1px solid var(--line);border-radius:999px;
+  padding:9px 16px;font-size:11.5px;font-weight:600;box-shadow:0 12px 26px rgba(122,106,88,.18);
+  opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:640px){
+  .stage{max-width:430px;margin:0 auto;box-shadow:0 0 60px rgba(122,106,88,.18)}
+  body{background:#F4E7D6}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="photo" id="photo">
+    <div class="track" id="track"></div>
+    <div class="ghost" id="ghost"><span><b>الصورة لسه مش جاهزة</b>القطعة دي هنصوّرها على الموديل حالًا — اختار قطعة تانية.</span></div>
+    <div class="dots" id="dots"></div>
+    <div class="hint" id="hint">اسحب ← للفّة حوالين الموديل</div>
+    <button class="spin" id="spin">▶ لفة ٣٦٠°</button>
+  </div>
+
+  <div class="top">
+    <div class="who">
+      <div class="av"><img src="logo-mark.png" alt="Fastyle"></div>
+      <div class="txt"><b>Fastyle</b><span>غرفة القياس</span></div>
+    </div>
+    <div class="acts">
+      <span class="pill"><i></i> موديل حقيقي</span>
+    </div>
+  </div>
+
+  <button class="back" id="back" aria-label="رجوع">↗</button>
+
+  <div class="rail" id="rail"></div>
+
+  <div class="sheet">
+    <div class="title-row">
+      <div>
+        <h1 id="pname">—</h1>
+        <div class="meta" id="pmeta">—</div>
+      </div>
+      <div class="price"><b id="pprice">—</b><small>شامل الشحن ٨٠ ج.م</small></div>
+    </div>
+    <div class="swatches" id="swatches"></div>
+    <button class="select" id="select">Select · اختار القطعة</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  // صورة الموديل لكل قطعة + اللون الظاهر فيها (لازم يطابق اسم لون في data.js)
+  var MODELS = {
+    "2884":{ f:"model-2884.jpg", c:"بيج"   },
+    "2997":{ f:"model-2997.jpg", c:"اسود"  },
+    "2998":{ f:"model-2998.jpg", c:"أسود"  },
+    "3003":{ f:"model-3003.jpg", c:"احمر"  },
+    "3033":{ f:"model-3033.jpg", c:"أسود"  },
+    "3040":{ f:"model-3040.jpg", c:"بيج"   },
+    "3050":{ f:"model-3050.jpg", c:"مينت"  },
+    "3051":{ f:"model-3051.jpg", c:"لبني", v:["model-3051.jpg","model-3051-q34.jpg","model-3051-side.jpg","model-3051-back.jpg"] },
+    "3057":{ f:"model-3057.jpg", c:"بيج"   },
+    "3135":{ f:"model-3135.jpg", c:"زيتي"  },
+    "3138":{ f:"model-3138.jpg", c:"جملي"  },
+    "2988":{ f:"model-2988.jpg", c:"كحلي"  }
+  };
+  var rail = document.getElementById('rail');
+  var img = document.getElementById('model');
+  var ghost = document.getElementById('ghost');
+  var cur = '3135';
+  var byId = {};
+  PRODUCTS.forEach(function(p){ byId[p.id] = p; });
+
+  function money(n){ return n.toLocaleString('en-US') + ' ج.م'; }
+
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove('show'); }, 2100);
+  }
+
+  function render(){
+    var p = byId[cur];
+    document.getElementById('pname').textContent = p.name;
+    var mc = MODELS[p.id] ? MODELS[p.id].c : (p.colors || [])[0];
+    document.getElementById('pmeta').textContent = p.category + ' · ' + mc + ' · مقاسات ' + p.sizes.join(' / ');
+    document.getElementById('pprice').textContent = money(p.price);
+    var sw = document.getElementById('swatches');
+    sw.innerHTML = '';
+    (p.colors || []).forEach(function(c, i){
+      var b = document.createElement('span');
+      b.className = 'sw' + (c === mc ? ' on' : '');
+      b.textContent = c; sw.appendChild(b);
+    });
+
+    var m = MODELS[p.id] ? MODELS[p.id].f : null;
+    var frames = MODELS[p.id] ? (MODELS[p.id].v || [MODELS[p.id].f]) : [];
+    var track = document.getElementById('track');
+    var dots = document.getElementById('dots');
+    track.innerHTML = frames.map(function(f){
+      return '<div class="slide"><img src="' + f + '" alt=""></div>';
+    }).join('');
+    dots.innerHTML = frames.map(function(_, i){ return '<i class="' + (i===0?'on':'') + '"></i>'; }).join('');
+    idx = 0; moveTo(0, false);
+    document.getElementById('hint').classList.toggle('off', frames.length < 2);
+    document.getElementById('spin').classList.toggle('on', frames.length > 1);
+    ghost.classList.toggle('on', !m);
+
+    Array.prototype.forEach.call(rail.children, function(b){
+      b.classList.toggle('sel', b.dataset.id === cur);
+    });
+
+    var btn = document.getElementById('select');
+    btn.disabled = !m;
+    btn.textContent = m ? 'Select · ' + money(p.price) : 'الصورة لسه مش جاهزة';
+  }
+
+  PRODUCTS.forEach(function(p){
+    var b = document.createElement('button');
+    b.className = 'pk' + (MODELS[p.id] ? '' : ' soon');
+    b.dataset.id = p.id;
+    b.title = p.name;
+    b.innerHTML = '<img src="' + (MODELS[p.id] ? MODELS[p.id].f : p.image) + '" alt="' + p.name + '">' + (MODELS[p.id] ? '' : '<b>قريبًا</b>');
+    b.onclick = function(){
+      cur = p.id; render();
+      if (!MODELS[p.id]) toast('لسه بنصوّر القطعة دي على الموديل');
+    };
+    rail.appendChild(b);
+  });
+
+  document.getElementById('select').onclick = function(){
+    if (MODELS[cur]) location.href = 'v8.html#/p/' + cur;
+  };
+  document.getElementById('pname').onclick = function(){ location.href = 'v8.html#/p/' + cur; };
+  document.getElementById('back').onclick = function(){ location.href = 'v8.html'; };
+
+  // ---- سحب أفقي بين زوايا الموديل ----
+  var idx = 0, nFrames = 0;
+  var track = document.getElementById('track');
+  function moveTo(i, animate){
+    var n = track.children.length; if (!n) return;
+    idx = Math.max(0, Math.min(n - 1, i));
+    track.style.transition = animate === false ? 'none' : '';
+    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+    var d = document.getElementById('dots').children;
+    for (var k = 0; k < d.length; k++) d[k].className = (k === idx ? 'on' : '');
+  }
+  (function(){
+    var stage = document.getElementById('photo');
+    var down = false, x0 = 0, dx = 0, w = 0;
+    stage.addEventListener('pointerdown', function(e){
+      if (track.children.length < 2) return;
+      down = true; x0 = e.clientX; dx = 0; w = stage.clientWidth;
+      track.style.transition = 'none';
+    });
+    stage.addEventListener('pointermove', function(e){
+      if (!down) return;
+      dx = e.clientX - x0;
+      track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + dx + 'px))';
+    });
+    function end(){
+      if (!down) return;
+      down = false;
+      var n = track.children.length;
+      if (dx < -50 && idx < n - 1) moveTo(idx + 1);
+      else if (dx > 50 && idx > 0) moveTo(idx - 1);
+      else moveTo(idx);
+      dx = 0;
+    }
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('pointerleave', end);
+  })();
+
+  // ---- زرار اللفّة: بيلف على الزوايا لوحده ----
+  var playing = false, playT = null;
+  document.getElementById('spin').onclick = function(){
+    var frames = MODELS[cur] && MODELS[cur].v ? MODELS[cur].v : null;
+    if (!frames || frames.length < 2) return;
+    if (playing){ clearInterval(playT); playing = false; this.textContent = '▶ لفة ٣٦٠°'; return; }
+    playing = true; this.textContent = '⏸ وقف';
+    var i = 0; idx = 0; moveTo(0);
+    playT = setInterval(function(){
+      i++;
+      if (i >= frames.length){ i = 0; }
+      moveTo(i);
+    }, 950);
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
