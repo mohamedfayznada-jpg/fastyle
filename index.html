@@ -513,8 +513,8 @@ body.pdp-open .buybar{display:flex}
   /* ---------- grid ---------- */
   var state = { cat: 'الكل' };
   function renderChips() {
-    var cats = ['الكل'];
-    ALL.forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
+    var cats = ['الكل', 'نسائي'];
+    ALL.forEach(function (p) { if (p.section === 'نسائي') return; if (cats.indexOf(p.category) < 0) cats.push(p.category); });
     document.getElementById('chips').innerHTML = cats.map(function (c) {
       return '<button class="chip' + (c === state.cat ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>';
     }).join('');
@@ -538,7 +538,11 @@ body.pdp-open .buybar{display:flex}
       '</div></article>';
   }
   function renderGrid() {
-    var list = ALL.filter(function (p) { return state.cat === 'الكل' || p.category === state.cat; });
+    var list = ALL.filter(function (p) {
+      if (state.cat === 'نسائي') return p.section === 'نسائي';
+      if (p.section === 'نسائي') return false;
+      return state.cat === 'الكل' || p.category === state.cat;
+    });
     document.getElementById('grid').innerHTML = list.map(cardHtml).join('');
     document.getElementById('countLbl').textContent = ar(list.length) + ' موديل · كل حاجة متاحة';
     observeReveals();
