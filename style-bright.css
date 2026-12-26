@@ -27,3 +27,18 @@ body::before{background:
 .skeleton{background:linear-gradient(90deg,#FFE9CE 25%,#FFF6E8 37%,#FFE9CE 63%);background-size:400% 100%}
 .zoom-btn{background:rgba(255,255,255,.88);color:var(--gold-2)}
 .btn-wa{background:#1FA855;color:#fff}
+
+/* خانات الإدخال: كريمي فاتح بدل الأسود — نفس لغة الصفحة */
+.field input,.field select,.field textarea{
+  background:#FFFDF8;
+  border:1px solid rgba(255,122,24,.26);
+  color:#2A2118;
+  box-shadow:0 1px 2px rgba(42,33,24,.04) inset;
+}
+.field input::placeholder,.field textarea::placeholder{color:#A79380;font-weight:600}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--gold-2);
+  box-shadow:0 0 0 3px rgba(255,122,24,.14);
+  background:#FFFFFF;
+}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--danger);background:#FFF6F2}
