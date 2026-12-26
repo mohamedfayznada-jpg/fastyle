@@ -82,12 +82,16 @@
       .filter(function (x) { return x.r && x.r.length === 2; });
   }
 
-  function guideHtml() {
+  function sizeRows() {
     var rows = weightRows();
-    if (!rows.length) {
-      if (!p.fit || p.fit.maxKg == null) return '';
-      rows = [{ size: p.fit.label, r: [p.fit.minKg, p.fit.maxKg] }];
-    }
+    if (rows.length) return rows;
+    if (p.fit && p.fit.maxKg != null) return [{ size: p.fit.label, r: [p.fit.minKg, p.fit.maxKg] }];
+    return [];
+  }
+
+  function guideHtml() {
+    var rows = sizeRows();
+    if (!rows.length) return '';
     return '<div class="modal" id="guideModal" hidden>' +
       '<div class="modal-card">' +
         '<button class="modal-x" type="button" data-close="1">✕</button>' +
@@ -114,12 +118,13 @@
   }
 
   function suggest(w) {
-    var rows = weightRows();
+    var rows = sizeRows();
     if (!rows.length) return null;
     for (var i = 0; i < rows.length; i++) {
-      if (w >= rows[i].r[0] && w <= rows[i].r[1]) return rows[i].size;
+      var lo = rows[i].r[0] == null ? 0 : rows[i].r[0];
+      if (w >= lo && w <= rows[i].r[1]) return rows[i].size;
     }
-    if (w < rows[0].r[0]) return rows[0].size;
+    if (w < (rows[0].r[0] == null ? 0 : rows[0].r[0])) return rows[0].size;
     return rows[rows.length - 1].size;
   }
 
