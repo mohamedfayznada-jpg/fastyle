@@ -21,7 +21,7 @@
       var en = FX.colorEn(it.color);
       parts.push(en ? bi(en, it.color) : it.color);
     }
-    return parts.join(' · ');
+    return parts.join('');
   }
 
   function render() {

@@ -402,3 +402,7 @@ body.nav-open{overflow:hidden}
 .calc label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .modal{background:rgba(42,33,24,.55)}
 .modal-card{box-shadow:0 30px 70px rgba(42,33,24,.28)}
+
+/* cart / order meta: items sit side by side, no stray separators on their own line */
+.meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px}
+.meta .bi{display:block}

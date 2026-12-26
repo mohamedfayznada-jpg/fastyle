@@ -57,14 +57,14 @@
   function itemsHtml() {
     return items.map(function (it) {
       var colEn = it.color ? FX.colorEn(it.color) : '';
+      var bits = [];
+      if (it.size) bits.push(/^[A-Za-z0-9 ]+$/.test(it.size) ? bi('Size ' + it.size, 'مقاس ' + it.size) : bi('One size', it.size));
+      if (it.color) bits.push(colEn ? bi(colEn, it.color) : it.color);
+      bits.push(bi('Qty ' + it.qty, 'الكمية'));
       return '<div class="oi">' +
         '<img src="' + it.image + '" alt="' + it.name + '" width="68" height="68">' +
         '<div><h4>' + (enOf(it) || it.name) + '<small>' + it.name + '</small></h4>' +
-          '<div class="meta">' +
-            (it.size ? (/^[A-Za-z0-9 ]+$/.test(it.size) ? bi('Size ' + it.size, 'مقاس ' + it.size) : bi('One size', it.size)) + ' · ' : '') +
-            (it.color ? (colEn ? bi(colEn, it.color) : it.color) + ' · ' : '') +
-            bi('Qty ' + it.qty, 'الكمية') +
-          '</div></div>' +
+          '<div class="meta">' + bits.join('') + '</div></div>' +
         '<div class="lp">' + priceText(it.price * it.qty) + '</div>' +
       '</div>';
     }).join('');
