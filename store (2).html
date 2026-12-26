@@ -399,14 +399,14 @@ body.mobile-mode .sec-title { font-size: 22px; }
 /* Lookbook with Interactive Mood Switcher + Keyboard Handle */
 .lookbook-stage {
   position: relative; margin-top: 22px; border-radius: var(--r-sm);
-  aspect-ratio: 16 / 9; overflow: hidden;
+  aspect-ratio: 16 / 9; max-height: 540px; overflow: hidden;
   background: #141413; border: 1px solid var(--line);
   user-select: none; touch-action: pan-y;
 }
 body.mobile-mode .lookbook-stage { aspect-ratio: 4 / 3; }
 .lb-img {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 22%; pointer-events: none;
+  object-fit: cover; object-position: 50% 8%; pointer-events: none;
   transition: filter 0.45s var(--ease);
 }
 .lb-clip { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); }
@@ -973,6 +973,52 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
 }
 .toast.on { transform: translate(-50%, 0); opacity: 1; }
 .empty-msg { padding: 48px 16px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+/* performance: off-screen cards are not laid out or painted until needed */
+.card{content-visibility:auto;contain-intrinsic-size:auto 430px}
+
+/* --- Fixes: Z-index hierarchy, clickable title, coupon, policy modal --- */
+.veil { z-index: 650 !important; }
+.pdp-modal { z-index: 700 !important; }
+.drawer { z-index: 720 !important; }
+.track-modal { z-index: 730 !important; }
+.policy-modal {
+  position: fixed; z-index: 740; top: 50%; left: 50%;
+  width: min(620px, calc(100% - 32px)); max-height: 82vh; overflow-y: auto;
+  border-radius: var(--r-md); background: var(--surface);
+  border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+  padding: 24px 26px;
+  transform: translate(-50%, -46%) scale(0.97); opacity: 0; pointer-events: none;
+  transition: transform 0.3s var(--ease-spring), opacity 0.24s var(--ease);
+}
+.policy-modal.on { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
+.policy-modal h3 { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+.policy-modal p, .policy-modal li { font-size: 13.5px; line-height: 1.85; color: var(--muted); }
+.policy-modal ul { padding-inline-start: 20px; margin: 8px 0 0; }
+.card-title { cursor: pointer; transition: color 0.18s var(--ease); }
+.card-title:hover { color: var(--accent); }
+.coupon-row { display: flex; gap: 6px; margin-bottom: 10px; }
+.coupon-row input {
+  flex: 1; height: 36px; padding: 0 10px; font-size: 12.5px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  background: var(--bg); color: var(--ink);
+}
+.coupon-row button {
+  height: 36px; padding: 0 14px; font-size: 12px; font-weight: 600;
+  border-radius: var(--r-sm); border: 1px solid var(--ink);
+  background: var(--ink); color: var(--bg); cursor: pointer;
+}
+.coupon-msg { font-size: 11.5px; color: var(--accent); margin: -6px 0 8px; }
+.col-chip {
+  width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong);
+  cursor: pointer; transition: transform 0.16s, box-shadow 0.16s;
+}
+.col-chip.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); transform: scale(1.08); }
+.ft-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr; }
+@media (max-width: 900px) { .ft-grid { grid-template-columns: repeat(2, 1fr); } }
+.ft-col a.wa-link { color: #25D366; font-weight: 600; text-decoration: none; }
+.ft-col a.wa-link:hover { text-decoration: underline; }
+
 </style>
 </head>
 <body>
@@ -1054,7 +1100,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   <!-- 1. Split-Stage Hero with Mouse Parallax -->
   <section class="hero-stage" id="top">
     <div class="split-pane" data-jump="رجالي">
-      <img src="3135.webp"\1>
+      <img src="3135.webp" alt="تشكيلة Fastyle الرجالي" width="900" height="1125" decoding="async" fetchpriority="high">
       <div class="pane-top"><span class="pane-chip"><i class="sq"></i>DROP 01 · MEN</span></div>
       <div class="pane-foot">
         <div>
@@ -1066,7 +1112,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     </div>
 
     <div class="split-pane end" data-jump="حريمي">
-      <img src="222-01.webp"\1>
+      <img src="222-01.webp" alt="تشكيلة Fastyle الحريمي" width="900" height="1125" decoding="async" fetchpriority="high">
       <div class="pane-top" style="justify-content:flex-end"><span class="pane-chip"><i class="sq"></i>DROP 02 · WOMEN</span></div>
       <div class="pane-foot">
         <span class="pane-arrow"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></span>
@@ -1120,9 +1166,9 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     </div>
 
     <div class="lookbook-stage" id="lbStage">
-      <img class="lb-img" src="222-02.webp" alt="حملة فاستايل الشتوية — القاهرة">
+      <img class="lb-img" src="222-02.webp" alt="حملة فاستايل الشتوية — القاهرة" width="900" height="1125" loading="lazy" decoding="async">
       <div class="lb-clip" id="lbClip">
-        <img class="lb-img fx-mono" id="lbFxImg" src="222-02.webp" alt="">
+        <img class="lb-img fx-mono" id="lbFxImg" src="222-02.webp" alt="" width="900" height="1125" loading="lazy" decoding="async">
       </div>
       <span class="lb-badge l">RAW DAYLIGHT</span>
       <span class="lb-badge r" id="lbMoodBadge">MONOCHROME</span>
@@ -1214,9 +1260,20 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
           <div id="szChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
         </div>
         <div class="adv-grp">
+          <span class="adv-lbl">اللون</span>
+          <div id="colChips" style="display:flex;gap:7px;flex-wrap:wrap;align-items:center"></div>
+        </div>
+        <div class="adv-grp">
+          <span class="adv-lbl">الحد الأدنى للسعر</span>
+          <div class="price-range-wrap">
+            <input class="ruler-slider" type="range" id="minPrice" min="0" max="1000" step="10" value="0" style="width:120px">
+            <strong id="minPriceLbl" style="font-size:12.5px;min-width:60px"><span class="num">0</span> ج.م</strong>
+          </div>
+        </div>
+        <div class="adv-grp">
           <span class="adv-lbl">الحد الأقصى للسعر</span>
           <div class="price-range-wrap">
-            <input class="ruler-slider" type="range" id="maxPrice" min="199" max="1100" step="10" value="1100" style="width:150px">
+            <input class="ruler-slider" type="range" id="maxPrice" min="199" max="1100" step="10" value="1100" style="width:140px">
             <strong id="maxPriceLbl" style="font-size:12.5px;min-width:68px"><span class="num">1,100</span> ج.م</strong>
           </div>
         </div>
@@ -1280,8 +1337,15 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
           <button type="button" id="ftTrack">تتبع طلبك</button>
         </div>
         <div class="ft-col">
+          <h4>السياسات والمساعدة</h4>
+          <button type="button" data-policy="exchange">سياسة الاستبدال والاسترجاع</button>
+          <button type="button" data-policy="privacy">سياسة الخصوصية</button>
+          <button type="button" data-policy="terms">الشروط والأحكام</button>
+          <button type="button" data-policy="faq">الأسئلة الشائعة</button>
+        </div>
+        <div class="ft-col">
           <h4>الدعم</h4>
-          <p>واتساب: <span class="num">01102057395</span></p>
+          <p>واتساب: <a class="wa-link num" dir="ltr" href="https://wa.me/201102057395" target="_blank" rel="noopener noreferrer">01102057395</a></p>
           <p>القاهرة — شحن لجميع المحافظات</p>
           <p>الدفع عند الاستلام</p>
         </div>
@@ -1303,7 +1367,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   </button>
   <div class="pdp-media-col">
     <div class="pdp-media" id="pdpMedia">
-      <img id="pdpImg" src="" alt="">
+      <img id="pdpImg" src="" alt="" width="900" height="1125" decoding="async">
       <span class="pdp-zoom-ico" aria-hidden="true">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
       </span>
@@ -1326,6 +1390,18 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     <button type="submit">بحث</button>
   </form>
   <div id="trackOut"></div>
+</div>
+
+
+<!-- Policy Modal -->
+<div class="policy-modal" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+  <div class="tm-hd" style="margin-bottom:14px">
+    <h3 id="policyTitle">السياسات</h3>
+    <button class="dr-close" id="policyClose" aria-label="إغلاق">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="policyBody"></div>
 </div>
 
 <!-- Wishlist Drawer -->
@@ -1372,7 +1448,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
 <script src="ship.js"></script>
 <script src="new-bi.js?v=96"></script>
 <script src="app.js"></script>
-<script src="concept-data.js"></script>
+<script src="concept-data.js?v=3"></script>
 <script>
 (function () {
   var ICON = {
@@ -1408,6 +1484,21 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     return { p: null, sla: '3–5 أيام عمل', na: false, unknown: true };
   }
 
+  /* مخزن واحد لكل أوردر: آنجزني بيرفض طلب فيه منتجات من أكتر من مخزن */
+  function cartSrcs() { return (typeof srcsOf === 'function') ? srcsOf(state.cart) : []; }
+  function srcLabel(s) { return (typeof FASTYLE_SHIP !== 'undefined' && FASTYLE_SHIP[s] && FASTYLE_SHIP[s].label) ? FASTYLE_SHIP[s].label : s; }
+  function multiSrcNotice() {
+    var list = cartSrcs();
+    if (list.length < 2) return '';
+    var groups = list.map(function (s) {
+      var items = state.cart.filter(function (it) { return (it.src || 'angazny') === s; });
+      var sum = items.reduce(function (a, it) { return a + (Number(it.price) || 0) * (Number(it.qty) || 1); }, 0);
+      return '<div class="sum-line"><span>' + srcLabel(s) + ' · ' + items.length + ' قطعة</span><span><span class="num">' + fmt(sum) + '</span> ج.م</span></div>';
+    }).join('');
+    return '<div class="sla-note" style="color:var(--accent);align-items:flex-start">' + ICON.clock +
+      '<span><b>الحقيبة فيها منتجات من ' + list.length + ' مخازن.</b> آنجزني مش بيقبل أوردر من أكتر من مخزن — الأوردر هيتقسم ' + list.length + ' أوردر، وكل أوردر عليه شحن 80 ج.م لوحده. شيل منتجات المخزن التاني واطلبها في أوردر منفصل.</span></div>' + groups;
+  }
+
   var SIZE_ORDER = ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
   var ALL_SIZES = (function () {
     var seen = [];
@@ -1430,7 +1521,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
 
   var state = {
     filter: 'الكل', q: '', sort: 'feat',
-    sizeFilter: null, maxPrice: PRICE_CEIL,
+    sizeFilter: null, colorFilter: null, minPrice: 0, maxPrice: PRICE_CEIL, coupon: '', couponMsg: '',
     cardColorIdx: {},
     wish: [],
     cart: loadCart(),
@@ -1459,19 +1550,18 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     scrollProg.style.width = pct + '%';
   }, { passive: true });
 
-  var secSpy = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        var id = e.target.id;
-        document.querySelectorAll('#navLinks a[data-sec]').forEach(function (a) {
-          a.classList.toggle('active', a.dataset.sec === id);
-        });
-      }
+  function updateNavSpy() {
+    var lb = document.getElementById('lookbook');
+    var cat = document.getElementById('catalog');
+    var activeId = '';
+    if (cat && cat.getBoundingClientRect().top <= 180) activeId = 'catalog';
+    else if (lb && lb.getBoundingClientRect().top <= 260) activeId = 'lookbook';
+    document.querySelectorAll('#navLinks a[data-sec]').forEach(function (a) {
+      a.classList.toggle('active', a.dataset.sec === activeId);
     });
-  }, { threshold: 0.35 });
-  ['lookbook', 'catalog'].forEach(function (id) {
-    var el = document.getElementById(id); if (el) secSpy.observe(el);
-  });
+  }
+  window.addEventListener('scroll', updateNavSpy, { passive: true });
+  updateNavSpy();
 
   /* Subtle Mouse Parallax on Split Hero */
   var hero = document.getElementById('top');
@@ -1612,16 +1702,59 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     updateFilterDot(); renderGrid();
   });
 
+  var colChipsBox = document.getElementById('colChips');
+  if (colChipsBox) {
+    var colSeen = {};
+    var colList = [];
+    PRODUCTS.forEach(function (p) {
+      (p.colors || []).forEach(function (c) {
+        if (c && c.n && !colSeen[c.n] && colList.length < 14) {
+          colSeen[c.n] = true;
+          colList.push(c);
+        }
+      });
+    });
+    colChipsBox.innerHTML = colList.map(function (c) {
+      return '<button type="button" class="col-chip" style="background:' + c.h + '" title="' + c.n + '" aria-label="لون ' + c.n + '" data-cf="' + c.n + '"></button>';
+    }).join('');
+    colChipsBox.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cf]'); if (!b) return;
+      var val = b.dataset.cf;
+      state.colorFilter = (state.colorFilter === val) ? null : val;
+      colChipsBox.querySelectorAll('.col-chip').forEach(function (x) { x.classList.toggle('on', x.dataset.cf === state.colorFilter); });
+      updateFilterDot(); renderGrid();
+    });
+  }
+
+  var minPriceEl = document.getElementById('minPrice');
+  var minPriceLbl = document.getElementById('minPriceLbl');
+  if (minPriceEl) {
+    minPriceEl.addEventListener('input', function () {
+      state.minPrice = Number(minPriceEl.value);
+      if (state.minPrice > state.maxPrice) {
+        state.maxPrice = state.minPrice;
+        maxPriceEl.value = state.maxPrice;
+        maxPriceLbl.innerHTML = '<span class="num">' + fmt(state.maxPrice) + '</span> ج.م';
+      }
+      minPriceLbl.innerHTML = '<span class="num">' + fmt(state.minPrice) + '</span> ج.م';
+      updateFilterDot(); renderGrid();
+    });
+  }
+
   var maxPriceEl = document.getElementById('maxPrice');
   var maxPriceLbl = document.getElementById('maxPriceLbl');
   maxPriceEl.addEventListener('input', function () {
     state.maxPrice = Number(maxPriceEl.value);
+    if (state.minPrice > state.maxPrice) {
+      state.minPrice = state.maxPrice;
+      if (minPriceEl) { minPriceEl.value = state.minPrice; minPriceLbl.innerHTML = '<span class="num">' + fmt(state.minPrice) + '</span> ج.م'; }
+    }
     maxPriceLbl.innerHTML = '<span class="num">' + fmt(state.maxPrice) + '</span> ج.م';
     updateFilterDot(); renderGrid();
   });
 
   function updateFilterDot() {
-    var active = !!(state.sizeFilter || state.maxPrice < PRICE_CEIL);
+    var active = !!(state.sizeFilter || state.colorFilter || state.minPrice > 0 || state.maxPrice < PRICE_CEIL);
     document.getElementById('ftDot').classList.toggle('show', active);
   }
   document.getElementById('advToggle').addEventListener('click', function () {
@@ -1630,11 +1763,13 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     this.classList.toggle('on', p.classList.contains('open'));
   });
   document.getElementById('clearFilters').addEventListener('click', function () {
-    state.filter = 'الكل'; state.q = ''; state.sizeFilter = null; state.maxPrice = PRICE_CEIL;
+    state.filter = 'الكل'; state.q = ''; state.sizeFilter = null; state.colorFilter = null; state.minPrice = 0; state.maxPrice = PRICE_CEIL;
     document.getElementById('searchInput').value = '';
     maxPriceEl.value = PRICE_CEIL;
     maxPriceLbl.innerHTML = '<span class="num">' + fmt(PRICE_CEIL) + '</span> ج.م';
     szChipsBox.querySelectorAll('.sz-chip').forEach(function (x) { x.classList.remove('on'); });
+    if (colChipsBox) colChipsBox.querySelectorAll('.col-chip').forEach(function (x) { x.classList.remove('on'); });
+    if (minPriceEl) { minPriceEl.value = 0; minPriceLbl.innerHTML = '<span class="num">0</span> ج.م'; }
     updateFilterDot(); setFilter('الكل');
     showToast('تم مسح جميع الفلاتر');
   });
@@ -1660,10 +1795,17 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
       if (state.filter === 'رجالي' || state.filter === 'حريمي') { if (p.section !== state.filter) return false; }
       else if (state.filter !== 'الكل') { if (p.cat !== state.filter) return false; }
       if (state.sizeFilter && p.sizes.indexOf(state.sizeFilter) === -1) return false;
-      if (p.price > state.maxPrice) return false;
+      if (state.colorFilter && !(p.colors || []).some(function (c) { return c.n === state.colorFilter; })) return false;
+      if (p.price < state.minPrice || p.price > state.maxPrice) return false;
       if (state.q) {
-        var s = (p.name + ' ' + p.code + ' ' + p.cat).toLowerCase();
-        if (s.indexOf(state.q.toLowerCase()) === -1) return false;
+        var norm = function (v) {
+          return String(v || '').toLowerCase()
+            .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+            .replace(/ترينج/g, 'ترنج').replace(/سويت شيرت/g, 'سويتشيرت')
+            .replace(/شميز/g, 'شيميز').replace(/كابشو|كبيشو/g, 'كابيتشو');
+        };
+        var s = norm(p.name + ' ' + p.code + ' ' + p.cat);
+        if (s.indexOf(norm(state.q)) === -1) return false;
       }
       return true;
     });
@@ -1688,7 +1830,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
           '<div class="card-media" data-open="' + p.id + '">' +
             (p.tag ? '<span class="card-tag' + (p.hot ? ' hot' : '') + '">' + p.tag + '</span>' : '') +
             '<button class="wish-btn' + (wished ? ' on' : '') + '" data-wish="' + p.id + '" aria-label="المفضلة">' + ICON.heart + '</button>' +
-            '<img id="cimg-' + p.id + '" src="' + activeCol.img + '" alt="' + p.name + ' - ' + activeCol.n + '">' +
+            '<img id="cimg-' + p.id + '" src="' + (activeCol.thumb||activeCol.img) + '" alt="' + p.name + ' - ' + activeCol.n + '" width="900" height="1125" loading="lazy" decoding="async">' +
             '<div class="card-sheen"></div>' +
             '<div class="quick-dock" onclick="event.stopPropagation()">' +
               '<div class="qd-label"><span>إضافة سريعة (' + activeCol.n + ')</span><span>اختر المقاس</span></div>' +
@@ -1812,16 +1954,52 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   var veil = document.getElementById('veil');
   var pdpModal = document.getElementById('pdpModal');
   var trackModal = document.getElementById('trackModal');
+  var policyModal = document.getElementById('policyModal');
   var wishDrawer = document.getElementById('wishDrawer');
   var drawer = document.getElementById('drawer');
 
   function closeAll() {
     pdpModal.classList.remove('on');
     trackModal.classList.remove('on');
+    if (policyModal) policyModal.classList.remove('on');
     wishDrawer.classList.remove('on');
     drawer.classList.remove('on');
     veil.classList.remove('on');
+    document.body.style.overflow = '';
   }
+
+  var POLICIES = {
+    exchange: {
+      t: 'سياسة الاستبدال والاسترجاع',
+      b: '<ul><li>المعاينة متاحة قبل دفع أي مبلغ عند الاستلام.</li><li>يمكن الاستبدال أو الاسترجاع خلال 14 يومًا من الاستلام بشرط أن تكون القطعة بحالتها الأصلية وغير مستخدمة وبملصقاتها.</li><li>في حال وجود عيب صناعة أو مقاس مختلف عن الطلب، يتكفل المتجر بمصاريف الشحن كاملة.</li><li>لطلب استبدال أو استرجاع تواصل معنا على واتساب: <a class="wa-link num" dir="ltr" href="https://wa.me/201102057395" target="_blank" rel="noopener noreferrer">01102057395</a>.</li></ul>'
+    },
+    privacy: {
+      t: 'سياسة الخصوصية',
+      b: '<p>نستخدم بياناتك (الاسم، رقم الهاتف، العنوان) فقط لتأكيد الطلب وتوصيله إليك ولا نشاركها مع أي طرف خارجي سوى شركة الشحن لتنفيذ التوصيل. لا يتم طلب أو تخزين أي بيانات بطاقات بنكية لأن الدفع يتم عند الاستلام.</p>'
+    },
+    terms: {
+      t: 'الشروط والأحكام',
+      b: '<ul><li>الأسعار المعروضة بالجنيه المصري وشاملة قيمة المنتج فقط قبل مصاريف الشحن.</li><li>تُحسب مصاريف الشحن حسب المحافظة وتُحصّل مع المبلغ عند الاستلام.</li><li>يتم تأكيد الطلب هاتفيًا قبل الشحن لضمان دقة المقاس واللون والعنوان.</li></ul>'
+    },
+    faq: {
+      t: 'الأسئلة الشائعة',
+      b: '<ul><li><strong>مدة التوصيل:</strong> من 3 إلى 5 أيام عمل حسب المحافظة.</li><li><strong>طريقة الدفع:</strong> كاش عند الاستلام مع إمكانية المعاينة.</li><li><strong>اختيار المقاس:</strong> استخدم حاسبة المقاس بالوزن داخل صفحة كل منتج.</li><li><strong>تعديل الطلب:</strong> تواصل معنا عبر واتساب قبل خروج الشحنة.</li></ul>'
+    }
+  };
+  function openPolicy(key) {
+    var d = POLICIES[key]; if (!d || !policyModal) return;
+    closeAll();
+    document.getElementById('policyTitle').textContent = d.t;
+    document.getElementById('policyBody').innerHTML = d.b;
+    policyModal.classList.add('on');
+    veil.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  var pClose = document.getElementById('policyClose');
+  if (pClose) pClose.addEventListener('click', closeAll);
+  document.querySelectorAll('[data-policy]').forEach(function (el) {
+    el.addEventListener('click', function () { openPolicy(el.dataset.policy); });
+  });
   veil.addEventListener('click', closeAll);
 
   /* Keyboard Shortcuts */
@@ -1876,6 +2054,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     renderPDP(p);
     pdpModal.classList.add('on');
     veil.classList.add('on');
+    document.body.style.overflow = 'hidden';
   }
 
   function renderPDP(p) {
@@ -1885,7 +2064,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
 
     pdpThumbs.innerHTML = p.colors.length > 1
       ? p.colors.map(function (c, i) {
-          return '<button class="pdp-th' + (i === state.pdpColorIdx ? ' on' : '') + '" data-pth="' + i + '" title="' + c.n + '"><img src="' + c.img + '" alt="' + c.n + '"></button>';
+          return '<button class="pdp-th' + (i === state.pdpColorIdx ? ' on' : '') + '" data-pth="' + i + '" title="' + c.n + '"><img src="' + c.img + '" alt="' + c.n + '" width="160" height="200" loading="lazy" decoding="async"></button>';
         }).join('')
       : '';
     pdpThumbs.style.display = p.colors.length > 1 ? 'flex' : 'none';
@@ -1922,11 +2101,18 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
         }).join('') + '</div>' +
       '</div>' +
 
-      '<div class="ruler-box">' +
-        '<div class="ruler-top"><span>حاسبة المقاس بالوزن</span><span class="ruler-out">' + state.pdpWeight + ' كجم · المقترح ' + rec + '</span></div>' +
-        '<input class="ruler-slider" type="range" id="weightRange" min="48" max="125" value="' + state.pdpWeight + '">' +
-        '<div class="ruler-ticks"><span>48 كجم</span><span>70 كجم</span><span>95 كجم</span><span>125 كجم</span></div>' +
-      '</div>' +
+      (function () {
+        var wMin = Math.max(40, Math.min(60, Number(p.minW) || 48));
+        var wMax = Math.max(wMin + 20, Number(p.maxW) || 125);
+        var curW = Math.min(wMax, Math.max(wMin, state.pdpWeight));
+        var mid1 = Math.round(wMin + (wMax - wMin) / 3);
+        var mid2 = Math.round(wMin + 2 * (wMax - wMin) / 3);
+        return '<div class="ruler-box">' +
+          '<div class="ruler-top"><span>حاسبة المقاس بالوزن</span><span class="ruler-out">' + curW + ' كجم · المقترح ' + rec + '</span></div>' +
+          '<input class="ruler-slider" type="range" id="weightRange" min="' + wMin + '" max="' + wMax + '" value="' + curW + '">' +
+          '<div class="ruler-ticks"><span>' + wMin + ' كجم</span><span>' + mid1 + ' كجم</span><span>' + mid2 + ' كجم</span><span>' + wMax + ' كجم</span></div>' +
+        '</div>';
+      })() +
 
       '<div class="pdp-actions">' +
         '<button class="pdp-add" id="pdpAddBtn">' + ICON.bag + '<span>أضف للحقيبة — ' + fmt(p.price) + ' ج.م</span></button>' +
@@ -1934,7 +2120,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
       '</div>' +
       '<div class="pdp-guar">' +
         '<span>' + ICON.check + ' معاينة قبل الدفع</span>' +
-        '<span>الشحن بيتحدد مع تأكيد الأوردر · الدفع عند الاستلام</span>' +
+        '<span>' + (govInfo.na ? 'غير متاح الشحن لـ ' + state.gov : (govInfo.p != null ? 'الشحن لـ ' + state.gov + ': ' + fmt(govInfo.p) + ' ج.م' : 'الشحن يتحدد مع تأكيد الأوردر')) + ' · الدفع عند الاستلام</span>' +
       '</div>';
 
     pdpBody.querySelectorAll('[data-pc]').forEach(function (b) {
@@ -1961,7 +2147,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   var wishBody = document.getElementById('wishBody');
   function openWishDrawer() {
     closeAll(); renderWishDrawer();
-    wishDrawer.classList.add('on'); veil.classList.add('on');
+    wishDrawer.classList.add('on'); veil.classList.add('on'); document.body.style.overflow = 'hidden';
   }
   function renderWishDrawer() {
     if (!state.wish.length) {
@@ -1972,7 +2158,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
       var p = findP(id); if (!p) return '';
       var col = p.colors[0];
       return '<div class="cart-row">' +
-        '<img src="' + col.img + '" alt="' + p.name + '" style="cursor:pointer" data-open="' + p.id + '">' +
+        '<img src="' + col.img + '" alt="' + p.name + '" style="cursor:pointer" data-open="' + p.id + '" width="160" height="200" loading="lazy" decoding="async">' +
         '<div><h4 class="cr-nm">' + p.name + '</h4><div class="cr-meta">' + p.section + ' · <span class="num">' + fmt(p.price) + '</span> ج.م</div>' +
         '<button class="cr-rm" data-wrm="' + p.id + '" style="margin-top:8px">إزالة من المفضلة</button></div>' +
         '<button class="cr-move" data-wmove="' + p.id + '">نقل للحقيبة</button>' +
@@ -1998,7 +2184,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     closeAll();
     if (code) document.getElementById('trackInput').value = code;
     renderTrack(document.getElementById('trackInput').value.trim());
-    trackModal.classList.add('on'); veil.classList.add('on');
+    trackModal.classList.add('on'); veil.classList.add('on'); document.body.style.overflow = 'hidden';
   }
   function renderTrack(no) {
     var out = document.getElementById('trackOut');
@@ -2066,14 +2252,14 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   function addToCart(p, sz, col, img) {
     var found = state.cart.filter(function (i) { return i.id === p.id && i.size === sz && i.color === col; })[0];
     if (found) found.qty += 1;
-    else state.cart.push({ id: p.id, code: p.code, name: p.name, size: sz, color: col, price: p.price, qty: 1, img: img || p.colors[0].img });
+    else state.cart.push({ id: p.id, code: p.code, name: p.name, size: sz, color: col, price: p.price, qty: 1, src: p.src || 'angazny', img: img || p.colors[0].img });
     updateBadge();
     showToast('تمت الإضافة: ' + p.name + ' (' + sz + ')');
     if (drawer.classList.contains('on')) renderDrawer();
   }
   function openDrawer() {
     closeAll(); state.drawerMode = 'cart'; renderDrawer();
-    drawer.classList.add('on'); veil.classList.add('on');
+    drawer.classList.add('on'); veil.classList.add('on'); document.body.style.overflow = 'hidden';
   }
   document.getElementById('openBag').addEventListener('click', openDrawer);
   document.getElementById('ftBag').addEventListener('click', openDrawer);
@@ -2112,6 +2298,8 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     var sub = subtotal();
     var info = shipInfo(state.gov);
     var ship = null;
+    var _ms = cartSrcs().length > 1;
+    var msNote = '<div class="sla-note" style="color:var(--accent)">' + ICON.clock + '<span>الحقيبة فيها منتجات من أكتر من مخزن — شيل منتجات المخزن التاني الأول.</span></div>';
 
     if (state.drawerMode === 'done') {
       document.getElementById('drTitle').textContent = 'تم تسجيل الطلب';
@@ -2139,21 +2327,42 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
 
     if (state.drawerMode === 'checkout') {
       document.getElementById('drTitle').textContent = 'بيانات إتمام الطلب';
+      var areaHints = {
+        'القاهرة': 'مثال: مدينة نصر، المعادي، مصر الجديدة',
+        'الجيزة': 'مثال: الدقي، المهندسين، 6 أكتوبر',
+        'الإسكندرية': 'مثال: سموحة، سيدي جابر، محرم بك',
+        'المنوفية': 'مثال: شبين الكوم، قويسنا، منوف'
+      };
+      var areaHint = areaHints[state.gov] || 'اكتب اسم المدينة أو المنطقة';
+      var ckGovOpts = GOVS.map(function (g) {
+        return '<option value="' + g + '"' + (g === state.gov ? ' selected' : '') + '>' + g + '</option>';
+      }).join('');
+      var ckShip = info.p;
+      var ckTotal = ckShip != null ? sub + ckShip : sub;
       drBody.innerHTML =
         '<form id="ckForm" novalidate style="display:flex;flex-direction:column;gap:12px">' +
           '<div class="ck-field" id="fName"><label>الاسم بالكامل</label><input id="ckName" placeholder="مثال: محمد أحمد علي"><span class="ck-err">اكتب الاسم بالكامل (3 حروف على الأقل)</span></div>' +
           '<div class="ck-field" id="fPhone"><label>رقم الموبايل</label><input id="ckPhone" type="tel" dir="ltr" placeholder="01012345678" style="text-align:right"><span class="ck-err">أدخل رقم موبايل مصري صحيح (010/011/012/015)</span></div>' +
-          '<div class="ck-field" id="fArea"><label>المنطقة / المدينة (' + state.gov + ')</label><input id="ckArea" placeholder="مثال: شبين الكوم، وسط البلد"><span class="ck-err">اكتب اسم المنطقة</span></div>' +
+          '<div class="ck-field" id="fPhone2"><label>رقم موبايل بديل (اختياري)</label><input id="ckPhone2" type="tel" dir="ltr" placeholder="01112345678" style="text-align:right"></div>' +
+          '<div class="ck-field"><label>المحافظة</label><select id="ckGovSel" style="height:40px;padding:0 10px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--bg);color:var(--ink)">' + ckGovOpts + '</select></div>' +
+          '<div class="ck-field" id="fArea"><label>المنطقة / المدينة (' + state.gov + ')</label><input id="ckArea" placeholder="' + areaHint + '"><span class="ck-err">اكتب اسم المنطقة</span></div>' +
           '<div class="ck-field" id="fAddr"><label>العنوان بالتفصيل (' + state.gov + ')</label><textarea id="ckAddr" rows="3" placeholder="الشارع، رقم العمارة، الدور، الشقة"></textarea><span class="ck-err">اكتب العنوان بالتفصيل (8 حروف على الأقل)</span></div>' +
+          '<div class="ck-field" id="fNotes"><label>ملاحظات التوصيل (اختياري)</label><input id="ckNotes" placeholder="مثال: الاتصال قبل الوصول بنصف ساعة"></div>' +
           '<div class="ship-prog" style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px">' + ICON.check + '<span>الدفع كاش عند الاستلام · توصيل خلال ' + info.sla + '.</span></div>' +
+          '<div style="font-size:11.5px;color:var(--muted)">بتأكيد الطلب فأنت توافق على <button type="button" id="ckPolBtn" style="background:none;border:none;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer;font-size:11.5px">سياسة الاستبدال والاسترجاع</button>.</div>' +
         '</form>';
       drFoot.innerHTML =
-        '<div class="sum-line tot"><span>الإجمالي (قبل الشحن)</span><b>' + fmt(sub) + ' ج.م</b></div>' +
-        '<div class="hint-line" style="margin-top:4px">الشحن بيتحدد مع تأكيد الأوردر · الدفع عند الاستلام.</div>' +
-        '<button class="dr-cta" id="confirmBtn"><span>تأكيد الطلب الآن</span>' + ICON.arrowL + '</button>' +
+        multiSrcNotice() +
+        '<div class="sum-line"><span>المجموع الفرعي</span><span><span class="num">' + fmt(sub) + '</span> ج.م</span></div>' +
+        '<div class="sum-line"><span>الشحن (' + state.gov + ')</span><span>' + (info.na ? 'غير متاح' : (ckShip != null ? '<span class="num">' + fmt(ckShip) + '</span> ج.م' : 'يتحدد عند التأكيد')) + '</span></div>' +
+        '<div class="sum-line tot"><span>' + (ckShip != null ? 'الإجمالي شامل الشحن' : 'الإجمالي (قبل الشحن)') + '</span><b>' + fmt(ckTotal) + ' ج.م</b></div>' +
+        (info.na ? '<div class="sla-note" style="color:var(--accent)">' + ICON.clock + '<span>الشحن لهذه المحافظة غير متاح حاليًا.</span></div>' : (_ms ? msNote : '<button class="dr-cta" id="confirmBtn"><span>تأكيد الطلب الآن</span>' + ICON.arrowL + '</button>')) +
         '<button class="sb-btn" id="backCart" style="justify-content:center;height:38px;color:var(--ink);border-color:var(--line-strong)">' + ICON.arrowR + '<span>العودة للحقيبة</span></button>';
+      document.getElementById('ckGovSel').addEventListener('change', function (e) { state.gov = e.target.value; renderDrawer(); });
+      document.getElementById('ckPolBtn').addEventListener('click', function () { openPolicy('exchange'); });
       document.getElementById('backCart').addEventListener('click', function () { state.drawerMode = 'cart'; renderDrawer(); });
-      document.getElementById('confirmBtn').addEventListener('click', function () {
+      var _cbtn = document.getElementById('confirmBtn'); if (_cbtn) _cbtn.addEventListener('click', function () {
+        if (cartSrcs().length > 1) { showToast('الأوردر لازم يكون من مخزن واحد — شيل منتجات المخزن التاني'); return; }
         var nm = document.getElementById('ckName').value.trim();
         var ph = document.getElementById('ckPhone').value.replace(/[\s-]/g, '');
         var ar = document.getElementById('ckArea').value.trim();
@@ -2168,9 +2377,9 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
 
         var si = shipInfo(state.gov);
         var payload = {
-          name: nm, mobile: ph, mobile2: '',
-          governorate: state.gov, city: ar, street: ad, landmark: '', notes: '',
-          shipping: null,
+          name: nm, mobile: ph, mobile2: (document.getElementById('ckPhone2') ? document.getElementById('ckPhone2').value.trim() : ''),
+          governorate: state.gov, city: ar, street: ad, landmark: '', notes: (document.getElementById('ckNotes') ? document.getElementById('ckNotes').value.trim() : ''),
+          shipping: si.p,
           items: state.cart.map(function (it) {
             return { code: String(it.id), name: it.name, size: it.size || '', color: it.color || '', qty: it.qty, price: it.price };
           })
@@ -2222,7 +2431,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     drBody.innerHTML =
       state.cart.map(function (it, idx) {
         return '<div class="cart-row">' +
-          '<img src="' + it.img + '" alt="' + it.name + '">' +
+          '<img src="' + it.img + '" alt="' + it.name + '" width="160" height="200" loading="lazy" decoding="async">' +
           '<div>' +
             '<h4 class="cr-nm">' + it.name + '</h4>' +
             '<div class="cr-meta">' + it.color + ' · ' + it.size + ' · كود <span class="num">' + it.code + '</span></div>' +
@@ -2253,16 +2462,26 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     var govOpts = GOVS.map(function (g) {
       return '<option value="' + g + '"' + (g === state.gov ? ' selected' : '') + '>' + g + '</option>';
     }).join('');
+    var shipVal = info.p;
+    var grandTotal = shipVal != null ? sub + shipVal : sub;
     drFoot.innerHTML =
       '<div class="gov-row"><span>المحافظة</span><div class="sel-wrap"><select id="govSel">' + govOpts + '</select>' + ICON.chev + '</div></div>' +
       '<div class="sla-note">' + ICON.clock + '<span>مدة التوصيل المتوقعة: ' + info.sla + '</span></div>' +
+      '<div class="coupon-row"><input id="couponInput" placeholder="كود الخصم (اختياري)" value="' + (state.coupon || '') + '"><button type="button" id="couponBtn">تطبيق</button></div>' +
+      (state.couponMsg ? '<div class="coupon-msg">' + state.couponMsg + '</div>' : '') +
+      multiSrcNotice() +
       '<div class="sum-line"><span>المجموع الفرعي</span><span><span class="num">' + fmt(sub) + '</span> ج.م</span></div>' +
-      '<div class="sum-line"><span>الشحن (' + state.gov + ')</span><span>يتحدد مع تأكيد الأوردر</span></div>' +
-      '<div class="hint-line" style="margin-top:4px">الشحن بيتحدد حسب المحافظة وقت تأكيد الطلب، وبيتحصل عند الاستلام.</div>' +
-      '<div class="sum-line tot"><span>الإجمالي (قبل الشحن)</span><b>' + fmt(sub) + ' ج.م</b></div>' +
-      (info.na ? '<div class="sla-note" style="color:var(--accent)">' + ICON.clock + '<span>الشحن للمحافظة دي غير متاح — فيه قطعة في الحقيبة مش بتتشحن هناك.</span></div>' : '<button class="dr-cta" id="goCk"><span>متابعة إتمام الطلب</span>' + ICON.arrowL + '</button>') +
+      '<div class="sum-line"><span>الشحن (' + state.gov + ')</span><span>' + (info.na ? 'غير متاح' : (shipVal != null ? '<span class="num">' + fmt(shipVal) + '</span> ج.م' : 'يتحدد عند التأكيد')) + '</span></div>' +
+      '<div class="sum-line tot"><span>' + (shipVal != null ? 'الإجمالي شامل الشحن' : 'الإجمالي (قبل الشحن)') + '</span><b>' + fmt(grandTotal) + ' ج.م</b></div>' +
+      (info.na ? '<div class="sla-note" style="color:var(--accent)">' + ICON.clock + '<span>الشحن للمحافظة دي غير متاح — فيه قطعة في الحقيبة مش بتتشحن هناك.</span></div>' : (_ms ? msNote : '<button class="dr-cta" id="goCk"><span>متابعة إتمام الطلب</span>' + ICON.arrowL + '</button>')) +
       '<div class="barcode"></div>';
     document.getElementById('govSel').addEventListener('change', function (e) { state.gov = e.target.value; renderDrawer(); });
+    document.getElementById('couponBtn').addEventListener('click', function () {
+      var code = (document.getElementById('couponInput').value || '').trim().toUpperCase();
+      state.coupon = code;
+      state.couponMsg = code ? 'كود الخصم غير صالح أو غير مفعل حاليًا.' : '';
+      renderDrawer();
+    });
     var goCkBtn = document.getElementById('goCk');
     if (goCkBtn) goCkBtn.addEventListener('click', function () { state.drawerMode = 'checkout'; renderDrawer(); });
   }
