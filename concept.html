@@ -1375,7 +1375,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
 <script src="ship.js"></script>
 <script src="new-bi.js?v=96"></script>
 <script src="app.js"></script>
-<script src="concept-data.js?v=2"></script>
+<script src="concept-data.js?v=3"></script>
 <script>
 (function () {
   var ICON = {
@@ -1691,7 +1691,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
           '<div class="card-media" data-open="' + p.id + '">' +
             (p.tag ? '<span class="card-tag' + (p.hot ? ' hot' : '') + '">' + p.tag + '</span>' : '') +
             '<button class="wish-btn' + (wished ? ' on' : '') + '" data-wish="' + p.id + '" aria-label="المفضلة">' + ICON.heart + '</button>' +
-            '<img id="cimg-' + p.id + '" src="' + activeCol.img + '" alt="' + p.name + ' - ' + activeCol.n + '" width="900" height="1125" loading="lazy" decoding="async">' +
+            '<img id="cimg-' + p.id + '" src="' + (activeCol.thumb||activeCol.img) + '" alt="' + p.name + ' - ' + activeCol.n + '" width="900" height="1125" loading="lazy" decoding="async">' +
             '<div class="card-sheen"></div>' +
             '<div class="quick-dock" onclick="event.stopPropagation()">' +
               '<div class="qd-label"><span>إضافة سريعة (' + activeCol.n + ')</span><span>اختر المقاس</span></div>' +
