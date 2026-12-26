@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fastyle — أساسيات الشتا</title>
+<style>
+@font-face{font-family:Lemonada;src:url(lemonada-arabic.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{--cream:#FFF6E8;--paper:#FBF2E1;--ink:#2E2419;--ink2:#8A7860;--acc:#E4691B;--gold:#C79A2E;--line:rgba(46,36,25,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--cream);color:var(--ink);font-family:Lemonada,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto}
+/* ---- top bar: minimal ---- */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+ padding:14px 18px;background:linear-gradient(180deg,rgba(255,246,232,.96),rgba(255,246,232,.72) 70%,transparent)}
+.top .lbl{font-size:9px;letter-spacing:3px;color:var(--ink2)}
+.top img{width:96px}
+/* ---- cover ---- */
+.cover{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 26px}
+.cover .ph{position:relative;flex:1;min-height:62svh;overflow:hidden;background:#F3E7D3}
+.cover .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.cover .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,246,232,0) 45%,rgba(255,246,232,.9) 92%)}
+.cover .txt{padding:0 20px;margin-top:-46px;position:relative;z-index:2}
+.kick{font-size:9px;letter-spacing:4px;color:var(--acc);margin-bottom:10px}
+h1{font-size:44px;line-height:1.16;font-weight:700;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--acc)}
+.cover .meta{display:flex;gap:14px;margin-top:14px;font-size:10px;color:var(--ink2);flex-wrap:wrap}
+.cover .meta b{color:var(--ink);font-weight:700}
+.scrollhint{margin:18px 20px 0;display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:2px;color:var(--ink2)}
+.scrollhint i{display:block;width:1px;height:26px;background:linear-gradient(180deg,var(--acc),transparent);animation:dn 1.8s ease-in-out infinite}
+@keyframes dn{0%,100%{transform:translateY(-4px);opacity:.4}50%{transform:translateY(4px);opacity:1}}
+/* ---- editorial spread ---- */
+.spread{padding:64px 20px 0}
+.spread .num{font-size:11px;letter-spacing:3px;color:var(--gold)}
+.spread h2{font-size:30px;line-height:1.3;margin:8px 0 10px;font-weight:700}
+.spread p{font-size:11.5px;line-height:2.1;color:var(--ink2);max-width:34ch}
+.full{margin-top:26px;position:relative}
+.full img{width:100%;display:block}
+.full .cap{position:absolute;bottom:0;right:0;left:0;padding:14px 18px;display:flex;justify-content:space-between;align-items:flex-end;
+ background:linear-gradient(0deg,rgba(46,36,25,.42),transparent);color:#FFF6E8;font-size:10px}
+.full .cap b{font-size:13px}
+/* ---- tiny index ---- */
+.idx{display:flex;gap:18px;flex-wrap:wrap;padding:44px 20px 8px;border-bottom:1px solid var(--line);margin:0 0 0}
+.idx a{font-size:11px;color:var(--ink2);letter-spacing:1px}
+.idx a.on{color:var(--acc);border-bottom:1px solid var(--acc);padding-bottom:3px}
+/* ---- big two-up ---- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 14px 0}
+.duo figure{background:#F3E7D3}
+.duo img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.duo figcaption{padding:8px 2px 14px;display:flex;justify-content:space-between;gap:6px;font-size:10px}
+.duo figcaption b{color:var(--acc);white-space:nowrap}
+/* ---- single look ---- */
+.look{padding:56px 20px 0;text-align:center}
+.look img{width:100%;margin-bottom:18px}
+.look .t{font-size:24px;font-weight:700;line-height:1.4}
+.look .p{font-size:13px;color:var(--acc);margin-top:6px}
+.look .note{font-size:10px;color:var(--ink2);margin-top:10px;line-height:1.9}
+/* ---- product sheet ---- */
+.pdp{padding:64px 0 0;background:var(--paper)}
+.pdp .shot{position:relative}
+.pdp .shot img{width:100%}
+.pdp .sheet{background:var(--cream);margin:-26px 0 0;position:relative;border-radius:22px 22px 0 0;padding:22px 20px 30px}
+.pdp .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pdp h3{font-size:22px;font-weight:700;line-height:1.35}
+.pdp .price{font-size:20px;color:var(--acc);white-space:nowrap}
+.pdp .sub{font-size:10px;color:var(--ink2);margin-top:6px;letter-spacing:1px}
+.sizes{display:flex;gap:8px;margin-top:18px}
+.sizes span{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px}
+.sizes span.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.pdp .desc{font-size:11px;line-height:2.1;color:var(--ink2);margin-top:16px}
+.pdp .cta{display:flex;align-items:center;justify-content:space-between;margin-top:22px;gap:12px}
+.pdp .cta a{background:var(--acc);color:#FFF6E8;padding:15px 26px;border-radius:999px;font-size:13px;font-weight:700;flex:1;text-align:center}
+.pdp .cta .w{font-size:10px;color:var(--ink2);line-height:1.8}
+/* ---- footer ---- */
+.ft{margin-top:60px;padding:34px 20px 46px;text-align:center;border-top:1px solid var(--line)}
+.ft img{width:120px;margin:0 auto 12px}
+.ft p{font-size:9.5px;color:var(--ink2);line-height:2}
+.ft .big{font-size:15px;color:var(--ink);letter-spacing:1px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="top"><span class="lbl">شتاء ٢٦</span><img src="logo-header-s.png" alt="Fastyle"><span class="lbl">القاهرة</span></div>
+
+<section class="cover">
+  <div class="ph"><img id="cv" src="0206-02.webp" alt=""></div>
+  <div class="txt">
+    <div class="kick">المجموعة الجديدة</div>
+    <h1>أساسيات<br><em>الشتا</em></h1>
+    <div class="meta" id="cvmeta"></div>
+  </div>
+  <div class="scrollhint"><i></i> اسحب لتحت</div>
+</section>
+
+<section class="spread">
+  <div class="num">٠١ — الحكاية</div>
+  <h2>قطع دافية<br>تتلبس كل يوم</h2>
+  <p>جوخ، ترنجات، وقمصان — مقاسات من S لـ4XL، وسعر مكتوب قبل ما تسأل. بتعاين الشحنة قبل ما تدفع.</p>
+  <div class="full" id="f1"></div>
+</section>
+
+<nav class="idx" id="idx"></nav>
+
+<section class="duo" id="duo"></section>
+
+<section class="look" id="look"></section>
+
+<section class="spread">
+  <div class="num">٠٢ — التفاصيل</div>
+  <h2>كل حاجة مكتوبة</h2>
+  <p>المقاس بالوزن، اللون، والسعر. مفيش مفاجآت في الفاتورة، والدفع كاش عند الاستلام.</p>
+  <div class="full" id="f2"></div>
+</section>
+
+<section class="pdp" id="pdp"></section>
+
+<footer class="ft">
+  <img src="logo-header-s.png" alt="Fastyle">
+  <div class="big">FASTYLE · CLOTHING BRAND</div>
+  <p>القاهرة · EST. 2024 · دفع عند الاستلام<br>معاينة قبل الدفع · استبدال ١٤ يوم</p>
+</footer>
+
+<script src="data-w.js"></script>
+<script src="data-v2.js"></script>
+<script>
+(function(){
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+function pr(p){return ar(p)+' ج.م';}
+var W=(typeof WOMEN!=='undefined')?WOMEN.filter(function(x){return x.gallery&&x.gallery.length;}):[];
+var M=(typeof PRODUCTS!=='undefined')?PRODUCTS.filter(function(x){return x.gallery&&x.gallery.length;}):[];
+var ALL=W.concat(M);
+if(!ALL.length)return;
+
+/* الغلاف: أول صورة FULL من الحريمي (موديل واقف) */
+var cover=W.filter(function(p){return /-0[23]\.webp$/.test(p.image);})[0]||W[0]||M[0];
+document.getElementById('cv').src=cover.gallery[0]||cover.image;
+document.getElementById('cvmeta').innerHTML='<span><b>'+ar(ALL.length)+'</b> قطعة</span><span><b>S – 4XL</b></span><span>دفع عند الاستلام</span>';
+
+/* سبريد ١ */
+var sp1=W[5]||W[0];
+document.getElementById('f1').innerHTML='<img src="'+(sp1.gallery[1]||sp1.image)+'" alt=""><div class="cap"><b>'+sp1.name+'</b><span>'+pr(sp1.price)+'</span></div>';
+
+/* فهرس صغير */
+var cats=[];ALL.forEach(function(p){if(p.category&&cats.indexOf(p.category)<0)cats.push(p.category);});
+document.getElementById('idx').innerHTML='<a class="on" href="#">الكل</a>'+cats.slice(0,5).map(function(c){return '<a href="#">'+c+'</a>';}).join('');
+
+/* ديوهات */
+var pick=[];for(var i=0;i<6;i++){var p=ALL[(i*7+3)%ALL.length];if(p)pick.push(p);}
+document.getElementById('duo').innerHTML=pick.map(function(p){
+  return '<figure><img src="'+(p.gallery[0]||p.image)+'" alt="'+p.name+'" loading="lazy"><figcaption><span>'+p.name.slice(0,16)+'</span><b>'+pr(p.price)+'</b></figcaption></figure>';
+}).join('');
+
+/* لوك واحد كبير */
+var L=W[12]||ALL[3];
+document.getElementById('look').innerHTML='<img src="'+(L.gallery[0]||L.image)+'" alt="" loading="lazy"><div class="t">'+L.name+'</div><div class="p">'+pr(L.price)+'</div><div class="note">'+(L.sizes||'')+' · متاح للطلب دلوقتي</div>';
+
+/* سبريد ٢ */
+var sp2=M[2]||ALL[1];
+document.getElementById('f2').innerHTML='<img src="'+(sp2.gallery[1]||sp2.image)+'" alt=""><div class="cap"><b>'+sp2.name+'</b><span>'+pr(sp2.price)+'</span></div>';
+
+/* صفحة المنتج */
+var P=M[0]||ALL[0];
+var sizes=(P.sizes&&P.sizes.length)?P.sizes:['L','XL','XXL'];
+document.getElementById('pdp').innerHTML=
+ '<div class="shot"><img src="'+(P.gallery[0]||P.image)+'" alt=""></div>'
++'<div class="sheet"><div class="row1"><h3>'+P.name+'</h3><div class="price">'+pr(P.price)+'</div></div>'
++'<div class="sub">كود '+ar(P.code||P.id)+' · دفعة شتاء ٢٦</div>'
++'<div class="sizes">'+sizes.map(function(s,i){return '<span'+(i===1?' class="on"':'')+'>'+s+'</span>';}).join('')+'</div>'
++'<div class="desc">'+(P.desc||'').slice(0,150)+'</div>'
++'<div class="cta"><a href="#">ضيف للسلة</a><div class="w">الدفع كاش عند الاستلام<br>معاينة قبل الدفع</div></div></div>';
+})();
+</script>
+</body>
+</html>
