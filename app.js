@@ -119,7 +119,7 @@ function orderText(order) {
   });
   lines.push('');
   if (order.shipping != null) lines.push('الشحن: ' + money(order.shipping) + ' ' + STORE.currency);
-  else lines.push('الشحن: يتحدد حسب المحافظة عند التأكيد');
+  else lines.push('الشحن: ٨٠ ج.م لكل المحافظات');
   lines.push('الإجمالي: ' + money(order.total) + ' ' + STORE.currency + ' (الدفع عند الاستلام)');
   if (order.ref) lines.push('رقم الطلب: ' + order.ref);
   return lines.join('\n');

@@ -1684,11 +1684,12 @@ const EO_GEO = {
 }
 };
 
-/* أسعار الشحن: مفيش شحن ثابت في المتجر. الشحن بيتحدد من المحافظة (جدول آنجزني).
-   أي محافظة مش موجودة هنا = «يتحدد عند التأكيد» — مفيش رقم مخترع. */
+/* الشحن: ٨٠ ج.م لكل المحافظات — ده سعر آنجزني الفعلي اللي بيحصّل بيه.
+   لو محمد بعت جدول مختلف لكل محافظة، بيتكتب في EO_SHIP وبياخد الأولوية على الـ٨٠. */
 var EO_SHIP = {};
+var EO_SHIP_FLAT = 80;
 function shipFor(gov) {
-  if (!gov) return null;
-  var v = EO_SHIP[gov];
-  return (typeof v === 'number' && v > 0) ? v : null;
+  var v = gov ? EO_SHIP[gov] : null;
+  if (typeof v === 'number' && v > 0) return v;
+  return EO_SHIP_FLAT;
 }
