@@ -24,9 +24,13 @@
       <a href="new.html?section=%D8%B1%D8%AC%D8%A7%D9%84%D9%8A">Men<small>رجالي</small></a>
       <a href="track.html">Track order<small>تتبع طلبك</small></a>
     </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
     <a class="cart-btn" href="new-cart.html">Cart <span class="cart-count empty" data-cart-count>0</span></a>
   </div>
 </header>
+<div class="nav-drawer" id="navDrawer" aria-hidden="true"></div>
 
 <main class="wrap">
   <section class="n-hero">
@@ -137,10 +141,45 @@
     { id: 'تونيك', en: 'Tunics', ar: 'تونيك' },
     { id: 'أخرى', en: 'More', ar: 'أخرى' }
   ];
+  var drawer = document.getElementById('navDrawer');
+  var navToggle = document.getElementById('navToggle');
   var chipBox = document.getElementById('chips');
   chipBox.innerHTML = chips.map(function (c, i) {
     return '<button class="chip-n' + (i === 0 ? ' on' : '') + '" data-chip="' + c.id + '">' + c.en + '<small>' + c.ar + '</small></button>';
   }).join('');
+  if (drawer) {
+    drawer.innerHTML = '<div class="drawer-title">Shop by category<small>اتفرج حسب القسم</small></div>' +
+      chips.map(function (c) {
+        return '<button class="chip-n" data-chip="' + c.id + '">' + c.en + '<small>' + c.ar + '</small></button>';
+      }).join('');
+    drawer.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-chip]');
+      if (!b) return;
+      applyChip(b.dataset.chip);
+      document.body.classList.remove('nav-open');
+      if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+  if (navToggle) {
+    navToggle.addEventListener('click', function () {
+      var open = document.body.classList.toggle('nav-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    });
+  }
+
+  function applyChip(id) {
+    state.section = null; state.cat = null;
+    if (id === 'women') state.section = 'حريمي';
+    else if (id === 'men') state.section = 'رجالي';
+    else if (id !== 'all') state.cat = id;
+    state.all = true;
+    chipBox.querySelectorAll('.chip-n').forEach(function (x) { x.classList.toggle('on', x.dataset.chip === id); });
+    render();
+    var g = document.getElementById('grid');
+    if (g) window.scrollTo({ top: g.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
+  }
+
   chipBox.addEventListener('click', function (e) {
     var b = e.target.closest('[data-chip]');
     if (!b) return;
