@@ -395,3 +395,10 @@ body.nav-open{overflow:hidden}
 .fit-line{margin-top:8px}
 .fit-line .bi .en{font-family:'Jost',sans-serif;font-size:12px;color:var(--ink-soft)}
 .fit-line .bi .ar{font-size:12px;color:var(--muted)}
+
+/* calculator input + modal scrim stay light and readable */
+.calc input{background:#fff;border:1px solid var(--line-strong);color:var(--ink);border-radius:12px;font-family:'Jost',sans-serif;font-size:15px;padding:11px 14px}
+.calc input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,122,24,.12)}
+.calc label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.modal{background:rgba(42,33,24,.55)}
+.modal-card{box-shadow:0 30px 70px rgba(42,33,24,.28)}

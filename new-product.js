@@ -86,7 +86,7 @@
     var rows = weightRows();
     if (!rows.length) {
       if (!p.fit || p.fit.maxKg == null) return '';
-      rows = [{ size: p.fit.label, r: [p.fit.minKg || '—', p.fit.maxKg] }];
+      rows = [{ size: p.fit.label, r: [p.fit.minKg, p.fit.maxKg] }];
     }
     return '<div class="modal" id="guideModal" hidden>' +
       '<div class="modal-card">' +
@@ -96,7 +96,10 @@
             'الأرقام تقديرية من التاجر، والمقاس النهائي بنأكده معاك في مكالمة التأكيد.') + '</p>' +
         '<table class="size-table"><thead><tr><th>' + bi('Size', 'المقاس') + '</th><th>' + bi('Weight', 'الوزن') + '</th></tr></thead><tbody>' +
           rows.map(function (x) {
-            return '<tr data-row="' + x.size + '"><td>' + x.size + '</td><td>' + bi(x.r[0] + ' – ' + x.r[1] + ' kg', 'من ' + x.r[0] + ' لـ ' + x.r[1] + ' كجم') + '</td></tr>';
+            var cell = (x.r[0] == null)
+              ? bi('Up to ' + x.r[1] + ' kg', 'حتى ' + x.r[1] + ' كجم')
+              : bi(x.r[0] + ' – ' + x.r[1] + ' kg', 'من ' + x.r[0] + ' لـ ' + x.r[1] + ' كجم');
+            return '<tr data-row="' + x.size + '"><td>' + x.size + '</td><td>' + cell + '</td></tr>';
           }).join('') +
         '</tbody></table>' +
         '<div class="calc">' +
