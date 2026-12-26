@@ -55,7 +55,7 @@
 
   <div class="n-head">
     <div>
-      <h2>Best sale product</h2>
+      <h2>Best sellers</h2>
       <div class="sub">أكثر القطع طلبًا</div>
     </div>
     <button type="button" class="see-all" id="seeAll">See more<small style="display:block;font-family:Lemonada;font-size:9px;color:#8A7A66;font-weight:400">شوف الكل</small></button>
@@ -125,9 +125,17 @@
     { id: 'women', en: 'Women', ar: 'حريمي' },
     { id: 'men', en: 'Men', ar: 'رجالي' },
     { id: 'ترنجات', en: 'Tracksuits', ar: 'ترنجات' },
+    { id: 'سويتشيرتات وهودي', en: 'Sweatshirts', ar: 'سويتشيرتات' },
     { id: 'قمصان', en: 'Shirts', ar: 'قمصان' },
+    { id: 'بنطلونات', en: 'Trousers', ar: 'بنطلونات' },
     { id: 'جواكت', en: 'Jackets', ar: 'جواكت' },
-    { id: 'بنطلونات', en: 'Trousers', ar: 'بنطلونات' }
+    { id: 'بالطو وترنش', en: 'Coats', ar: 'بالطو' },
+    { id: 'فساتين', en: 'Dresses', ar: 'فساتين' },
+    { id: 'طقم', en: 'Sets', ar: 'أطقم' },
+    { id: 'اسدال', en: 'Abayas', ar: 'اسدال' },
+    { id: 'سالوبيت', en: 'Jumpsuits', ar: 'سالوبيت' },
+    { id: 'تونيك', en: 'Tunics', ar: 'تونيك' },
+    { id: 'أخرى', en: 'More', ar: 'أخرى' }
   ];
   var chipBox = document.getElementById('chips');
   chipBox.innerHTML = chips.map(function (c, i) {
@@ -144,6 +152,25 @@
     else if (id === 'men') state.section = 'رجالي';
     else if (id !== 'all') state.cat = id;
     render();
+  });
+
+  /* nav Women/Men filters the grid in place */
+  document.querySelectorAll('.site-header .nav a[href*="section="]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var u = new URLSearchParams(a.getAttribute('href').split('?')[1] || '');
+      var sec = u.get('section');
+      state.section = sec; state.cat = null; state.q = ''; state.all = true;
+      var q = document.getElementById('q'); if (q) q.value = '';
+      chipBox.querySelectorAll('.chip-n').forEach(function (x) {
+        var id = x.dataset.chip;
+        var on = (sec === 'حريمي' && id === 'women') || (sec === 'رجالي' && id === 'men');
+        x.classList.toggle('on', on);
+      });
+      render();
+      var g = document.getElementById('grid');
+      if (g) window.scrollTo({ top: g.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
+    });
   });
 
   /* search */
