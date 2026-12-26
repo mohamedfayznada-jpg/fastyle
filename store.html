@@ -456,7 +456,7 @@ footer .fine{margin-top:30px;padding-top:16px;border-top:1px solid rgba(246,239,
       else c.push({key:key,id:p.id,name:p.name,price:(p.price===''?0:p.price),size:sel.size,color:sel.color,image:imgs[0],qty:1});
       writeCart(c); paintCart(); toast('اتضافت للسلة');
     });
-    document.getElementById('goBtn').addEventListener('click',function(){ location.href='index.html' });
+    document.getElementById('goBtn').addEventListener('click',function(){ location.href='order.html' });
     sheet.classList.add('on'); veil.classList.add('on'); document.body.style.overflow='hidden';
     history.replaceState(null,'','#p/'+encodeURIComponent(p.id));
   }
@@ -466,8 +466,8 @@ footer .fine{margin-top:30px;padding-top:16px;border-top:1px solid rgba(246,239,
     var a=e.target.closest('.p'); if(a) openSheet(a.dataset.id); });
   document.getElementById('shClose').addEventListener('click',closeSheet);
   veil.addEventListener('click',closeSheet);
-  document.getElementById('bagBtn').addEventListener('click',function(){ location.href='index.html' });
-  document.getElementById('cbarGo').addEventListener('click',function(){ location.href='index.html' });
+  document.getElementById('bagBtn').addEventListener('click',function(){ location.href='cart.html' });
+  document.getElementById('cbarGo').addEventListener('click',function(){ location.href='order.html' });
 
   var ok=document.getElementById('ok'), t;
   function toast(m){ ok.textContent=m; ok.classList.add('on'); clearTimeout(t); t=setTimeout(function(){ok.classList.remove('on')},1600) }
