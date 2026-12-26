@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart — Fastyle</title>
+<meta name="description" content="Review your order — cash on delivery, shipping by governorate.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="new.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="new.html"><img src="logo-header-s.png" alt="Fastyle — Clothing Brand"></a>
+    <nav class="nav">
+      <a href="new.html">Shop<small>المتجر</small></a>
+      <a href="new.html?section=%D8%AD%D8%B1%D9%8A%D9%85%D9%8A">Women<small>حريمي</small></a>
+      <a href="new.html?section=%D8%B1%D8%AC%D8%A7%D9%84%D9%8A">Men<small>رجالي</small></a>
+      <a href="track.html">Track order<small>تتبع طلبك</small></a>
+    </nav>
+    <a class="cart-btn" href="new-cart.html">Cart <span class="cart-count empty" data-cart-count>0</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="n-head">
+    <div>
+      <h2>Your bag</h2>
+      <div class="sub">السلة</div>
+    </div>
+  </div>
+
+  <div class="cart-layout" id="cartLayout">
+    <div class="panel">
+      <h2>Items<small style="font-family:Lemonada;font-size:10px;color:#8A7A66;display:block;margin-top:4px">القطع</small></h2>
+      <div id="cartList"></div>
+      <div class="totals" id="summary"></div>
+    </div>
+
+    <div class="panel" id="orderPanel">
+      <h2>Good to know<small style="font-family:Lemonada;font-size:10px;color:#8A7A66;display:block;margin-top:4px">معلومات مهمة</small></h2>
+      <ul class="note-list">
+        <li><b>Shipping:</b> حسب المحافظة، وبيتحصل عند الاستلام.</li>
+        <li><b>Payment:</b> cash on delivery — مفيش دفع أونلاين.</li>
+        <li><b>Delivery:</b> بنكلمك نأكد الطلب، وبنحدد معاك ميعاد التوصيل حسب المحافظة.</li>
+        <li><b>Support:</b> واتساب 01102057395 — للاستفسار بس، الطلب بيتم من الموقع.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo-header-s.png" alt="Fastyle — Clothing Brand">
+        <div>
+          <div class="fname">Fastyle</div>
+          <p>Online store · shipping by governorate · cash on delivery<br>متجر أونلاين · الشحن حسب المحافظة · دفع عند الاستلام</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/201102057395" target="_blank" rel="noopener">WhatsApp 01102057395</a>
+        <a href="new.html">Shop</a>
+        <a href="new-cart.html">Cart</a>
+        <a href="track.html">Track order</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Fastyle — Mohamed Fayez</span>
+      <span dir="rtl">كل الطلبات بتتأكد بالتليفون قبل الشحن</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data-v2.js"></script>
+<script src="data-w.js"></script>
+<script src="app.js"></script>
+<script src="cart.js?v=94"></script>
+<script>
+(function () {
+  document.querySelectorAll('a[href="order.html"]').forEach(function (a) { a.href = 'new-order.html'; });
+  document.querySelectorAll('a[href^="product.html"]').forEach(function (a) {
+    a.href = a.getAttribute('href').replace('product.html', 'new-product.html');
+  });
+  updateCartCount();
+})();
+</script>
+</body>
+</html>
