@@ -114,8 +114,8 @@ const PRODUCTS = [
   "image": "3057.webp",
   "gallery": [
    "3057.webp",
-   "3057-model.webp",
    "3057-color2.webp",
+   "3057-model.webp",
    "3057-g1.webp",
    "3057-g2.webp",
    "3057-g3.webp",
@@ -180,8 +180,8 @@ const PRODUCTS = [
   "image": "2998.webp",
   "gallery": [
    "2998.webp",
-   "2998-model.webp",
-   "2998-color2.webp"
+   "2998-color2.webp",
+   "2998-model.webp"
   ],
   "colorImages": {
    "جنزاري": "2998.webp"
@@ -335,10 +335,10 @@ const PRODUCTS = [
   "colors": [
    "أسود"
   ],
-  "image": "3033-model.webp",
+  "image": "3033-color2.webp",
   "gallery": [
-   "3033-model.webp",
-   "3033-color2.webp"
+   "3033-color2.webp",
+   "3033-model.webp"
   ],
   "colorImages": {},
   "desc": "وصف المنتجيتميز الترنج بتصميم أوفر سايز عصري مع بنطلون واسع (وايد ليج)، ومصنوع من خامة الميلتون المصنوعة من القطن ومزود بطباعة فوم بارزة تضفي لمسة أنيقة ومميزة على التصميم، مما يجعله الخيار المثالي لإطلالة مريحة وعملية تناسب الاستخدام اليومي.مقاسات المنتجالمقاس L: يناسب الأوزان من 50 إلى 70 كيلوجرام.المقاس XL: يناسب الأوزان من 70 إلى 80 كيلوجرام.المقاس XXL: يناسب الأوزان من 80 إلى 95 كيلوجرام.المقاس XXXL: يناسب الأوزان من 95 إلى 110 كيلوجرام.ألوان المنتجأسودجنزاريشانيهكحلي",
@@ -394,8 +394,8 @@ const PRODUCTS = [
   "image": "2997.webp",
   "gallery": [
    "2997.webp",
-   "2997-model.webp",
-   "2997-color2.webp"
+   "2997-color2.webp",
+   "2997-model.webp"
   ],
   "colorImages": {
    "زيتي": "2997.webp"
@@ -443,10 +443,10 @@ const PRODUCTS = [
    "لبني",
    "ابيض"
   ],
-  "image": "2884-model.webp",
+  "image": "2884-color2.webp",
   "gallery": [
-   "2884-model.webp",
    "2884-color2.webp",
+   "2884-model.webp",
    "2884-g1.webp",
    "2884-g2.webp",
    "2884-g3.webp",
@@ -504,8 +504,8 @@ const PRODUCTS = [
   "image": "3051.webp",
   "gallery": [
    "3051.webp",
-   "3051-model.webp",
    "3051-color2.webp",
+   "3051-model.webp",
    "3051-g1.webp",
    "3051-g2.webp",
    "3051-g3.webp",
@@ -570,8 +570,8 @@ const PRODUCTS = [
   "image": "3050.webp",
   "gallery": [
    "3050.webp",
-   "3050-model.webp",
    "3050-color2.webp",
+   "3050-model.webp",
    "3050-g1.webp",
    "3050-g2.webp",
    "3050-g3.webp",
@@ -635,8 +635,8 @@ const PRODUCTS = [
   "image": "3040.webp",
   "gallery": [
    "3040.webp",
-   "3040-model.webp",
    "3040-color2.webp",
+   "3040-model.webp",
    "3040-g1.webp",
    "3040-g2.webp"
   ],
@@ -687,8 +687,8 @@ const PRODUCTS = [
   "image": "3003.webp",
   "gallery": [
    "3003.webp",
-   "3003-model.webp",
-   "3003-color2.webp"
+   "3003-color2.webp",
+   "3003-model.webp"
   ],
   "colorImages": {
    "اسود": "3003.webp"

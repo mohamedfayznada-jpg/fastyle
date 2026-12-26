@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fastyle — بوستر سينما</title>
+<style>
+@font-face{font-family:Lemonada;src:url(lemonada-arabic.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{--cream:#FFF6E6;--ink:#2E2419;--gold:#C79A2E;--orange:#E4691B;--soft:rgba(46,36,25,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#20180F;font-family:Lemonada,system-ui,sans-serif;color:var(--ink);padding:0 0 40px}
+.poster{max-width:460px;margin:0 auto;background:var(--cream);position:relative;overflow:hidden}
+.poster:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(120% 60% at 50% -10%,rgba(199,154,46,.20),transparent 60%),
+ radial-gradient(90% 50% at 50% 110%,rgba(228,105,27,.14),transparent 60%);pointer-events:none}
+.top{position:relative;padding:16px 18px 0;display:flex;justify-content:space-between;align-items:center}
+.top img{width:112px}
+.top .rate{font-size:9px;border:1px solid var(--ink);padding:3px 7px;letter-spacing:1px}
+.above{position:relative;text-align:center;font-size:10px;letter-spacing:3px;color:var(--orange);margin-top:14px}
+.huge{position:relative;text-align:center;font-size:44px;line-height:1.1;font-weight:700;margin:6px 0 2px}
+.huge span{display:block;color:var(--orange)}
+.sub{position:relative;text-align:center;font-size:11px;color:#6B5A45;margin-bottom:14px;letter-spacing:1px}
+.stage{position:relative;margin:0 18px;border:1px solid var(--soft);background:#F3E6CE}
+.stage img{width:100%;display:block;mix-blend-mode:multiply}
+.stage .tag{position:absolute;top:10px;right:10px;background:var(--cream);border:1px solid var(--gold);font-size:9px;padding:3px 8px}
+.credits{position:relative;margin:16px 18px 0;text-align:center;font-size:9.5px;color:#6B5A45;line-height:2;letter-spacing:.5px}
+.credits b{color:var(--ink)}
+.strip{position:relative;margin-top:18px;background:#2E2419;padding:14px 0;overflow:hidden}
+.strip .holes{position:absolute;inset:0;background-image:radial-gradient(circle,#FFF6E6 2.6px,transparent 2.7px);background-size:18px 18px;background-position:0 3px;opacity:.55}
+.reel{display:flex;gap:10px;padding:0 14px;overflow-x:auto;scrollbar-width:none;position:relative}
+.reel::-webkit-scrollbar{display:none}
+.frame{flex:0 0 108px;background:var(--cream);padding:5px 5px 7px}
+.frame img{width:100%;height:118px;object-fit:cover;display:block}
+.frame .n{font-size:8.5px;margin-top:4px;line-height:1.6;color:#4A3B2A}
+.frame .n b{color:var(--orange);display:block;font-size:10px}
+.cta{position:relative;margin:18px 18px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;
+ border-top:1px solid var(--soft);padding-top:14px;font-size:10px;color:#6B5A45}
+.cta a{background:linear-gradient(180deg,#F7A24B,var(--orange));color:#3B1E00;padding:11px 18px;border-radius:999px;
+ font-size:12px;font-weight:700;text-decoration:none}
+.foot{position:relative;text-align:center;font-size:8.5px;color:#8A7860;margin-top:16px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="top"><img src="logo-header-s.png" alt="Fastyle"><div class="rate">عموم · ٤XL · كاش</div></div>
+  <div class="above">في كل المتجر · شتاء ٢٦</div>
+  <h1 class="huge">أساسيات<span>الشتا</span></h1>
+  <div class="sub" id="sub">قصة قصيرة عن الدفا</div>
+  <div class="stage"><span class="tag" id="tag">لوك ٠١</span><img id="hero" src="3135.webp" alt=""></div>
+  <div class="credits" id="credits"></div>
+  <div class="strip"><div class="holes"></div><div class="reel" id="reel"></div></div>
+  <div class="cta"><span>الدفع كاش عند الاستلام<br>معاينة قبل الدفع</span><a href="cart.html">احجز قطعتك</a></div>
+  <div class="foot">FASTYLE · CLOTHING BRAND · EST. 2024</div>
+</div>
+<script src="data-v2.js"></script>
+<script>
+(function(){
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+function pr(p){return ar(p)+' ج.م';}
+var P=(typeof PRODUCTS!=='undefined')?PRODUCTS.filter(function(x){return !x.out;}):[];
+var h=P[0];
+if(h){document.getElementById('hero').src=h.image;document.getElementById('tag').textContent='لوك ٠١ · '+h.name;document.getElementById('sub').textContent=h.name+' · '+pr(h.price);}
+var cats=[];P.forEach(function(p){if(p.category&&cats.indexOf(p.category)<0)cats.push(p.category);});
+document.getElementById('credits').innerHTML='<b>بطولة</b> '+ar(P.length)+' قطعة &nbsp;·&nbsp; <b>إخراج</b> Fastyle<br><b>أقسام</b> '+cats.slice(0,3).join(' · ')+'<br><b>مدة العرض</b> من ٣ إلى ٥ أيام عمل';
+var r='';
+P.slice(0,14).forEach(function(p,i){
+  r+='<div class="frame"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy"><div class="n">'+ar(String(i+1).padStart(2,'0'))+' · '+p.name.slice(0,18)+'<b>'+pr(p.price)+'</b></div></div>';
+});
+document.getElementById('reel').innerHTML=r;
+})();
+</script>
+</body>
+</html>
