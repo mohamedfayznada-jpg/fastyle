@@ -173,7 +173,7 @@
               (weightRows().length ? ' · <button class="link-btn" type="button" data-guide="1">' + bi('Size guide', 'دليل المقاسات') + '</button>' : '') +
               '</span></div><div class="opts" data-group="size">' + sizes + '</div></div>'
           : '<div class="opt-group"><div class="opt-label">' + bi('Size', 'المقاس') +
-              '<span class="opt-right">' + bi('One size', p.sizes[0]) + '</span></div></div>') +
+              '<span class="opt-right">' + bi('One size', '<span dir="rtl">' + p.sizes[0] + '</span>') + '</span></div></div>') +
         (p.colors.length > 1
           ? '<div class="opt-group"><div class="opt-label">' + bi('Colour', 'اللون') +
               '<span class="opt-right">' + (sel.color ? colorLabel(sel.color) : bi('Select colour', 'اختار لون')) + '</span></div>' +
@@ -200,8 +200,21 @@
         '<button class="btn btn-gold" id="add2"' + ((out || blocked) ? ' disabled' : '') + '>' + addLabel + '</button>' +
       '</div>';
 
-    if (out) document.body.classList.remove('has-sticky');
-    else document.body.classList.add('has-sticky');
+    if (out) {
+      document.body.classList.remove('has-sticky');
+    } else if ('IntersectionObserver' in window) {
+      var buy = document.getElementById('add');
+      if (buy) {
+        var io = new IntersectionObserver(function (entries) {
+          document.body.classList.toggle('has-sticky', !entries[0].isIntersecting);
+        }, { threshold: 0.2 });
+        io.observe(buy);
+      } else {
+        document.body.classList.add('has-sticky');
+      }
+    } else {
+      document.body.classList.add('has-sticky');
+    }
 
     var host = document.getElementById('guideHost');
     if (!host) {
