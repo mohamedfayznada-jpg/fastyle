@@ -1,4 +1,4 @@
-// Fastyle — كتالوج الحريمي — webp · سعر بيع نهائي · spin = animated webp
+// Fastyle — كتالوج الحريمي — webp · سعر بيع نهائي · spin = animated webp · fit = {label,minKg,maxKg}
 const WOMEN = [
  {
   "id": "w-006",
@@ -6,7 +6,9 @@ const WOMEN = [
   "name": "طقم قطعتين",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ل 85ك 😁",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "006-02.webp",
   "gallery": [
@@ -17,11 +19,17 @@ const WOMEN = [
    "006-04.webp",
    "006-06.webp"
   ],
-  "desc": "",
+  "desc": "طقم. مقاس L يلبس لحد 85 كجم، ومناسب للبس اليومي والخروج. خامة مريحة وقطعة سهلة تتنسق مع أي لوك.",
   "material": "",
   "price": 560,
   "spin": "006-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ل 85ك"
+  }
  },
  {
   "id": "w-222",
@@ -29,7 +37,9 @@ const WOMEN = [
   "name": "سوت3قطع اسكيرت بليسيه مشجر",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز من 60ك ل 90ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "222-01.webp",
   "gallery": [
@@ -41,10 +51,16 @@ const WOMEN = [
    "222-06.webp",
    "222-07.webp"
   ],
-  "desc": "",
+  "desc": "طقم بخامة الچيبه اسكوبه كريب وكاردجان رويال مطبوع. مقاس L يلبس من 60 لـ90 كجم، ومناسب للبس اليومي والخروج.",
   "material": "الچيبه اسكوبه كريب وكاردجان رويال مطبوع💯💯",
   "price": 575,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 60,
+   "maxKg": 90,
+   "raw": "ون سايز من 60ك ل 90ك مرتاح"
+  }
  },
  {
   "id": "w-0206",
@@ -52,7 +68,9 @@ const WOMEN = [
   "name": "طقم سك جيبة كروب 3 قطعة",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز من 65 لحد 85 ك",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "0206-02.webp",
   "gallery": [
@@ -65,10 +83,16 @@ const WOMEN = [
    "0206-04.webp",
    "0206-05.webp"
   ],
-  "desc": "",
+  "desc": "طقم بخامة ريب مضلع نضيف تقيل ومحمل بيدفي. مقاس L يلبس من 65 لـ85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "ريب مضلع نضيف تقيل ومحمل بيدفي 🫶🏻",
   "price": 580,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "ون سايز من 65 لحد 85 ك"
+  }
  },
  {
   "id": "w-721",
@@ -76,7 +100,9 @@ const WOMEN = [
   "name": "دريس قطعتين بحزام",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85 ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "721-02.webp",
   "gallery": [
@@ -87,11 +113,17 @@ const WOMEN = [
    "721-04.webp",
    "721-06.webp"
   ],
-  "desc": "",
+  "desc": "فستان بخامة قطيفه مضلع عالى الجودة. مقاس L يلبس لحد 85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "قطيفه مضلع مستورد عالى الجودة",
   "price": 610,
   "spin": "721-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85 ك مرتاح"
+  }
  },
  {
   "id": "w-731",
@@ -99,7 +131,9 @@ const WOMEN = [
   "name": "اسدال مطعم دانتيل وهم بجد",
   "category": "اسدال",
   "section": "حريمي",
-  "sizes": "فرى سايز تلبيس ل90ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "731-01.webp",
   "gallery": [
@@ -112,11 +146,17 @@ const WOMEN = [
    "731-07.webp",
    "731-08.webp"
   ],
-  "desc": "",
+  "desc": "اسدال بخامة قطيفه فرنساوى عالى الجودة. مقاس L يلبس لحد 90 كجم، ومناسب للبس اليومي والخروج.",
   "material": "قطيفه فرنساوى عالى الجودة💯💯",
   "price": 610,
   "spin": "731-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 90,
+   "raw": "فرى سايز تلبيس ل90ك مرتاح"
+  }
  },
  {
   "id": "w-310",
@@ -124,7 +164,9 @@ const WOMEN = [
   "name": "طقم قطعتين جيبه كارو و وجاكيت جلد",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس75.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "310-05.webp",
   "gallery": [
@@ -137,11 +179,17 @@ const WOMEN = [
    "310-03.webp",
    "310-04.webp"
   ],
-  "desc": "",
+  "desc": "طقم بخامة جوخ كاروه جاكيت جلد عالى الجودة. مقاس L يلبس من 75 لـ85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "جوخ كاروه جاكيت جلد مستورد عالى الجودة💯💯",
   "price": 610,
   "spin": "310-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 75,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس75.85ك مرتاح"
+  }
  },
  {
   "id": "w-1209",
@@ -149,7 +197,9 @@ const WOMEN = [
   "name": "سوت قطعتين هاى وسط شروال كمر عريض",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "1209-01.webp",
   "gallery": [
@@ -159,11 +209,17 @@ const WOMEN = [
    "1209-03.webp",
    "1209-04.webp"
   ],
-  "desc": "",
+  "desc": "طقم بخامة ميلتون مخلوط معالج عالى الجودة. مقاس L يلبس من 80 لـ85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "ميلتون مخلوط معالج عالى الجودة 💯💯",
   "price": 645,
   "spin": "1209-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-2019",
@@ -171,7 +227,9 @@ const WOMEN = [
   "name": "سوت قطعتين ‍",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "من 45 ل60ك",
+  "sizes": [
+   "S"
+  ],
   "colors": "وايد ليج و سويت شيرت كابيتشوه",
   "image": "2019-03.webp",
   "gallery": [
@@ -180,10 +238,16 @@ const WOMEN = [
    "2019-04.webp",
    "2019-06.webp"
   ],
-  "desc": "",
+  "desc": "طقم بخامة بلوش ناعم عالى الجودة. مقاس S يلبس من 45 لـ60 كجم، ومناسب للبس اليومي والخروج.",
   "material": "بلوش ناعم عالى الجودة 💯💯",
   "price": 645,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "S",
+   "minKg": 45,
+   "maxKg": 60,
+   "raw": "من 45 ل60ك"
+  }
  },
  {
   "id": "w-3015",
@@ -191,7 +255,9 @@ const WOMEN = [
   "name": "سوت 2 قطعة - جاكيت اوفرسايز بكابشو + بنطلون وايد ليج برباط من تحت",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "وان سايز يلبس من 65لحد 85 ك مرتاح جدا 🖤",
+  "sizes": [
+   "L"
+  ],
   "colors": "واسع بشريط من الجنب يجنن",
   "image": "3015-01.webp",
   "gallery": [
@@ -204,10 +270,16 @@ const WOMEN = [
    "3015-06.webp",
    "3015-08.webp"
   ],
-  "desc": "",
+  "desc": "طقم. مقاس L يلبس من 65 لـ85 كجم، ومناسب للبس اليومي والخروج. خامة مريحة وقطعة سهلة تتنسق مع أي لوك.",
   "material": "",
   "price": 670,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "وان سايز يلبس من 65لحد 85 ك مرتاح جدا"
+  }
  },
  {
   "id": "w-0026",
@@ -215,7 +287,9 @@ const WOMEN = [
   "name": "سوت قطعتين كبيشو 2 لون وشريط في البنطلون",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "ها تجنن تفاصيلها تحفه تحفه تحفه",
   "image": "0026-01.webp",
   "gallery": [
@@ -228,11 +302,17 @@ const WOMEN = [
    "0026-08.webp",
    "0026-02.webp"
   ],
-  "desc": "",
+  "desc": "طقم بخامة ميلتون مخلوط عالى الجوده. مقاس L يلبس من 80 لـ85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "ميلتون مخلوط مستورد عالى الجوده💯💯",
   "price": 685,
   "spin": "0026-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-501",
@@ -240,7 +320,9 @@ const WOMEN = [
   "name": "سوت 3قطع طباعه الو",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "من 65ك ال85ك مرتاح 💯",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "501-01.webp",
   "gallery": [
@@ -250,11 +332,17 @@ const WOMEN = [
    "501-04.webp",
    "501-05.webp"
   ],
-  "desc": "",
+  "desc": "طقم بخامة ميلتون قطن. مقاس L يلبس من 65 لـ85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "ميلتون قطن مستورد عالي الجودة 💯💯",
   "price": 685,
   "spin": "501-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "من 65ك ال85ك مرتاح"
+  }
  },
  {
   "id": "w-01000",
@@ -262,7 +350,9 @@ const WOMEN = [
   "name": "دريس مموه وهم بجد",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "وان سايز تلبيس من 65ك ل 85ك 🚀🚀",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "01000-02.webp",
   "gallery": [
@@ -275,11 +365,17 @@ const WOMEN = [
    "01000-06.webp",
    "01000-07.webp"
   ],
-  "desc": "",
+  "desc": "فستان بخامة عجينه محمل تقيل عالى الجودة. مقاس L يلبس من 65 لـ85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "عجينه محمل مستورد تقيل عالى الجودة💯💯",
   "price": 695,
   "spin": "01000-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "وان سايز تلبيس من 65ك ل 85ك"
+  }
  },
  {
   "id": "w-735",
@@ -287,7 +383,9 @@ const WOMEN = [
   "name": "دريس دريس 4 زرار باندا وياقه 2 لون",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز من60ك ل85ك",
+  "sizes": [
+   "L"
+  ],
   "colors": "وجمال فينش وسايز وسعر يبقا لازم كلنا نشتري من الكوليكشن ده🫴🫴",
   "image": "735-01.webp",
   "gallery": [
@@ -300,11 +398,17 @@ const WOMEN = [
    "735-07.webp",
    "735-08.webp"
   ],
-  "desc": "",
+  "desc": "فستان بخامة سويدى شمواه عالى الجودة. مقاس L يلبس من 60 لـ85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "سويدى شمواه مستورد عالى الجودة💯💯",
   "price": 710,
   "spin": "735-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 60,
+   "maxKg": 85,
+   "raw": "ون سايز من60ك ل85ك"
+  }
  },
  {
   "id": "w-044",
@@ -312,7 +416,9 @@ const WOMEN = [
   "name": "دريس مشبح2لون",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "044-01.webp",
   "gallery": [
@@ -320,11 +426,17 @@ const WOMEN = [
    "044-02.webp",
    "044-03.webp"
   ],
-  "desc": "",
+  "desc": "فستان بخامة عجينه ليكرا عالى الجودة. مقاس L يلبس من 80 لـ85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "عجينه ليكرا مستورد عالى الجودة 💯💯",
   "price": 730,
   "spin": "044-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-22012",
@@ -332,7 +444,9 @@ const WOMEN = [
   "name": "لونج دريس كابيتشو",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل 80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "وممكن تلبسيه كـ لونج دريس لوحده",
   "image": "22012-01.webp",
   "gallery": [
@@ -343,10 +457,16 @@ const WOMEN = [
    "22012-05.webp",
    "22012-06.webp"
   ],
-  "desc": "",
+  "desc": "فستان بخامة سويدى شمواه. مقاس L يلبس من 80 لـ85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "سويدى شمواه مستورد عالي الجودة💯💯",
   "price": 730,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل 80.85ك مرتاح"
+  }
  },
  {
   "id": "w-31",
@@ -354,7 +474,9 @@ const WOMEN = [
   "name": "طقم 3قطع",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "فرى سايز من 60 إلى90ك",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "31-05.webp",
   "gallery": [
@@ -367,10 +489,16 @@ const WOMEN = [
    "31-06.webp",
    "31-07.webp"
   ],
-  "desc": "",
+  "desc": "طقم. مقاس L يلبس من 60 لـ90 كجم، ومناسب للبس اليومي والخروج. خامة مريحة وقطعة سهلة تتنسق مع أي لوك.",
   "material": "",
   "price": 745,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 60,
+   "maxKg": 90,
+   "raw": "فرى سايز من 60 إلى90ك"
+  }
  },
  {
   "id": "w-00303",
@@ -378,16 +506,24 @@ const WOMEN = [
   "name": "طقم طباعه ملكي 2 قطعة",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز من 65لحد 85ك 🤍",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "00303-07.webp",
   "gallery": [
    "00303-07.webp"
   ],
-  "desc": "",
+  "desc": "طقم بخامة روزالين ة تقيلة واقفة وشيك جداا والجيبة بليسيه. مقاس L يلبس من 65 لـ85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "روزالين مستوردة تقيلة واقفة وشيك جداا والجيبة بليسيه 🫶🏻",
   "price": 755,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "ون سايز من 65لحد 85ك"
+  }
  },
  {
   "id": "w-99",
@@ -395,7 +531,9 @@ const WOMEN = [
   "name": "سلوبته قطعتين شميز",
   "category": "قمصان",
   "section": "حريمي",
-  "sizes": "وان سايز من 65 ك ل 85 ك",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "99-01.webp",
   "gallery": [
@@ -408,11 +546,17 @@ const WOMEN = [
    "99-08.webp",
    "99-03.webp"
   ],
-  "desc": "",
+  "desc": "قميص. مقاس L يلبس من 65 لـ85 كجم، ومناسب للبس اليومي والخروج. خامة مريحة وقطعة سهلة تتنسق مع أي لوك.",
   "material": "",
   "price": 780,
   "spin": "99-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "وان سايز من 65 ك ل 85 ك"
+  }
  },
  {
   "id": "w-1055",
@@ -420,16 +564,24 @@ const WOMEN = [
   "name": "دريس قطعتين وهم بجد",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "الجديد نزل",
   "image": "1055-01.webp",
   "gallery": [
    "1055-01.webp"
   ],
-  "desc": "",
+  "desc": "فستان بخامة روزالين عالى الجودة. مقاس L يلبس لحد 85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "روزالين مستورد عالى الجودة💯💯",
   "price": 790,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-5006",
@@ -437,16 +589,24 @@ const WOMEN = [
   "name": "سالوبيت دريس",
   "category": "سالوبيت",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "5006-03.webp",
   "gallery": [
    "5006-03.webp"
   ],
-  "desc": "",
+  "desc": "سالوبيت بخامة شمواه سويدى عالى الجودة. مقاس L يلبس لحد 85 كجم، ومناسب للبس اليومي والخروج.",
   "material": "شمواه سويدى مستورد عالى الجودة💯💯",
   "price": 790,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-544",
@@ -454,7 +614,9 @@ const WOMEN = [
   "name": "دريس قطعتين مكون",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "544-01.webp",
   "gallery": [
@@ -464,7 +626,13 @@ const WOMEN = [
   "desc": "",
   "material": "البالطو جوخ ليكرا مستورد والبيزك دريس ريب مستورد عالى الجودة",
   "price": 825,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-4111",
@@ -472,7 +640,9 @@ const WOMEN = [
   "name": "دريس قطعتين بحزام مزود هاند ميد دهبى ومعا شنطه تطريز وهم بجد",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "4111-06.webp",
   "gallery": [
@@ -488,7 +658,13 @@ const WOMEN = [
   "desc": "",
   "material": "قطيفه فرنساوي محمل مستورد عالى الجودة💯💯",
   "price": 825,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-1118",
@@ -496,7 +672,9 @@ const WOMEN = [
   "name": "دريس قطعتين بحزام مكون من بيزك دريس ريب وكوت جوخ",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "1118-01.webp",
   "gallery": [
@@ -513,7 +691,13 @@ const WOMEN = [
   "material": "البالطو جوخ ليكرا مستورد والبيزك دريس ريب مستورد عالى الجودة",
   "price": 850,
   "spin": "1118-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-577",
@@ -521,7 +705,9 @@ const WOMEN = [
   "name": "فستان شال منو في مطعم چوبير وهم بجد",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "تلبيس من 90 ك ل120 ك",
+  "sizes": [
+   "XXL"
+  ],
   "colors": "",
   "image": "577-01.webp",
   "gallery": [
@@ -530,7 +716,13 @@ const WOMEN = [
   "desc": "",
   "material": "شيفون تركى مبطن روزته عالى الجودة💯💯",
   "price": 875,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "XXL",
+   "minKg": 90,
+   "maxKg": 120,
+   "raw": "تلبيس من 90 ك ل120 ك"
+  }
  },
  {
   "id": "w-1019",
@@ -538,7 +730,9 @@ const WOMEN = [
   "name": "سوت قطعتينLV وهم بجد",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل 85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "1019-01.webp",
   "gallery": [
@@ -551,7 +745,13 @@ const WOMEN = [
   "desc": "",
   "material": "ليجن غطس شتوى مستورد مطبوع سبلميشن💯💯",
   "price": 875,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل 85ك مرتاح"
+  }
  },
  {
   "id": "w-569",
@@ -559,7 +759,9 @@ const WOMEN = [
   "name": "طقم قطعتين ساده بالحزام باعلي فينيش وافضل خامه",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ل 85ك 😁",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "569-03.webp",
   "gallery": [
@@ -570,7 +772,13 @@ const WOMEN = [
   "desc": "",
   "material": "",
   "price": 885,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ل 85ك"
+  }
  },
  {
   "id": "w-4045",
@@ -578,7 +786,9 @@ const WOMEN = [
   "name": "دريس حزام سلسله اسكارف صدر",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "وان سايز تلبيس ل85ك مرتاح💪💪",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "4045-01.webp",
   "gallery": [
@@ -592,7 +802,13 @@ const WOMEN = [
   "material": "شانيليا عجينه مستورد عالى الجودة💯💯",
   "price": 930,
   "spin": "4045-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "وان سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-1444",
@@ -600,7 +816,9 @@ const WOMEN = [
   "name": "سوت دريس قطعتين",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "جينز خطيرررررر ودريس جينز يجنن اوي اوي كل قطعه لوحدها طقم ف",
   "image": "1444-01.webp",
   "gallery": [
@@ -616,7 +834,13 @@ const WOMEN = [
   "desc": "",
   "material": "چينز مغسول مستورد خامه وهميه💯💯",
   "price": 975,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-119",
@@ -624,7 +848,9 @@ const WOMEN = [
   "name": "بلوزه تنطيل",
   "category": "قمصان",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل 80.85 ك💪💪💪",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "119-01.webp",
   "gallery": [
@@ -639,7 +865,13 @@ const WOMEN = [
   "desc": "",
   "material": "مكتكت مستورد تقيل عالى الجودة💯💯",
   "price": 520,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل 80.85 ك"
+  }
  },
  {
   "id": "w-2026",
@@ -647,7 +879,9 @@ const WOMEN = [
   "name": "سالوبيت دريس قطعتين",
   "category": "سالوبيت",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "2026-01.webp",
   "gallery": [
@@ -663,7 +897,13 @@ const WOMEN = [
   "desc": "",
   "material": "",
   "price": 555,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-904",
@@ -671,7 +911,9 @@ const WOMEN = [
   "name": "شيميز مضلع كم اساور مقلوب",
   "category": "قمصان",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح وممكن90",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "904-02.webp",
   "gallery": [
@@ -684,7 +926,13 @@ const WOMEN = [
   "desc": "",
   "material": "شانيليا عجينه مستورد عالى الجودة💯💯",
   "price": 580,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 85,
+   "maxKg": 90,
+   "raw": "ون سايز تلبيس ل85ك مرتاح وممكن90"
+  }
  },
  {
   "id": "w-12145",
@@ -692,7 +940,9 @@ const WOMEN = [
   "name": "سوت Polo بسوستة و هودي + بنطلون وايد ليج بعلامة الحصان",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "One Size يلبس لحد 85 ك 🩷",
+  "sizes": [
+   "L"
+  ],
   "colors": "وايد ليج بعلامة الحصان - 🩷",
   "image": "12145-02.webp",
   "gallery": [
@@ -707,7 +957,13 @@ const WOMEN = [
   "desc": "",
   "material": "",
   "price": 580,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "One Size يلبس لحد 85 ك"
+  }
  },
  {
   "id": "w-8086",
@@ -715,7 +971,9 @@ const WOMEN = [
   "name": "دريس 2 برو",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "وجمال فينش وسايز وسعر يبقا لازم كلنا نشتري من الكوليكشن ده🫴🫴",
   "image": "8086-01.webp",
   "gallery": [
@@ -731,7 +989,13 @@ const WOMEN = [
   "desc": "",
   "material": "قطيفه مضلع مستورد عالى الجودة💯💯",
   "price": 580,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-00015",
@@ -739,7 +1003,9 @@ const WOMEN = [
   "name": "سوت جيبه وبلوزه",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس من 65الي 85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "الموديل يجنن وچوكر لان ممكن تلبسى البلوزه لوحدها كمان من غ ا",
   "image": "00015-05.webp",
   "gallery": [
@@ -755,7 +1021,13 @@ const WOMEN = [
   "desc": "",
   "material": "",
   "price": 630,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس من 65الي 85ك مرتاح"
+  }
  },
  {
   "id": "w-025",
@@ -763,7 +1035,9 @@ const WOMEN = [
   "name": "بلوزة باسكارف خارجي",
   "category": "أخرى",
   "section": "حريمي",
-  "sizes": "ون سايز يلبس من 65 لحد85 ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "025-01.webp",
   "gallery": [
@@ -780,7 +1054,13 @@ const WOMEN = [
   "material": "عجينة",
   "price": 665,
   "spin": "025-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "ون سايز يلبس من 65 لحد85 ك مرتاح"
+  }
  },
  {
   "id": "w-1702",
@@ -788,7 +1068,9 @@ const WOMEN = [
   "name": "ترينج سوت Two Tone سبورتي",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز من 65 لحد 85 ك",
+  "sizes": [
+   "L"
+  ],
   "colors": "ين أحمر في أبيض خطير + سوستة شيك من قدام + طباعة على الكمين",
   "image": "1702-01.webp",
   "gallery": [
@@ -804,7 +1086,13 @@ const WOMEN = [
   "desc": "",
   "material": "ميلتون قطن مغسول تقيل نضيف بيدفي اوي ومش بيوبر 🫶🏻",
   "price": 665,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "ون سايز من 65 لحد 85 ك"
+  }
  },
  {
   "id": "w-0008",
@@ -812,7 +1100,9 @@ const WOMEN = [
   "name": "سالوبيت دريس قطعتين",
   "category": "سالوبيت",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "0008-01.webp",
   "gallery": [
@@ -829,7 +1119,13 @@ const WOMEN = [
   "material": "",
   "price": 675,
   "spin": "0008-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-083",
@@ -837,7 +1133,9 @@ const WOMEN = [
   "name": "سوت ميلتون 2 قطعه ستار PREFAC",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "فري سايز يلبس من 65لحد 85ك مرتاح جدااا",
+  "sizes": [
+   "L"
+  ],
   "colors": "وايد ليج مطعم احمر شياكة + قصة اوفر سايز مريحة وكيوت + ينفع",
   "image": "083-01.webp",
   "gallery": [
@@ -848,7 +1146,13 @@ const WOMEN = [
   "desc": "",
   "material": "ميلتون مستورد مبطن من جوه تقيل شتوي بيدفي موت وناعم ومريح جد",
   "price": 700,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "فري سايز يلبس من 65لحد 85ك مرتاح جدااا"
+  }
  },
  {
   "id": "w-0800",
@@ -856,7 +1160,9 @@ const WOMEN = [
   "name": "بلوفر تونيك",
   "category": "تونيك",
   "section": "حريمي",
-  "sizes": "تلبيس ل85ك مرتاح👌💯💯",
+  "sizes": [
+   "L"
+  ],
   "colors": "ج برانت = دلع مهندسين",
   "image": "0800-01.webp",
   "gallery": [
@@ -872,7 +1178,13 @@ const WOMEN = [
   "desc": "",
   "material": "عجينه فوطه مكتكت مستورد عالي الجوده💯💯",
   "price": 700,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-0200",
@@ -880,7 +1192,9 @@ const WOMEN = [
   "name": "بلوفر تونيك مطرز احنا اللى طرزنا العجينه",
   "category": "تونيك",
   "section": "حريمي",
-  "sizes": "تلبيس ل85ك مرتاح👌💯💯",
+  "sizes": [
+   "L"
+  ],
   "colors": "ج برانت = دلع مهندسين",
   "image": "0200-01.webp",
   "gallery": [
@@ -894,7 +1208,13 @@ const WOMEN = [
   "desc": "",
   "material": "عجينه فوطه مكتكت مستورد عالي الجوده💯💯",
   "price": 725,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-530",
@@ -902,7 +1222,9 @@ const WOMEN = [
   "name": "كوت2جيب كابيتشو",
   "category": "أخرى",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح واكتر كمان✌️✌",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "530-01.webp",
   "gallery": [
@@ -919,7 +1241,13 @@ const WOMEN = [
   "material": "جوخ ليكرا مستورد عالى الجودة💯💯",
   "price": 725,
   "spin": "530-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح واكتر كمان✌✌"
+  }
  },
  {
   "id": "w-6000",
@@ -927,7 +1255,9 @@ const WOMEN = [
   "name": "ترانش كوت2جيب",
   "category": "أخرى",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس من 65ك ل 85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "6000-03.webp",
   "gallery": [
@@ -938,7 +1268,13 @@ const WOMEN = [
   "desc": "",
   "material": "جوخ ليكرا مستورد عالى الجودة💯💯",
   "price": 725,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس من 65ك ل 85ك مرتاح"
+  }
  },
  {
   "id": "w-236",
@@ -946,7 +1282,9 @@ const WOMEN = [
   "name": "تونك بزونط لاف",
   "category": "تونيك",
   "section": "حريمي",
-  "sizes": "فري سايز يلبس لحد 85ك مرتاح جدااا",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "236-02.webp",
   "gallery": [
@@ -963,7 +1301,13 @@ const WOMEN = [
   "material": "مكتكت",
   "price": 725,
   "spin": "236-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "فري سايز يلبس لحد 85ك مرتاح جدااا"
+  }
  },
  {
   "id": "w-438",
@@ -971,7 +1315,9 @@ const WOMEN = [
   "name": "سوت ميلتون ميكي",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "فري سايز يلبس لحد 85ك مرتاح جدااا",
+  "sizes": [
+   "L"
+  ],
   "colors": "واسع ومريح + لون بينك يجنن + خامة ميلتون تقيلة ومدفية موت ون",
   "image": "438-03.webp",
   "gallery": [
@@ -988,7 +1334,13 @@ const WOMEN = [
   "material": "ميلتون قطن مستورد",
   "price": 725,
   "spin": "438-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "فري سايز يلبس لحد 85ك مرتاح جدااا"
+  }
  },
  {
   "id": "w-803",
@@ -996,7 +1348,9 @@ const WOMEN = [
   "name": "دريس 4 زرار صدر كسر مطعم جوبير حزام كم استك جوبير اللهم بارك",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "وان سايز يلبس من 65ك ل 85 ك 🫅🤯🤯",
+  "sizes": [
+   "L"
+  ],
   "colors": "شايفين التفاصيل بقلك اي تحفه م هتكلم كتير الطبيعه تشهد 🫣🫣🫣",
   "image": "803-01.webp",
   "gallery": [
@@ -1011,7 +1365,13 @@ const WOMEN = [
   "desc": "",
   "material": "",
   "price": 725,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "وان سايز يلبس من 65ك ل 85 ك"
+  }
  },
  {
   "id": "w-0190",
@@ -1019,7 +1379,9 @@ const WOMEN = [
   "name": "بلاوز شانيل وهم بجد",
   "category": "قمصان",
   "section": "حريمي",
-  "sizes": "وان سايز يلبس من 70ك ل90ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "سكررر بجد 🌹🌹🌹🌹🌹",
   "image": "0190-01.webp",
   "gallery": [
@@ -1036,7 +1398,13 @@ const WOMEN = [
   "material": "عجينه تقيله محمل مستوردة عاليه الجوده 💯💯",
   "price": 725,
   "spin": "0190-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 70,
+   "maxKg": 90,
+   "raw": "وان سايز يلبس من 70ك ل90ك مرتاح"
+  }
  },
  {
   "id": "w-3535",
@@ -1044,7 +1412,9 @@ const WOMEN = [
   "name": "ميكس خامات رهيبه وفيه تفاصيل مش هتلاقوها ف حته تانيه حرفيا",
   "category": "أخرى",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "3535-01.webp",
   "gallery": [
@@ -1054,7 +1424,13 @@ const WOMEN = [
   "desc": "",
   "material": "",
   "price": 725,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-235",
@@ -1062,7 +1438,9 @@ const WOMEN = [
   "name": "اسدال قطيفه كم اسباني",
   "category": "اسدال",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "وجمال فينش وسايز وسعر يبقا لازم كلنا نشتري من الكوليكشن ده🫴🫴",
   "image": "235-01.webp",
   "gallery": [
@@ -1078,7 +1456,13 @@ const WOMEN = [
   "desc": "",
   "material": "قطيفه رش استراس مستورد عالى الجودة💯💯",
   "price": 740,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-0201",
@@ -1086,7 +1470,9 @@ const WOMEN = [
   "name": "سوت قطعتين اسكيرت بحزام",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل 85ك مرتاح جدا",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "0201-01.webp",
   "gallery": [
@@ -1097,7 +1483,13 @@ const WOMEN = [
   "desc": "",
   "material": "سويدى شمواه مستورد عالى الجودة💯💯",
   "price": 740,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل 85ك مرتاح جدا"
+  }
  },
  {
   "id": "w-0733",
@@ -1105,7 +1497,9 @@ const WOMEN = [
   "name": "سوت قطعتين هاى وسط",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "0733-01.webp",
   "gallery": [
@@ -1120,7 +1514,13 @@ const WOMEN = [
   "material": "ميلتون مخلوط معالج عالى الجودة 💯💯",
   "price": 750,
   "spin": "0733-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-735",
@@ -1128,7 +1528,9 @@ const WOMEN = [
   "name": "دريس دريس 4 زرار باندا وياقه 2 لون",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "وجمال فينش وسايز وسعر يبقا لازم كلنا نشتري من الكوليكشن ده🫴🫴",
   "image": "735-01.webp",
   "gallery": [
@@ -1145,7 +1547,13 @@ const WOMEN = [
   "material": "سويدى شمواه مستورد عالى الجودة💯💯",
   "price": 710,
   "spin": "735-spin.webp",
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-593",
@@ -1153,7 +1561,9 @@ const WOMEN = [
   "name": "إسدال تايجر معاه طرحة",
   "category": "اسدال",
   "section": "حريمي",
-  "sizes": "ون سايز يلبس من 65 لحد 85 ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "593-02.webp",
   "gallery": [
@@ -1168,7 +1578,13 @@ const WOMEN = [
   "material": "قطيفة",
   "price": 775,
   "spin": "593-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "ون سايز يلبس من 65 لحد 85 ك مرتاح"
+  }
  },
  {
   "id": "w-4064",
@@ -1176,7 +1592,9 @@ const WOMEN = [
   "name": "طقم جيبه وبلوزه",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85.90ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "4064-01.webp",
   "gallery": [
@@ -1189,7 +1607,13 @@ const WOMEN = [
   "desc": "",
   "material": "جاكيت جلد مستورد عالي الجوده💯💯",
   "price": 785,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 85,
+   "maxKg": 90,
+   "raw": "ون سايز تلبيس ل85.90ك مرتاح"
+  }
  },
  {
   "id": "w-2011",
@@ -1197,7 +1621,9 @@ const WOMEN = [
   "name": "دريس جلد نص سوسته",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس85ك مرتاح💪💪",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "2011-01.webp",
   "gallery": [
@@ -1213,7 +1639,13 @@ const WOMEN = [
   "material": "جلد مستورد عالى الجودة 💯",
   "price": 785,
   "spin": "2011-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس85ك مرتاح"
+  }
  },
  {
   "id": "w-1120",
@@ -1221,7 +1653,9 @@ const WOMEN = [
   "name": "دريس قطعتين مطعم دانتيل",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85.90ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "1120-01.webp",
   "gallery": [
@@ -1238,7 +1672,13 @@ const WOMEN = [
   "material": "قطيفه فرنساوى شتوى مستورد عالى الجودة💯💯",
   "price": 785,
   "spin": "1120-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 85,
+   "maxKg": 90,
+   "raw": "ون سايز تلبيس ل85.90ك مرتاح"
+  }
  },
  {
   "id": "w-1355",
@@ -1246,7 +1686,9 @@ const WOMEN = [
   "name": "سوووت",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "وان سايز 70ك الي 90 ك🥇",
+  "sizes": [
+   "L"
+  ],
   "colors": "10",
   "image": "1355-02.webp",
   "gallery": [
@@ -1263,7 +1705,13 @@ const WOMEN = [
   "material": "",
   "price": 820,
   "spin": "1355-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 70,
+   "maxKg": 90,
+   "raw": "وان سايز 70ك الي 90 ك"
+  }
  },
  {
   "id": "w-744",
@@ -1271,7 +1719,9 @@ const WOMEN = [
   "name": "طقم بالطو جوخ + تلبيسة شمواه قطعتين",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز يلبس من 65لحد 85 ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "744-02.webp",
   "gallery": [
@@ -1288,7 +1738,13 @@ const WOMEN = [
   "material": "جوخ والتلبيسة شمواه",
   "price": 820,
   "spin": "744-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "ون سايز يلبس من 65لحد 85 ك مرتاح"
+  }
  },
  {
   "id": "w-4060",
@@ -1296,7 +1752,9 @@ const WOMEN = [
   "name": "هودى دريس",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "4060-01.webp",
   "gallery": [
@@ -1308,7 +1766,13 @@ const WOMEN = [
   "desc": "",
   "material": "فرو مكتكت مستورد عالى الجودة💯💯",
   "price": 845,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-4040",
@@ -1316,7 +1780,9 @@ const WOMEN = [
   "name": "دريس حزام سلسله وهم بجد",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "وان سايز تلبيس ل80.85ك مرتاح💪💪",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "4040-02.webp",
   "gallery": [
@@ -1333,7 +1799,13 @@ const WOMEN = [
   "material": "شانيليا عجينه مستورد عالى الجودة💯💯",
   "price": 845,
   "spin": "4040-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "وان سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-5006",
@@ -1341,7 +1813,9 @@ const WOMEN = [
   "name": "سالوبيت دريس",
   "category": "سالوبيت",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "5006-03.webp",
   "gallery": [
@@ -1350,7 +1824,13 @@ const WOMEN = [
   "desc": "",
   "material": "شمواه سويدى مستورد عالى الجودة💯💯",
   "price": 790,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-1066",
@@ -1358,7 +1838,9 @@ const WOMEN = [
   "name": "طقم ثلاث قطع",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "فرى سايز تلبيس ل85.90ك مرتاح وومكن اكتر",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "1066-01.webp",
   "gallery": [
@@ -1367,7 +1849,13 @@ const WOMEN = [
   "desc": "",
   "material": "روزالين عاليه الجودة💯💯",
   "price": 855,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 85,
+   "maxKg": 90,
+   "raw": "فرى سايز تلبيس ل85.90ك مرتاح وومكن اكتر"
+  }
  },
  {
   "id": "w-234",
@@ -1375,7 +1863,9 @@ const WOMEN = [
   "name": "طقم ثلاث قطع",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل 80.85 ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "234-01.webp",
   "gallery": [
@@ -1389,7 +1879,13 @@ const WOMEN = [
   "material": "الجيبه سكوبا ليكرا طباعه مستورد عالى الجودة💯💯",
   "price": 880,
   "spin": "234-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل 80.85 ك مرتاح"
+  }
  },
  {
   "id": "w-017",
@@ -1397,7 +1893,9 @@ const WOMEN = [
   "name": "سوت قطعتين كلاسيك وهم بجد",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "017-01.webp",
   "gallery": [
@@ -1413,7 +1911,13 @@ const WOMEN = [
   "desc": "",
   "material": "سويدى شمواه مستورد عالى الجودة💯💯",
   "price": 690,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-3015",
@@ -1421,7 +1925,9 @@ const WOMEN = [
   "name": "دريس سوسته2جيب بحزام",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل 85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "وتوب ✌️✌️✌",
   "image": "3015-01.webp",
   "gallery": [
@@ -1437,7 +1943,13 @@ const WOMEN = [
   "desc": "",
   "material": "سويدى شمواه مبرد مستورد عالى الجودة💯💯",
   "price": 670,
-  "src": "malik"
+  "src": "malik",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل 85ك مرتاح"
+  }
  },
  {
   "id": "w-092",
@@ -1445,7 +1957,9 @@ const WOMEN = [
   "name": "دريس عجينه بولو",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز يلبس من 65لحد 85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "092-02.webp",
   "gallery": [
@@ -1460,7 +1974,13 @@ const WOMEN = [
   "desc": "",
   "material": "عجبنه",
   "price": 880,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "ون سايز يلبس من 65لحد 85ك مرتاح"
+  }
  },
  {
   "id": "w-0900",
@@ -1468,7 +1988,9 @@ const WOMEN = [
   "name": "دريس جي كار",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "وجمال فينش وسايز وسعر يبقا لازم كلنا نشتري من الكوليكشن ده🫴🫴",
   "image": "0900-02.webp",
   "gallery": [
@@ -1485,7 +2007,13 @@ const WOMEN = [
   "material": "عجينه مستورد عالى الجودة💯💯",
   "price": 880,
   "spin": "0900-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-0121",
@@ -1493,7 +2021,9 @@ const WOMEN = [
   "name": "توينز 2جيب كابيتشو",
   "category": "أخرى",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح واكتر كمان✌️✌",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "0121-02.webp",
   "gallery": [
@@ -1510,7 +2040,13 @@ const WOMEN = [
   "material": "الجاكيت 💫جوخ ليكرا مستورد عالى الجودة💯💯",
   "price": 905,
   "spin": "0121-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح واكتر كمان✌✌"
+  }
  },
  {
   "id": "w-554",
@@ -1518,7 +2054,9 @@ const WOMEN = [
   "name": "لونج شيميز لياقه",
   "category": "قمصان",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل80.85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "ج شيميز وهميييييييييه سايز وديزاين جننكم كلكم من الكوليكشن ا",
   "image": "554-01.webp",
   "gallery": [
@@ -1534,7 +2072,13 @@ const WOMEN = [
   "desc": "",
   "material": "شانيليا عجينه مستورده عاليه الجودة💯💯",
   "price": 905,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 80,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل80.85ك مرتاح"
+  }
  },
  {
   "id": "w-023",
@@ -1542,7 +2086,9 @@ const WOMEN = [
   "name": "سوت قطعتين مقلم2جيب",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل90.95ك مرتاح",
+  "sizes": [
+   "XL"
+  ],
   "colors": "",
   "image": "023-01.webp",
   "gallery": [
@@ -1559,7 +2105,13 @@ const WOMEN = [
   "material": "",
   "price": 905,
   "spin": "023-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "XL",
+   "minKg": 90,
+   "maxKg": 95,
+   "raw": "ون سايز تلبيس ل90.95ك مرتاح"
+  }
  },
  {
   "id": "w-019",
@@ -1567,7 +2119,9 @@ const WOMEN = [
   "name": "هودى دريس قطعتين مقلم كابيتشو",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85.90ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "019-02.webp",
   "gallery": [
@@ -1584,7 +2138,13 @@ const WOMEN = [
   "material": "عجينه مستورد عالى الجودة💯💯",
   "price": 905,
   "spin": "019-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 85,
+   "maxKg": 90,
+   "raw": "ون سايز تلبيس ل85.90ك مرتاح"
+  }
  },
  {
   "id": "w-7005",
@@ -1592,7 +2152,9 @@ const WOMEN = [
   "name": "دريس جوخ معاه شال",
   "category": "فساتين",
   "section": "حريمي",
-  "sizes": "ون سايز يلبس من 65 لحد 85 ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "7005-01.webp",
   "gallery": [
@@ -1607,7 +2169,13 @@ const WOMEN = [
   "desc": "",
   "material": "جوخ",
   "price": 915,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 65,
+   "maxKg": 85,
+   "raw": "ون سايز يلبس من 65 لحد 85 ك مرتاح"
+  }
  },
  {
   "id": "w-708",
@@ -1615,7 +2183,9 @@ const WOMEN = [
   "name": "سوت قطعتين مطبوع",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85.90ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "708-01.webp",
   "gallery": [
@@ -1630,7 +2200,13 @@ const WOMEN = [
   "material": "قطن اسفنجى مستورد عالى الجودة💯💯",
   "price": 940,
   "spin": "708-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 85,
+   "maxKg": 90,
+   "raw": "ون سايز تلبيس ل85.90ك مرتاح"
+  }
  },
  {
   "id": "w-010",
@@ -1638,7 +2214,9 @@ const WOMEN = [
   "name": "سوت قطعتين اسكيرت2جيب",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "010-02.webp",
   "gallery": [
@@ -1649,7 +2227,13 @@ const WOMEN = [
   "desc": "",
   "material": "چينز قطن روباعى مستورد عالى الجودة💯💯",
   "price": 940,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-745",
@@ -1657,7 +2241,9 @@ const WOMEN = [
   "name": "كاب جوكار ملمس قطيفة",
   "category": "أخرى",
   "section": "حريمي",
-  "sizes": "ون سايز يلبس من 70لحد110ك مرتاح",
+  "sizes": [
+   "XXL"
+  ],
   "colors": "",
   "image": "745-01.webp",
   "gallery": [
@@ -1672,7 +2258,13 @@ const WOMEN = [
   "material": "جوكار ملمس قطيفة",
   "price": 940,
   "spin": "745-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "XXL",
+   "minKg": 70,
+   "maxKg": 110,
+   "raw": "ون سايز يلبس من 70لحد110ك مرتاح"
+  }
  },
  {
   "id": "w-710",
@@ -1680,7 +2272,9 @@ const WOMEN = [
   "name": "سوت قطعتين مطبوع",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85.90ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "710-01.webp",
   "gallery": [
@@ -1697,7 +2291,13 @@ const WOMEN = [
   "material": "قطن اسفنجى مستورد عالى الجودة💯💯",
   "price": 955,
   "spin": "710-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 85,
+   "maxKg": 90,
+   "raw": "ون سايز تلبيس ل85.90ك مرتاح"
+  }
  },
  {
   "id": "w-738",
@@ -1705,7 +2305,9 @@ const WOMEN = [
   "name": "سوت قطعتين اديداس سوسته",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح وممكن اكتر",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "738-01.webp",
   "gallery": [
@@ -1717,7 +2319,13 @@ const WOMEN = [
   "material": "ميلتون قطن معالج مستورد عالى الجودة💯💯",
   "price": 960,
   "spin": "738-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح وممكن اكتر"
+  }
  },
  {
   "id": "w-546",
@@ -1725,7 +2333,9 @@ const WOMEN = [
   "name": "سوت قطعتين مطعم جلد",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "546-02.webp",
   "gallery": [
@@ -1742,7 +2352,13 @@ const WOMEN = [
   "material": "شانيليا عجينه مستورد عالى الجودة💯💯",
   "price": 970,
   "spin": "546-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-0057",
@@ -1750,7 +2366,9 @@ const WOMEN = [
   "name": "سوت جينز قطعتين",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "فري سايز يلبس لحد 85ك مرتاح جدااا",
+  "sizes": [
+   "L"
+  ],
   "colors": "وايد ليج قمر + زراير دهبي قمر + كسرات من الوسط قمر + خامة جي",
   "image": "0057-02.webp",
   "gallery": [
@@ -1766,7 +2384,13 @@ const WOMEN = [
   "material": "جينز مستورد",
   "price": 970,
   "spin": "0057-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "فري سايز يلبس لحد 85ك مرتاح جدااا"
+  }
  },
  {
   "id": "w-1024",
@@ -1774,7 +2398,9 @@ const WOMEN = [
   "name": "سوت قطعتين مطبوع",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85.90ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "1024-06.webp",
   "gallery": [
@@ -1784,7 +2410,13 @@ const WOMEN = [
   "desc": "",
   "material": "قطن اسفنجى مستورد عالى الجودة💯💯",
   "price": 1030,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 85,
+   "maxKg": 90,
+   "raw": "ون سايز تلبيس ل85.90ك مرتاح"
+  }
  },
  {
   "id": "w-750",
@@ -1792,7 +2424,9 @@ const WOMEN = [
   "name": "سوت قطعتين سوسته كابيتشو",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "واسعه يجنن",
   "image": "750-03.webp",
   "gallery": [
@@ -1807,7 +2441,13 @@ const WOMEN = [
   "desc": "",
   "material": "ميلتون قطن مستورد عالى الجودة💯💯",
   "price": 1065,
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  },
  {
   "id": "w-754",
@@ -1815,7 +2455,9 @@ const WOMEN = [
   "name": "صوت ثلاث قطع بالسكر",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85.90ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "",
   "image": "754-01.webp",
   "gallery": [
@@ -1831,7 +2473,13 @@ const WOMEN = [
   "material": "قطن اسفنجى مستورد عالى الجودة💯💯",
   "price": 1085,
   "spin": "754-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": 85,
+   "maxKg": 90,
+   "raw": "ون سايز تلبيس ل85.90ك مرتاح"
+  }
  },
  {
   "id": "w-755",
@@ -1839,7 +2487,9 @@ const WOMEN = [
   "name": "سوت قطعتين ميكى",
   "category": "طقم",
   "section": "حريمي",
-  "sizes": "ون سايز تلبيس ل85ك مرتاح",
+  "sizes": [
+   "L"
+  ],
   "colors": "واسعه يجنن",
   "image": "755-01.webp",
   "gallery": [
@@ -1856,7 +2506,13 @@ const WOMEN = [
   "material": "ميلتون قطن مستورد عالى الجودة💯💯",
   "price": 1085,
   "spin": "755-spin.webp",
-  "src": "ashraf"
+  "src": "ashraf",
+  "fit": {
+   "label": "L",
+   "minKg": null,
+   "maxKg": 85,
+   "raw": "ون سايز تلبيس ل85ك مرتاح"
+  }
  }
 ];
 if (typeof window!=='undefined'){window.WOMEN=WOMEN;}
