@@ -37,9 +37,9 @@
     var sub = cartSubtotal();
     summaryEl.innerHTML =
       '<div class="row"><span>الإجمالي الفرعي</span><span>' + priceText(sub) + '</span></div>' +
-      '<div class="row"><span>الشحن</span><span>٨٠ ج.م لكل المحافظات</span></div>' +
-      '<div class="row total"><span>الإجمالي</span><b>' + priceText(sub + 80) + '</b></div>' +
-      '<div class="hint-line" style="margin-top:8px">الشحن ٨٠ ج.م لكل المحافظات، وبيتأكد معاك في صفحة الطلب.</div>' +
+      '<div class="row"><span>الشحن</span><span>حسب المحافظة</span></div>' +
+      '<div class="row total"><span>الإجمالي قبل الشحن</span><b>' + priceText(sub) + '</b></div>' +
+      '<div class="hint-line" style="margin-top:8px">الشحن بيتحدد حسب المحافظة، وبيظهر في صفحة الطلب أول ما تختارها · بيتحصل عند الاستلام.</div>' +
       '<div class="hint-line" style="margin-top:8px">الدفع عند الاستلام — الكاش لمندوب التوصيل.</div>' +
       '<a class="btn btn-gold btn-block" href="order.html" style="margin-top:12px">كمّل بيانات الطلب</a>';
   }

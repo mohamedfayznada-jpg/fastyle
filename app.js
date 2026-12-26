@@ -14,6 +14,15 @@ function findProduct(id) {
   return PRODUCTS.filter(function (p) { return String(p.id) === String(id); })[0] || null;
 }
 
+function findAny(id) {
+  var p = findProduct(id);
+  if (p) return p;
+  if (typeof WOMEN !== 'undefined' && WOMEN.length) {
+    p = WOMEN.filter(function (w) { return String(w.id) === String(id); })[0];
+  }
+  return p || null;
+}
+
 function getCart() {
   try {
     var raw = localStorage.getItem(CART_KEY);
@@ -73,9 +82,11 @@ function addToCart(item) {
   if (found) {
     found.qty = Math.min(99, found.qty + item.qty);
   } else {
+    var srcP = findAny(item.id);
     items.push({
       key: key, id: item.id, name: item.name, price: item.price,
-      size: item.size, color: item.color, image: item.image, qty: item.qty
+      size: item.size, color: item.color, image: item.image, qty: item.qty,
+      src: item.src || (srcP && srcP.src) || 'angazny'
     });
   }
   saveCart(items);

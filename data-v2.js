@@ -88,7 +88,8 @@ const PRODUCTS = [
     83,
     95
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "3057",
@@ -159,7 +160,8 @@ const PRODUCTS = [
     89,
     100
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "2998",
@@ -210,7 +212,8 @@ const PRODUCTS = [
     80,
     95
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "2988",
@@ -274,7 +277,8 @@ const PRODUCTS = [
     "XXL"
    ]
   ],
-  "weight": {}
+  "weight": {},
+  "src": "angazny"
  },
  {
   "id": "3138",
@@ -316,7 +320,8 @@ const PRODUCTS = [
     92,
     105
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "3033",
@@ -373,7 +378,8 @@ const PRODUCTS = [
     95,
     110
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "2997",
@@ -421,7 +427,8 @@ const PRODUCTS = [
     95
    ]
   },
-  "spin": "2997-spin.webp"
+  "spin": "2997-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "2884",
@@ -478,7 +485,8 @@ const PRODUCTS = [
     100
    ]
   },
-  "spin": "2884-spin.webp"
+  "spin": "2884-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "3051",
@@ -544,7 +552,8 @@ const PRODUCTS = [
     105
    ]
   },
-  "spin": "3051-spin.webp"
+  "spin": "3051-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "3050",
@@ -610,7 +619,8 @@ const PRODUCTS = [
     105
    ]
   },
-  "spin": "3050-spin.webp"
+  "spin": "3050-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "3040",
@@ -665,7 +675,8 @@ const PRODUCTS = [
     89,
     100
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "3003",
@@ -712,7 +723,8 @@ const PRODUCTS = [
     92,
     105
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "3139",
@@ -746,7 +758,8 @@ const PRODUCTS = [
   },
   "desc": "موديل LOCK سويتشيرت ميلتون قطن إسفنجي.مبطن من الداخل.معالج ضد الوبرة، وبأعلي تجهيز.لياقة قطيفة.سوستة مدفونة، إكسسوار مستورد.تشطيب على أعلى جودة. الألوان: أسود، زيتي، شانيه. المقاسات:L: 50 - 65 كجمXL: 65 - 80 كجم2XL: 80 - 95 كجم.",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3137",
@@ -787,7 +800,8 @@ const PRODUCTS = [
    ]
   ],
   "weight": null,
-  "spin": "3137-spin.webp"
+  "spin": "3137-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "3134",
@@ -815,7 +829,8 @@ const PRODUCTS = [
   },
   "desc": "بيلبس لغايه ٨٥ كيلو يعنى من ٥٠ ل ٦٠ ٦١ ل ٧٠ ٧١ ل ٨٠٨١ ل ٩٠الالوان اسود كحلى شانيه",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3133",
@@ -843,7 +858,8 @@ const PRODUCTS = [
   },
   "desc": "خامه سمر ميلتون ضهر فوطه قطن ١٠٠٪ ٤ مقاسات L x xx xxx الالوان ابيض اسود بنى شانيه",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3126",
@@ -884,7 +900,8 @@ const PRODUCTS = [
     "M"
    ]
   ],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3122",
@@ -915,7 +932,8 @@ const PRODUCTS = [
   },
   "desc": "جاكيت سوفت مُستورد الألوان :: بيج // فضي // زتوني // رمادي // إسودالمقاسات :: L // XL // XXL التلبيس :: L // 55-70XL // 70-85 2XL // 85-100",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3120",
@@ -954,7 +972,8 @@ const PRODUCTS = [
   },
   "desc": "https://drive.google.com/drive/folders/1zhVG5z1TMhxxkQehSDgdzdMLy5Z2cjkaللبنطلون الغطس المقاسات l.x.xxl التلبيس l . 65/80X . 80/95 Xx. 95/110",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3119",
@@ -989,7 +1008,8 @@ const PRODUCTS = [
   "desc": "البنطلون خامه سوفتالمقاسات l.x.xxالــتلبيسL 60/70X. 70/80Xx. 80/90",
   "out": [],
   "weight": null,
-  "spin": "3119-spin.webp"
+  "spin": "3119-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "3071",
@@ -1030,7 +1050,8 @@ const PRODUCTS = [
   "desc": "خامه غطس مبطن من الداخل معالج ضد الوبره والانكماش- طباعه رابر بارزه - ⁠الالوان ( اسود - زيتي - جينزاري - رمادي ) - ⁠المقاسات L - xl - 2xl - 3xlالتلبيس :-- L 55kg : 70kg- XL 70kg : 80kg - 2XL 80kg : 90kg - 3XL 90kg : 100kgالدرايف :-https://drive.google.com/drive/folders/14C6qyaQTnJvxzEF2Cv1Yvb7H1onrFkyP",
   "out": [],
   "weight": null,
-  "spin": "3071-spin.webp"
+  "spin": "3071-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "3066",
@@ -1068,7 +1089,8 @@ const PRODUCTS = [
     "XL3"
    ]
   ],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3065",
@@ -1104,7 +1126,8 @@ const PRODUCTS = [
   },
   "desc": "قميص جوخ كاروه - خامة جوخ كاروه مستورد - الالوان: بيج - رمادي - ازرق- التلبيس: - L 60 kg : 70 kg - xl 70kg : 80kg - 2xl 80kg : 90kg - 3xl 90kg : 100kg",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3058",
@@ -1162,7 +1185,8 @@ const PRODUCTS = [
    ]
   ],
   "weight": null,
-  "spin": "3058-spin.webp"
+  "spin": "3058-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "3049",
@@ -1190,7 +1214,8 @@ const PRODUCTS = [
   },
   "desc": "الخامة ميلتون سفنجي قطن لايت معالجة ضد الوبر والانكماشالمقاساتL 50 / 70 kg XL 70 / 85 kg XXL 85 / 100 kgالخامة ميلتون سفنجي قطن لايت معالجة ضد الانكماش",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3041",
@@ -1233,7 +1258,8 @@ const PRODUCTS = [
   "desc": "شروال STWD وايد ليجخامه ملتون قطن لايت مبطن من الداخل معالج ضد الوبره والانكماش- طباعه رابر بارزه - ⁠الالوان ( اسود - زيتي - بورجندي - شانيه - جملي - كحلي ) - ⁠المقاسات L - xl - 2xl - 3xlالتلبيس :-- L 55kg : 70kg- XL 70kg : 80kg - 2XL 80kg : 90kg - 3XL 90kg : 100kgالدرايف :-https://drive.google.com/drive/folders/1ruNTWlKudQd0-9C2Z8kEDog_b75zqBmY",
   "out": [],
   "weight": null,
-  "spin": "3041-spin.webp"
+  "spin": "3041-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "3031",
@@ -1267,7 +1293,8 @@ const PRODUCTS = [
   },
   "desc": "قميص جوخ - خامة جوخ ليكرا مستورد تقيله - اكسسوار وفنش عالمي - الالوان: اسود - لبني - ازرق - رصاصي - اخضر - التلبيس:-M 50 kg : 65kg- L 65 kg : 75kg -XL 75kg : 85kg-2xl 85kg : 95 kg-3xl 95kg : 105 kgالدرايف : https://drive.google.com/drive/folders/1Hy_NXadj6c7xqMd-CyEs3WxZY6zc205w",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3020",
@@ -1314,7 +1341,8 @@ const PRODUCTS = [
     "XL3"
    ]
   ],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "3019",
@@ -1345,7 +1373,8 @@ const PRODUCTS = [
   "desc": "ترنج راوند تطريز pcs مقاسات L 60 / 75Xl 75 / 90Xxl 90 110خامة قطن لايت ضد الوبرة نهائيا اللوجو تطريز اكسسوار مستورد",
   "out": [],
   "weight": null,
-  "spin": "3019-spin.webp"
+  "spin": "3019-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "3018",
@@ -1390,7 +1419,8 @@ const PRODUCTS = [
   "desc": "جوخ كباسين- خامة جوخ ليكرا مستورد تقيله - اكسسوار وفنش عالمي - الالوان: اسود - رمادي - جملي - لبني - بيج - التلبيس:- m 50 kg : 60 kg - L 60 kg : 70 kg - xl 70kg : 80kg - 2xl 80kg : 90kg - 3xl 90kg : 100kg - 4xl 100kg : 110kgالدرايف https://drive.google.com/drive/folders/1SKPjkuJYbT4Pcqhi_XkBVQ9Xpk2LXktI",
   "out": [],
   "weight": null,
-  "spin": "3018-spin.webp"
+  "spin": "3018-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "2990",
@@ -1426,7 +1456,8 @@ const PRODUCTS = [
     "L"
    ]
   ],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2989",
@@ -1480,7 +1511,8 @@ const PRODUCTS = [
     "XL4"
    ]
   ],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2987",
@@ -1514,7 +1546,8 @@ const PRODUCTS = [
     "XL4"
    ]
   ],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2986",
@@ -1552,7 +1585,8 @@ const PRODUCTS = [
     "XXL"
    ]
   ],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2971",
@@ -1597,7 +1631,8 @@ const PRODUCTS = [
    ]
   ],
   "weight": null,
-  "spin": "2971-spin.webp"
+  "spin": "2971-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "2968",
@@ -1636,7 +1671,8 @@ const PRODUCTS = [
   "desc": "اسم المنتج: بلوزة نسائية سادة بتصميم كلاسيكي أنيق.الخامة: قطن بوبلين نقي 100٪ عالي الجودة، يمنحك ملمساً ناعماً، تهوية ممتازة، وراحة طوال اليوم.التصميم: تصميم بسيط وعصري بقصة مريحة، مثالي للإطلالات اليومية العملية أو الرسمية، وسهل التنسيق مع مختلف القطع.دليل المقاسات والأوزان:مقاس M: يلبس من 50 كجم إلى 65 كجم.مقاس L: يلبس من 65 كجم إلى 75 كجم.مقاس XL: يلبس من 75 كجم إلى 85 كجم.",
   "out": [],
   "weight": null,
-  "spin": "2968-spin.webp"
+  "spin": "2968-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "2951",
@@ -1696,7 +1732,8 @@ const PRODUCTS = [
     "XL3"
    ]
   ],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2904",
@@ -1740,7 +1777,8 @@ const PRODUCTS = [
     "M"
    ]
   ],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2878",
@@ -1775,7 +1813,8 @@ const PRODUCTS = [
   },
   "desc": "عبايه كتان حريمي الخامه كتان إسباني درجه أولي المقاسات : مقاس ٢اكس من ٦٠ل٩٠مقاس ٤اكس من ٩٠ل١٢٠كتان وطولها ١٦٠سم من الكتف للرجل وبكابتشو",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2859",
@@ -1825,7 +1864,8 @@ const PRODUCTS = [
     "XL3"
    ]
   ],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2858",
@@ -1854,7 +1894,8 @@ const PRODUCTS = [
   },
   "desc": "قميص اكسفورد مقلم عريض https://drive.google.com/drive/folders/1z6_zbREj1m5pBwKetyyf85APGgJO11YPقميص مقلم كود 2027مينت لبنى بنىزهرى روز رمادى غامق العرضالطولالمقاس5071M5173L5675XL5775XXL6076XXXL",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2849",
@@ -1895,7 +1936,8 @@ const PRODUCTS = [
   },
   "desc": "العرضالطولالمقاس4669M5273L5273XL5574XXL5776XXXXL60764XL",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2837",
@@ -1932,7 +1974,8 @@ const PRODUCTS = [
   "desc": "قميص اكسفورد نص لياقه - خامة اكسفورد قطن اعلي تجهيز معالج ضد الوبره والانكماش- الالوان : لبني - نبيتي - منت جرين - مقاسات من M لحد 4xl- التلبيس :- M 55 kg : 65kg- L 65 kg : 75kg -XL 75kg : 85kg -2xl 85kg : 95 kg -3xl 95kg : 105 kg-4xl 105kg : 115 kgالدرايف : https://drive.google.com/drive/folders/1U_uhAP8rDaQCSQHCz3zUTRdgZuh7V3yE",
   "out": [],
   "weight": null,
-  "spin": "2837-spin.webp"
+  "spin": "2837-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "2830",
@@ -1966,7 +2009,8 @@ const PRODUCTS = [
   },
   "desc": "قميص مقلم اكسفورد- خامة اكسفورد قطن - تطريز بأعالي الجوده- الالوان: لبني - كافيه - كشمير - رمادي- المقاسات (m- L- XL - XXL )- التلبيس:-M 55 kg : 65kg- L 66 kg : 75kg -XL 75kg : 85kg -2xl 85kg : 95 kg3XL 95:105 kgالدرايف : https://drive.google.com/drive/folders/1uGQypi2ddwvVwx4e8HnelItl1jqopoOO",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2820",
@@ -2015,7 +2059,8 @@ const PRODUCTS = [
   "desc": "قميص امريكان ايجل - خامة اكسفورد قطن - تطريز بأعالي الجوده- الالوان: ابيض - اسود - لبني - رمادي - روز - منت جرين - كحلي - نبيتي - المقاسات (m- L- XL - 2xL-3xl)- التلبيس:-M 55 kg : 65kg- L 66 kg : 75kg -XL 75kg : 85kg -2xl 85kg : 95 kg -3xl 95kg : 105 kgالدرايف : https://drive.google.com/drive/folders/19dn0fHcQkBUrOuVunBxjklSuXd1X7PYu",
   "out": [],
   "weight": null,
-  "spin": "2820-spin.webp"
+  "spin": "2820-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "2791",
@@ -2037,7 +2082,8 @@ const PRODUCTS = [
   "colorImages": {},
   "desc": "بنطلون كلاسيك سوفت تلبيس محترم جداً طري ومريح فاللبس ضد الوبر والانكماش لا يحتاج مكوى بنطلون شيك جداً تلبسه علي اكتر من outfit مقاسات وfit مظبوط الوان اساسيه وتريندي اهتمام بأدق التفاصيل ب تقفيل محترمm 50-60 L 61-70 Xl 71-80 2xl 81-90 3x 91-100 4xl. 101-125 https://drive.google.com/drive/folders/1n3T44BExyr-8aeXVPRjS2GslSATeyQi9",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2790",
@@ -2059,7 +2105,8 @@ const PRODUCTS = [
   "colorImages": {},
   "desc": "بنطلون سوفت مضلع بنطلون سوفت مضلع تلبيس محترم جداً طري ومريح فاللبس ضد الوبر والانكماش لا يحتاج مكوىبنطلون شيك جداً تلبسه علي اكتر من outfitمقاسات وfit مظبوط الوان اساسيه وتريندي اهتمام بأدق التفاصيل ب تقفيل محترمالالوان بترولي اسود بيج كحليالمقاسات m 60-75L 76-85Xl 86-952xl 96-1153x 116-125لينك الميدياhttps://drive.google.com/drive/folders/177fTNn5CB-56_Msl3HENTxSiW4-J7kQ6ميديا اضافيةhttps://drive.google.com/drive/folders/1sheRkRICollLzqhZpIOEQImW1HhN1jrbميديا اضافيه https://drive.google.com/drive/folders/1azZyYzrexKZhEYfHSyw6EsiIUpbXaf8b",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2759",
@@ -2103,7 +2150,8 @@ const PRODUCTS = [
    ]
   ],
   "weight": null,
-  "spin": "2759-spin.webp"
+  "spin": "2759-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "2747",
@@ -2141,7 +2189,8 @@ const PRODUCTS = [
   },
   "desc": "قميص قطن 100% شتوي معالج ضد الإنكماش الألوان [ كحلي - رمادي ]المقاسات M 60 - 70 ك L 70 - 80 ك XL 80 - 90 ك 2XL 90 - 100 ك",
   "out": [],
-  "weight": null
+  "weight": null,
+  "src": "angazny"
  },
  {
   "id": "2687",
@@ -2183,7 +2232,8 @@ const PRODUCTS = [
   "desc": "قميص قطن تلبيس مريح و تقفيل عالى الجوده ساده بتحجيره بسيطه فى اللون تقفيل عالى الجوده بجوده براندات نسبه تسليمات ممتازهجدول المقاسات: Mالوزن المناسب: من 45 إلى 60 كجمالطول: 76 سمالعرض: 52 سم Lالوزن المناسب: من 61 إلى 70 كجمالطول: 77 سمالعرض: 54 سم XLالوزن المناسب: من 71 إلى 80 كجمالطول: 78 سمالعرض: 56 سم XXLالوزن المناسب: من 81 إلى 90 كجمالطول: 79 سمالعرض: 58 سم XXXLالوزن المناسب: من 91 إلى 105 كجمالطول: 80 سمالعرض: 60 سم",
   "out": [],
   "weight": null,
-  "spin": "2687-spin.webp"
+  "spin": "2687-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "2662",
@@ -2232,7 +2282,8 @@ const PRODUCTS = [
    ]
   ],
   "weight": null,
-  "spin": "2662-spin.webp"
+  "spin": "2662-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "fsw01",
@@ -2262,7 +2313,8 @@ const PRODUCTS = [
     55,
     85
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "fsw02",
@@ -2285,7 +2337,8 @@ const PRODUCTS = [
   "colorImages": {},
   "desc": "ووتر بروف مستورد، مبطن، المية بتتنزلق عن القماش.",
   "out": [],
-  "weight": {}
+  "weight": {},
+  "src": "angazny"
  },
  {
   "id": "fsw03",
@@ -2314,7 +2367,8 @@ const PRODUCTS = [
     80,
     85
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "fsw05",
@@ -2337,7 +2391,8 @@ const PRODUCTS = [
   "colorImages": {},
   "desc": "قطيفة مضلع مستورد وتوب شمواه، ينفع محجبات وكل قطعة لوحدها.",
   "out": [],
-  "weight": {}
+  "weight": {},
+  "src": "angazny"
  },
  {
   "id": "fsw06",
@@ -2360,7 +2415,8 @@ const PRODUCTS = [
   "colorImages": {},
   "desc": "جوخ، قصّة واسعة، جيبين.",
   "out": [],
-  "weight": {}
+  "weight": {},
+  "src": "angazny"
  },
  {
   "id": "fsw07",
@@ -2393,7 +2449,8 @@ const PRODUCTS = [
     85
    ]
   },
-  "spin": "fsw07-spin.webp"
+  "spin": "fsw07-spin.webp",
+  "src": "angazny"
  },
  {
   "id": "fsw08",
@@ -2421,7 +2478,8 @@ const PRODUCTS = [
     80,
     85
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "fsw09",
@@ -2446,7 +2504,8 @@ const PRODUCTS = [
   "colorImages": {},
   "desc": "ميلتون قطن 100% مبطن، سوستة وبنطلون واسع.",
   "out": [],
-  "weight": {}
+  "weight": {},
+  "src": "angazny"
  },
  {
   "id": "fsw10",
@@ -2472,7 +2531,8 @@ const PRODUCTS = [
   "colorImages": {},
   "desc": "طقم قطعتين بطبعة ملكي، خامة تقيلة.",
   "out": [],
-  "weight": {}
+  "weight": {},
+  "src": "angazny"
  },
  {
   "id": "fsw11",
@@ -2502,7 +2562,8 @@ const PRODUCTS = [
     65,
     85
    ]
-  }
+  },
+  "src": "angazny"
  },
  {
   "id": "fsw12",
@@ -2525,7 +2586,8 @@ const PRODUCTS = [
   "colorImages": {},
   "desc": "بيزك دريس ريب مستورد وكوت جوخ ليكرا، كل قطعة تتلبس لوحدها.",
   "out": [],
-  "weight": {}
+  "weight": {},
+  "src": "angazny"
  },
  {
   "id": "fsw13",
@@ -2554,7 +2616,8 @@ const PRODUCTS = [
   "colorImages": {},
   "desc": "دريس بحزام سلسلة وإسكارف صدر.",
   "out": [],
-  "weight": {}
+  "weight": {},
+  "src": "angazny"
  }
 ];
 if (typeof window!=='undefined'){window.STORE=STORE;window.PRODUCTS=PRODUCTS;}

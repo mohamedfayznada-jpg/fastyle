@@ -12,7 +12,7 @@
       var qty = parseInt(qs.get('qty') || '1', 10) || 1;
       items = [{
         id: p.id, name: p.name, price: p.price, size: size, color: color,
-        image: p.image, qty: Math.max(1, Math.min(99, qty))
+        image: p.image, qty: Math.max(1, Math.min(99, qty)), src: p.src || 'angazny'
       }];
     }
   } else {
@@ -22,8 +22,8 @@
   function subtotal() {
     return items.reduce(function (s, it) { return s + it.price * it.qty; }, 0);
   }
-  /* الشحن ٨٠ ج.م لكل المحافظات (سعر آنجزني الفعلي). */
-  var ship = (typeof EO_SHIP_FLAT === 'number') ? EO_SHIP_FLAT : 80;
+  /* الشحن حسب المحافظة وحسب مصدر القطع في السلة (ship.js). */
+  var ship = null, shipNA = false;
   function totalNow() { return subtotal() + (ship || 0); }
 
   function emptyState(msg, link, linkText) {
@@ -62,16 +62,16 @@
         '<div class="order-items">' + itemsHtml() + '</div>' +
         '<div style="margin-top:14px">' +
           '<div class="sum-row"><span>الإجمالي الفرعي (' + orderQtyText(items) + ' قطعة)</span><span>' + priceText(subtotal()) + '</span></div>' +
-          '<div class="sum-row"><span>الشحن</span><span id="shipVal">٨٠ ج.م</span></div>' +
+          '<div class="sum-row"><span>الشحن</span><span id="shipVal">حسب المحافظة</span></div>' +
           '<div class="sum-row total"><span>الإجمالي</span><b id="totVal">' + priceText(totalNow()) + '</b></div>' +
-          '<div class="hint-line" id="shipHint" style="margin-top:8px">الشحن ٨٠ ج.م لكل المحافظات.</div>' +
+          '<div class="hint-line" id="shipHint" style="margin-top:8px">الشحن بيتحدد حسب المحافظة · بيتحصل عند الاستلام.</div>' +
         '</div>' +
       '</div>' +
       '<div class="panel" style="margin-top:12px">' +
         '<h2>الشحن والدفع</h2>' +
         '<ul class="note-list">' +
           '<li><b>الدفع:</b> الدفع عند الاستلام — بتعاين الشحنة الأول. لو رفضت الاستلام، مصاريف الشحن بتتحسب عليك.</li>' +
-          '<li><b>الشحن:</b> ٨٠ ج.م لكل المحافظات.</li>' +
+          '<li><b>الشحن:</b> بيتحدد حسب المحافظة، وبيتحصل عند الاستلام.</li>' +
           '<li><b>التوصيل:</b> من ٣ إلى ٥ أيام عمل بعد تأكيد الطلب بالتليفون.</li>' +
           '<li><b>للاستفسار:</b> واتساب ' + STORE.whatsappDisplay + ' — للاستفسار بس، الطلب بيتم من الصفحة دي.</li>' +
         '</ul>' +
@@ -100,7 +100,7 @@
           '<textarea id="o-notes" name="notes" placeholder="مثال: كلمني قبل التوصيل"></textarea></div>' +
         '<div id="formError" class="notice" style="display:none;border-color:rgba(224,105,63,.55)"></div>' +
         '<button class="btn btn-gold btn-block" id="submitBtn" type="submit" style="margin-top:4px">أكد الطلب</button>' +
-        '<p class="hint-line" style="margin-top:10px;text-align:center">الدفع عند الاستلام · بتعاين الشحنة الأول<br>الشحن ٨٠ ج.م لكل المحافظات · هنكلمك على رقمك لتأكيد الطلب قبل الشحن.</p>' +
+        '<p class="hint-line" style="margin-top:10px;text-align:center">الدفع عند الاستلام · بتعاين الشحنة الأول<br>الشحن حسب المحافظة · بيتحصل عند الاستلام · هنكلمك على رقمك لتأكيد الطلب.</p>' +
       '</form>' +
     '</div>';
 
@@ -133,13 +133,16 @@
   }
 
   function refreshShip() {
-    ship = (typeof shipFor === 'function') ? shipFor(gov.value) : null;
+    var r = (typeof shipForCart === 'function') ? shipForCart(srcsOf(items), gov.value) : { price: null, na: false, unknown: true };
+    ship = r.price; shipNA = !!r.na;
     var sv = document.getElementById('shipVal');
     var tv = document.getElementById('totVal');
     var hint = document.getElementById('shipHint');
-    if (sv) sv.textContent = ship === null ? 'يتحدد عند التأكيد' : priceText(ship);
+    if (sv) sv.textContent = shipNA ? 'غير متاح' : (ship === null ? 'يتحدد عند التأكيد' : priceText(ship));
     if (tv) tv.textContent = priceText(totalNow());
-    if (hint) hint.textContent = 'الشحن ٨٠ ج.م لكل المحافظات.';
+    if (hint) hint.textContent = shipNA
+      ? 'الشحن للمحافظة دي غير متاح — فيه قطعة في السلة مش بتتشحن هناك. شيلها أو اختار محافظة تانية.'
+      : (ship === null ? 'الشحن للمحافظة دي بيتحدد عند التأكيد معانا على التليفون · بيتحصل عند الاستلام.' : 'الشحن ' + priceText(ship) + ' · بيتحصل عند الاستلام.');
   }
   gov.addEventListener('change', function () { fillAreas(); refreshShip(); });
   areaSel.addEventListener('change', toggleFree);
@@ -213,6 +216,7 @@
     if (!/^01[0125][0-9]{8}$/.test(data.mobile)) return setErr('mobile', 'رقم موبايل مصري صح، مثال 01012345678');
     if (data.mobile2 && !/^01[0125][0-9]{8}$/.test(data.mobile2)) return setErr('mobile2', 'الرقم التاني مش صح — صححه أو سيبه فاضي');
     if (!data.governorate) return setErr('governorate', 'اختار المحافظة');
+    if (shipNA) return setErr('governorate', 'الشحن للمحافظة دي غير متاح — فيه قطعة في السلة مش بتتشحن هناك');
     if (!data.area) return setErr('area', 'اختار المنطقة من القائمة');
     if (data.area === '__other__') {
       if (data.city.length < 3) return setErr('cityfree', 'اكتب اسم المنطقة');
@@ -229,7 +233,7 @@
     var payload = {
       name: data.name, mobile: data.mobile, mobile2: data.mobile2,
       governorate: data.governorate, city: data.city, street: data.street,
-      landmark: data.landmark, notes: data.notes,
+      landmark: data.landmark, notes: data.notes, shipping: (ship === null ? null : ship),
       items: items.map(function (it) {
         return { code: String(it.id), name: it.name, size: it.size || '', color: it.color || '', qty: it.qty, price: it.price };
       })
