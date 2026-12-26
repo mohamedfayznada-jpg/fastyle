@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fastyle — ستة ستايلات</title>
+<style>
+@font-face{font-family:Lemonada;src:url(lemonada-arabic.woff2) format('woff2');font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FFF8EC;font-family:Lemonada,system-ui,sans-serif;color:#33291F;padding:18px 14px 30px}
+.head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid rgba(51,41,31,.2);padding-bottom:12px;margin-bottom:16px}
+.head img{width:118px}
+.head h1{font-size:15px;font-weight:700}
+.head p{font-size:10px;color:#7A6A58;margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cell{background:#fff;border:1px solid rgba(51,41,31,.14);border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(90,70,40,.08)}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#FBF2E1;border-bottom:1px solid rgba(51,41,31,.10)}
+.n{width:24px;height:24px;border-radius:50%;background:#C79A2E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:0 0 24px}
+.bar b{font-size:11.5px}
+.bar span{font-size:9px;color:#7A6A58;margin-inline-start:auto}
+iframe{width:390px;height:820px;border:0;display:block;transform-origin:top right}
+.wrap{width:100%;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="head">
+  <div><h1>ستة ستايلات — اختار اللي كان في دماغك</h1><p>كل ستايل بصفحة كاملة تقدر تفتحها لوحدها · نفس المنتجات ونفس الأسعار</p></div>
+  <img src="logo-header-s.png" alt="Fastyle">
+</div>
+<div class="grid" id="grid"></div>
+<script>
+var S=[
+ ['مطبعة القاهرة','preview1.html','حبر وورق مطبعة: ماركي أسعار، إطار ذهبي، أعمدة'],
+ ['صالون الزمالك','preview2.html','مجلة صالون: عنوان كبير، ريلات أفقية، كروت هادية'],
+ ['نبض فاستايل','preview3.html','تطبيق نبض: أرقام كبيرة، شيبس، شريط سفلي'],
+ ['كتالوج ورق','style4.html','كتالوج مطبوع: صفحة لكل قطعة، PL.٠١ وفهرس'],
+ ['بوستر سينما','preview5.html','بوستر فيلم: عنوان ضخم، كريدت، شريط فيلم'],
+ ['جريدة','preview6.html','جريدة: مانشيت، أعمدة، إعلانات مبوبة']
+];
+var h='';
+S.forEach(function(s,i){
+  h+='<div class="cell"><div class="bar"><div class="n">'+'٠١٢٣٤٥٦'[i+1]+'</div><b>'+s[0]+'</b><span>'+s[2]+'</span></div>'
+   +'<div class="wrap"><iframe src="'+s[1]+'" loading="lazy" scrolling="no"></iframe></div></div>';
+});
+document.getElementById('grid').innerHTML=h;
+</script>
+</body>
+</html>
