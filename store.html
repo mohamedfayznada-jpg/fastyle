@@ -2252,7 +2252,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   function addToCart(p, sz, col, img) {
     var found = state.cart.filter(function (i) { return i.id === p.id && i.size === sz && i.color === col; })[0];
     if (found) found.qty += 1;
-    else state.cart.push({ id: p.id, code: p.code, name: p.name, size: sz, color: col, price: p.price, qty: 1, img: img || p.colors[0].img });
+    else state.cart.push({ id: p.id, code: p.code, name: p.name, size: sz, color: col, price: p.price, qty: 1, src: p.src || 'angazny', img: img || p.colors[0].img });
     updateBadge();
     showToast('تمت الإضافة: ' + p.name + ' (' + sz + ')');
     if (drawer.classList.contains('on')) renderDrawer();
@@ -2299,6 +2299,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     var info = shipInfo(state.gov);
     var ship = null;
     var _ms = cartSrcs().length > 1;
+    var _n = cartSrcs().length;
     var msNote = '<div class="sla-note" style="color:var(--accent)">' + ICON.clock + '<span>الحقيبة فيها منتجات من أكتر من مخزن — شيل منتجات المخزن التاني الأول.</span></div>';
 
     if (state.drawerMode === 'done') {
@@ -2354,10 +2355,14 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
       drFoot.innerHTML =
         multiSrcNotice() +
         '<div class="sum-line"><span>المجموع الفرعي</span><span><span class="num">' + fmt(sub) + '</span> ج.م</span></div>' +
-        '<div class="sum-line"><span>الشحن (' + state.gov + ')</span><span>' + (info.na ? 'غير متاح' : (ckShip != null ? '<span class="num">' + fmt(ckShip) + '</span> ج.م' : 'يتحدد عند التأكيد')) + '</span></div>' +
+        '<div class="sum-line"><span>الشحن (' + (_ms ? _n + ' أوردر × 80' : state.gov) + ')</span><span>' + (info.na ? 'غير متاح' : (ckShip != null ? '<span class="num">' + fmt(ckShip) + '</span> ج.م' : 'يتحدد عند التأكيد')) + '</span></div>' +
         '<div class="sum-line tot"><span>' + (ckShip != null ? 'الإجمالي شامل الشحن' : 'الإجمالي (قبل الشحن)') + '</span><b>' + fmt(ckTotal) + ' ج.م</b></div>' +
         (info.na ? '<div class="sla-note" style="color:var(--accent)">' + ICON.clock + '<span>الشحن لهذه المحافظة غير متاح حاليًا.</span></div>' : (_ms ? msNote : '<button class="dr-cta" id="confirmBtn"><span>تأكيد الطلب الآن</span>' + ICON.arrowL + '</button>')) +
         '<button class="sb-btn" id="backCart" style="justify-content:center;height:38px;color:var(--ink);border-color:var(--line-strong)">' + ICON.arrowR + '<span>العودة للحقيبة</span></button>';
+      drFoot.innerHTML += '<div class="cod-notes" style="margin-top:10px;font-size:11px;color:var(--muted);line-height:1.9;border-top:1px dashed var(--line);padding-top:10px">' +
+        '<div>• الدفع عند الاستلام لحد قطعتين من مكتب بداية جديدة — أكتر من كده دفع كامل مقدم.</div>' +
+        '<div>• البحيرة عند مكتب مالك: الشحن مقدم إجباري.</div>' +
+      '</div>';
       document.getElementById('ckGovSel').addEventListener('change', function (e) { state.gov = e.target.value; renderDrawer(); });
       document.getElementById('ckPolBtn').addEventListener('click', function () { openPolicy('exchange'); });
       document.getElementById('backCart').addEventListener('click', function () { state.drawerMode = 'cart'; renderDrawer(); });
@@ -2462,7 +2467,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     var govOpts = GOVS.map(function (g) {
       return '<option value="' + g + '"' + (g === state.gov ? ' selected' : '') + '>' + g + '</option>';
     }).join('');
-    var shipVal = info.p;
+    var shipVal = (_ms && info.p != null) ? 80 * _n : info.p;
     var grandTotal = shipVal != null ? sub + shipVal : sub;
     drFoot.innerHTML =
       '<div class="gov-row"><span>المحافظة</span><div class="sel-wrap"><select id="govSel">' + govOpts + '</select>' + ICON.chev + '</div></div>' +
