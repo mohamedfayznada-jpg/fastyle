@@ -1934,7 +1934,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
       '</div>' +
       '<div class="pdp-guar">' +
         '<span>' + ICON.check + ' معاينة قبل الدفع</span>' +
-        '<span>' + (govInfo.p == null ? 'الشحن بيتحدد حسب المحافظة عند التأكيد' : 'شحن <span class="num">' + govInfo.p + '</span> ج.م لـ ' + state.gov + ' (' + govInfo.sla + ')') + '</span>' +
+        '<span>الشحن بيتحدد مع تأكيد الأوردر · الدفع عند الاستلام</span>' +
       '</div>';
 
     pdpBody.querySelectorAll('[data-pc]').forEach(function (b) {
@@ -2111,7 +2111,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   function renderDrawer() {
     var sub = subtotal();
     var info = shipInfo(state.gov);
-    var ship = state.cart.length ? info.p : 0;
+    var ship = null;
 
     if (state.drawerMode === 'done') {
       document.getElementById('drTitle').textContent = 'تم تسجيل الطلب';
@@ -2148,7 +2148,8 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
           '<div class="ship-prog" style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px">' + ICON.check + '<span>الدفع كاش عند الاستلام · توصيل خلال ' + info.sla + '.</span></div>' +
         '</form>';
       drFoot.innerHTML =
-        '<div class="sum-line tot"><span>الإجمالي المطلوب</span><b>' + fmt(sub + ship) + ' ج.م</b></div>' +
+        '<div class="sum-line tot"><span>الإجمالي (قبل الشحن)</span><b>' + fmt(sub) + ' ج.م</b></div>' +
+        '<div class="hint-line" style="margin-top:4px">الشحن بيتحدد مع تأكيد الأوردر · الدفع عند الاستلام.</div>' +
         '<button class="dr-cta" id="confirmBtn"><span>تأكيد الطلب الآن</span>' + ICON.arrowL + '</button>' +
         '<button class="sb-btn" id="backCart" style="justify-content:center;height:38px;color:var(--ink);border-color:var(--line-strong)">' + ICON.arrowR + '<span>العودة للحقيبة</span></button>';
       document.getElementById('backCart').addEventListener('click', function () { state.drawerMode = 'cart'; renderDrawer(); });
@@ -2169,7 +2170,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
         var payload = {
           name: nm, mobile: ph, mobile2: '',
           governorate: state.gov, city: ar, street: ad, landmark: '', notes: '',
-          shipping: (si.p == null ? null : si.p),
+          shipping: null,
           items: state.cart.map(function (it) {
             return { code: String(it.id), name: it.name, size: it.size || '', color: it.color || '', qty: it.qty, price: it.price };
           })
@@ -2250,15 +2251,15 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     });
 
     var govOpts = GOVS.map(function (g) {
-      var si = shipInfo(g);
-      return '<option value="' + g + '"' + (g === state.gov ? ' selected' : '') + '>' + g + (si.p == null ? '' : ' (' + si.p + ' ج.م)') + '</option>';
+      return '<option value="' + g + '"' + (g === state.gov ? ' selected' : '') + '>' + g + '</option>';
     }).join('');
     drFoot.innerHTML =
       '<div class="gov-row"><span>المحافظة</span><div class="sel-wrap"><select id="govSel">' + govOpts + '</select>' + ICON.chev + '</div></div>' +
       '<div class="sla-note">' + ICON.clock + '<span>مدة التوصيل المتوقعة: ' + info.sla + '</span></div>' +
       '<div class="sum-line"><span>المجموع الفرعي</span><span><span class="num">' + fmt(sub) + '</span> ج.م</span></div>' +
-      '<div class="sum-line"><span>الشحن (' + state.gov + ')</span><span>' + (ship == null ? 'يتحدد عند التأكيد' : '<span class="num">' + ship + '</span> ج.م') + '</span></div>' +
-      '<div class="sum-line tot"><span>الإجمالي عند الاستلام</span><b>' + fmt(sub + ship) + ' ج.م</b></div>' +
+      '<div class="sum-line"><span>الشحن (' + state.gov + ')</span><span>يتحدد مع تأكيد الأوردر</span></div>' +
+      '<div class="hint-line" style="margin-top:4px">الشحن بيتحدد حسب المحافظة وقت تأكيد الطلب، وبيتحصل عند الاستلام.</div>' +
+      '<div class="sum-line tot"><span>الإجمالي (قبل الشحن)</span><b>' + fmt(sub) + ' ج.م</b></div>' +
       (info.na ? '<div class="sla-note" style="color:var(--accent)">' + ICON.clock + '<span>الشحن للمحافظة دي غير متاح — فيه قطعة في الحقيبة مش بتتشحن هناك.</span></div>' : '<button class="dr-cta" id="goCk"><span>متابعة إتمام الطلب</span>' + ICON.arrowL + '</button>') +
       '<div class="barcode"></div>';
     document.getElementById('govSel').addEventListener('change', function (e) { state.gov = e.target.value; renderDrawer(); });
