@@ -34,8 +34,8 @@
     return en ? bi(en, c) : c;
   }
 
-  function note(en, ar) {
-    return '<li><span class="en-line">' + en + '</span><span class="ar-line">' + ar + '</span></li>';
+  function note(labelEn, ar) {
+    return '<li><b>' + labelEn + '</b><span class="ar-line">' + ar + '</span></li>';
   }
 
   /* ---------- gallery ---------- */
@@ -182,10 +182,10 @@
           '<a class="btn btn-ghost" id="orderNow" href="' + orderHref + '"' + ((out || blocked) ? ' style="pointer-events:none;opacity:.45"' : '') + '>' + bi('Buy now', 'اطلب دلوقتي') + '</a>' +
         '</div>' +
         '<ul class="note-list ship-list">' +
-          note('Shipping is calculated by governorate and collected on delivery.', 'الشحن حسب المحافظة، وبيتحصل عند الاستلام.') +
-          note('Cash on delivery to the courier. No online payment.', 'الدفع كاش لمندوب التوصيل، مفيش دفع أونلاين.') +
-          note('Delivery in three to five working days after we confirm your order by phone.', 'التوصيل من ثلاثة إلى خمسة أيام عمل بعد تأكيد الطلب بالتليفون.') +
-          note('Size not right? Message us on WhatsApp ' + STORE.whatsappDisplay + ' and we will sort it out.', 'الاستبدال: لو المقاس مش مظبوط كلمنا واتساب ' + STORE.whatsappDisplay + '.') +
+          note('Shipping', 'الشحن بيتحدد حسب المحافظة، وبيتحصل عند الاستلام.') +
+          note('Payment', 'الدفع كاش لمندوب التوصيل عند الاستلام، مفيش دفع أونلاين.') +
+          note('Delivery', 'من ثلاثة إلى خمسة أيام عمل بعد تأكيد الطلب بالتليفون.') +
+          note('Exchange', 'لو المقاس مش مظبوط كلمنا على واتساب ' + STORE.whatsappDisplay + ' وبنشوف الحل معاك.') +
         '</ul>' +
       '</div>' +
       '<div class="sticky-buy">' +
@@ -224,18 +224,25 @@
       '<p class="lb-hint">' + bi('Tap the photo to zoom, drag to move', 'دوس على الصورة تكبّرها واسحب عشان تتحرك') + '</p>';
     document.body.appendChild(lb);
     document.body.style.overflow = 'hidden';
+    var pushed = true;
+    try { history.pushState({ fastyleZoom: 1 }, ''); } catch (e) { pushed = false; }
     var img = lb.querySelector('img');
     var zoomed = false, dragging = false, sx = 0, sy = 0, tx = 0, ty = 0;
 
-    function close() {
+    function close(fromPop) {
+      if (!lb.parentNode) return;
       lb.remove();
       document.body.style.overflow = '';
+      document.removeEventListener('keydown', escKey);
+      window.removeEventListener('popstate', onPop);
+      if (!fromPop && pushed) { pushed = false; try { history.back(); } catch (e) {} }
     }
+    function onPop() { if (pushed) { pushed = false; close(true); } }
+    function escKey(e) { if (e.key === 'Escape') close(); }
+    window.addEventListener('popstate', onPop);
     lb.querySelector('.lb-x').addEventListener('click', close);
     lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-    document.addEventListener('keydown', function esc(e) {
-      if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
-    });
+    document.addEventListener('keydown', escKey);
     img.addEventListener('click', function (e) {
       e.stopPropagation();
       zoomed = !zoomed;
