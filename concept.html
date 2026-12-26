@@ -973,6 +973,9 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
 }
 .toast.on { transform: translate(-50%, 0); opacity: 1; }
 .empty-msg { padding: 48px 16px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+/* performance: off-screen cards are not laid out or painted until needed */
+.card{content-visibility:auto;contain-intrinsic-size:auto 430px}
 </style>
 </head>
 <body>
@@ -1054,7 +1057,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   <!-- 1. Split-Stage Hero with Mouse Parallax -->
   <section class="hero-stage" id="top">
     <div class="split-pane" data-jump="رجالي">
-      <img src="3135.webp"\1>
+      <img src="3135.webp" alt="تشكيلة Fastyle الرجالي" width="900" height="1125" decoding="async" fetchpriority="high">
       <div class="pane-top"><span class="pane-chip"><i class="sq"></i>DROP 01 · MEN</span></div>
       <div class="pane-foot">
         <div>
@@ -1066,7 +1069,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     </div>
 
     <div class="split-pane end" data-jump="حريمي">
-      <img src="222-01.webp"\1>
+      <img src="222-01.webp" alt="تشكيلة Fastyle الحريمي" width="900" height="1125" decoding="async" fetchpriority="high">
       <div class="pane-top" style="justify-content:flex-end"><span class="pane-chip"><i class="sq"></i>DROP 02 · WOMEN</span></div>
       <div class="pane-foot">
         <span class="pane-arrow"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></span>
@@ -1120,9 +1123,9 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     </div>
 
     <div class="lookbook-stage" id="lbStage">
-      <img class="lb-img" src="222-02.webp" alt="حملة فاستايل الشتوية — القاهرة">
+      <img class="lb-img" src="222-02.webp" alt="حملة فاستايل الشتوية — القاهرة" width="900" height="1125" loading="lazy" decoding="async">
       <div class="lb-clip" id="lbClip">
-        <img class="lb-img fx-mono" id="lbFxImg" src="222-02.webp" alt="">
+        <img class="lb-img fx-mono" id="lbFxImg" src="222-02.webp" alt="" width="900" height="1125" loading="lazy" decoding="async">
       </div>
       <span class="lb-badge l">RAW DAYLIGHT</span>
       <span class="lb-badge r" id="lbMoodBadge">MONOCHROME</span>
@@ -1303,7 +1306,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   </button>
   <div class="pdp-media-col">
     <div class="pdp-media" id="pdpMedia">
-      <img id="pdpImg" src="" alt="">
+      <img id="pdpImg" src="" alt="" width="900" height="1125" decoding="async">
       <span class="pdp-zoom-ico" aria-hidden="true">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
       </span>
@@ -1688,7 +1691,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
           '<div class="card-media" data-open="' + p.id + '">' +
             (p.tag ? '<span class="card-tag' + (p.hot ? ' hot' : '') + '">' + p.tag + '</span>' : '') +
             '<button class="wish-btn' + (wished ? ' on' : '') + '" data-wish="' + p.id + '" aria-label="المفضلة">' + ICON.heart + '</button>' +
-            '<img id="cimg-' + p.id + '" src="' + activeCol.img + '" alt="' + p.name + ' - ' + activeCol.n + '">' +
+            '<img id="cimg-' + p.id + '" src="' + activeCol.img + '" alt="' + p.name + ' - ' + activeCol.n + '" width="900" height="1125" loading="lazy" decoding="async">' +
             '<div class="card-sheen"></div>' +
             '<div class="quick-dock" onclick="event.stopPropagation()">' +
               '<div class="qd-label"><span>إضافة سريعة (' + activeCol.n + ')</span><span>اختر المقاس</span></div>' +
@@ -1885,7 +1888,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
 
     pdpThumbs.innerHTML = p.colors.length > 1
       ? p.colors.map(function (c, i) {
-          return '<button class="pdp-th' + (i === state.pdpColorIdx ? ' on' : '') + '" data-pth="' + i + '" title="' + c.n + '"><img src="' + c.img + '" alt="' + c.n + '"></button>';
+          return '<button class="pdp-th' + (i === state.pdpColorIdx ? ' on' : '') + '" data-pth="' + i + '" title="' + c.n + '"><img src="' + c.img + '" alt="' + c.n + '" width="160" height="200" loading="lazy" decoding="async"></button>';
         }).join('')
       : '';
     pdpThumbs.style.display = p.colors.length > 1 ? 'flex' : 'none';
@@ -1972,7 +1975,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
       var p = findP(id); if (!p) return '';
       var col = p.colors[0];
       return '<div class="cart-row">' +
-        '<img src="' + col.img + '" alt="' + p.name + '" style="cursor:pointer" data-open="' + p.id + '">' +
+        '<img src="' + col.img + '" alt="' + p.name + '" style="cursor:pointer" data-open="' + p.id + '" width="160" height="200" loading="lazy" decoding="async">' +
         '<div><h4 class="cr-nm">' + p.name + '</h4><div class="cr-meta">' + p.section + ' · <span class="num">' + fmt(p.price) + '</span> ج.م</div>' +
         '<button class="cr-rm" data-wrm="' + p.id + '" style="margin-top:8px">إزالة من المفضلة</button></div>' +
         '<button class="cr-move" data-wmove="' + p.id + '">نقل للحقيبة</button>' +
@@ -2222,7 +2225,7 @@ body.mobile-mode .ft-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     drBody.innerHTML =
       state.cart.map(function (it, idx) {
         return '<div class="cart-row">' +
-          '<img src="' + it.img + '" alt="' + it.name + '">' +
+          '<img src="' + it.img + '" alt="' + it.name + '" width="160" height="200" loading="lazy" decoding="async">' +
           '<div>' +
             '<h4 class="cr-nm">' + it.name + '</h4>' +
             '<div class="cr-meta">' + it.color + ' · ' + it.size + ' · كود <span class="num">' + it.code + '</span></div>' +
