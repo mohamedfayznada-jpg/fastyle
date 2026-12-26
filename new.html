@@ -58,7 +58,7 @@
       <h2>Best sale product</h2>
       <div class="sub">أكثر القطع طلبًا</div>
     </div>
-    <a href="#" id="seeAll">See more</a>
+    <button type="button" class="see-all" id="seeAll">See more<small style="display:block;font-family:Lemonada;font-size:9px;color:#8A7A66;font-weight:400">شوف الكل</small></button>
   </div>
 
   <section class="n-grid" id="grid"></section>
@@ -152,9 +152,8 @@
     render();
   });
 
-  document.getElementById('seeAll').addEventListener('click', function (e) {
-    e.preventDefault();
-    state.all = true;
+  document.getElementById('seeAll').addEventListener('click', function () {
+    state.all = !state.all;
     render();
   });
 
