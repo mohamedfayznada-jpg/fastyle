@@ -1059,7 +1059,7 @@ const PRODUCTS = [
   "name": "فيست بامب",
   "price": 435,
   "stock": 381,
-  "category": "ملابس",
+  "category": "أخرى",
   "section": "رجالي",
   "sizes": [
    "L",
@@ -1786,7 +1786,7 @@ const PRODUCTS = [
   "name": "عبايه كتان أسباني - نسائي",
   "price": 520,
   "stock": 1290,
-  "category": "نسائي",
+  "category": "أخرى",
   "section": "رجالي",
   "sizes": [
    "4XL",
@@ -2424,7 +2424,7 @@ const PRODUCTS = [
   "name": "سوت 3 قطع (بليزر + توب + اسكيرت)",
   "price": 620,
   "stock": 5,
-  "category": "أطقم",
+  "category": "طقم",
   "section": "رجالي",
   "sizes": [
    "ون سايز"
@@ -2458,7 +2458,7 @@ const PRODUCTS = [
   "name": "سوت قطعتين هاي وسط شروال",
   "price": 645,
   "stock": 5,
-  "category": "أطقم",
+  "category": "طقم",
   "section": "رجالي",
   "sizes": [
    "ون سايز"
@@ -2513,7 +2513,7 @@ const PRODUCTS = [
   "name": "طقم طباعة ملكي قطعتين",
   "price": 755,
   "stock": 5,
-  "category": "أطقم",
+  "category": "طقم",
   "section": "رجالي",
   "sizes": [
    "ون سايز"
@@ -2540,7 +2540,7 @@ const PRODUCTS = [
   "name": "طقم كاروهات 3 قطع (بليزر + جيبة + حزام)",
   "price": 780,
   "stock": 5,
-  "category": "أطقم",
+  "category": "طقم",
   "section": "رجالي",
   "sizes": [
    "ون سايز"
