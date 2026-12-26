@@ -34,7 +34,18 @@
       '</div>';
     }).join('');
 
-    var sub = cartSubtotal();
+    /* توحيد نص الشحن في الفوتر لو الصفحة نسخة قديمة */
+  (function () {
+    var ps = document.querySelectorAll('.site-footer p, .footer-brand p, footer p');
+    for (var i = 0; i < ps.length; i++) {
+      var tx = ps[i].textContent || '';
+      if (tx.indexOf('٨٠') >= 0 || tx.indexOf('80 ج') >= 0) {
+        ps[i].textContent = 'متجر أونلاين · الشحن حسب المحافظة · دفع عند الاستلام';
+      }
+    }
+  })();
+
+  var sub = cartSubtotal();
     summaryEl.innerHTML =
       '<div class="row"><span>الإجمالي الفرعي</span><span>' + priceText(sub) + '</span></div>' +
       '<div class="row"><span>الشحن</span><span>حسب المحافظة</span></div>' +
