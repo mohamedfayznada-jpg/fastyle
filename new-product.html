@@ -62,18 +62,8 @@
 <script src="data-v2.js"></script>
 <script src="data-w.js"></script>
 <script src="app.js"></script>
-<script src="product.js?v=94"></script>
-<script>
-(function () {
-  // keep every link inside the new preview
-  document.querySelectorAll('#pdp a[href^="product.html"]').forEach(function (a) {
-    a.href = a.getAttribute('href').replace('product.html', 'new-product.html');
-  });
-  document.querySelectorAll('#pdp a[href^="cart.html"]').forEach(function (a) {
-    a.href = 'new-cart.html';
-  });
-  updateCartCount();
-})();
-</script>
+<script src="new-bi.js?v=95"></script>
+<script src="new-product.js?v=95"></script>
+<script>updateCartCount();</script>
 </body>
 </html>
