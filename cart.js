@@ -10,7 +10,7 @@
     if (!items.length) {
       layoutEl.innerHTML =
         '<div class="panel" style="grid-column:1/-1"><div class="empty-state">' +
-        '<img src="logo-mf.png" alt="Fastyle">' +
+        '<img src="logo-header-s.png" alt="Fastyle — Clothing Brand" style="width:150px;height:auto">' +
         '<p>السلة فاضية لسه.</p>' +
         '<a class="btn btn-gold" href="index.html">اتفرج على المنتجات</a>' +
         '</div></div>';

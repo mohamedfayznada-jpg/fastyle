@@ -28,14 +28,14 @@
 
   function emptyState(msg, link, linkText) {
     root.innerHTML = '<div class="panel" style="grid-column:1/-1"><div class="empty-state">' +
-      '<img src="logo-mf.png" alt="Fastyle">' +
+      '<img src="logo-header-s.png" alt="Fastyle — Clothing Brand" style="width:150px;height:auto">' +
       '<p>' + msg + '</p>' +
       '<a class="btn btn-gold" href="' + link + '">' + linkText + '</a>' +
       '</div></div>';
   }
 
   if (!items.length) {
-    emptyState('السلة فاضية — اختار منتج الأول.', 'index.html', 'اتفرج على المنتجات');
+    emptyState('السلة فاضية — اختار منتج الأول.', 'store.html', 'اتفرج على المنتجات');
     return;
   }
 
