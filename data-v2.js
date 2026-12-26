@@ -1,4 +1,3 @@
-// Fastyle — بيانات المتجر (رجالي) — webp · spin = animated webp
 const STORE = {
  "name": "Fastyle",
  "tagline": "ترنجات · بنطلونات · قمصان · جواكت · شحن لكل المحافظات",
@@ -53,7 +52,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "اسود",
@@ -84,7 +83,7 @@ const PRODUCTS = [
     72,
     82
    ],
-   "XXL": [
+   "2XL": [
     83,
     95
    ]
@@ -102,8 +101,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XL3"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "اسود",
@@ -152,11 +151,11 @@ const PRODUCTS = [
     66,
     77
    ],
-   "XXL": [
+   "2XL": [
     78,
     88
    ],
-   "XL3": [
+   "3XL": [
     89,
     100
    ]
@@ -174,7 +173,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "جنزاري"
@@ -208,7 +207,7 @@ const PRODUCTS = [
     65,
     79
    ],
-   "XXL": [
+   "2XL": [
     80,
     95
    ]
@@ -226,9 +225,9 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XL3",
-   "XXXXL"
+   "2XL",
+   "3XL",
+   "4XL"
   ],
   "colors": [
    "اسود",
@@ -291,7 +290,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "رمادي غامق"
@@ -316,7 +315,7 @@ const PRODUCTS = [
     78,
     91
    ],
-   "XXL": [
+   "2XL": [
     92,
     105
    ]
@@ -334,8 +333,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XL3"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "أسود"
@@ -370,11 +369,11 @@ const PRODUCTS = [
     65,
     79
    ],
-   "XXL": [
+   "2XL": [
     80,
     94
    ],
-   "XL3": [
+   "3XL": [
     95,
     110
    ]
@@ -392,7 +391,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "زيتي"
@@ -422,7 +421,7 @@ const PRODUCTS = [
     65,
     79
    ],
-   "XXL": [
+   "2XL": [
     80,
     95
    ]
@@ -441,7 +440,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "اسود",
@@ -480,7 +479,7 @@ const PRODUCTS = [
     70,
     84
    ],
-   "XXL": [
+   "2XL": [
     85,
     100
    ]
@@ -499,8 +498,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XL3"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "زيتي",
@@ -543,11 +542,11 @@ const PRODUCTS = [
     68,
     79
    ],
-   "XXL": [
+   "2XL": [
     80,
     91
    ],
-   "XL3": [
+   "3XL": [
     92,
     105
    ]
@@ -566,8 +565,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XL3"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "ابيض",
@@ -610,11 +609,11 @@ const PRODUCTS = [
     68,
     79
    ],
-   "XXL": [
+   "2XL": [
     80,
     91
    ],
-   "XL3": [
+   "3XL": [
     92,
     105
    ]
@@ -633,8 +632,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XL3"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "بيج",
@@ -667,11 +666,11 @@ const PRODUCTS = [
     66,
     77
    ],
-   "XXL": [
+   "2XL": [
     78,
     88
    ],
-   "XL3": [
+   "3XL": [
     89,
     100
    ]
@@ -689,8 +688,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XL3"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "اسود"
@@ -715,11 +714,11 @@ const PRODUCTS = [
     68,
     79
    ],
-   "XXL": [
+   "2XL": [
     80,
     91
    ],
-   "XL3": [
+   "3XL": [
     92,
     105
    ]
@@ -737,7 +736,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "اسود",
@@ -772,7 +771,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "اسود",
@@ -814,8 +813,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "اسود"
@@ -843,8 +842,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "ابيض"
@@ -873,7 +872,7 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "اسود",
@@ -914,7 +913,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "اسود",
@@ -946,7 +945,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "ابيض",
@@ -986,7 +985,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "اسود",
@@ -1022,8 +1021,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XL3"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "زيتي",
@@ -1064,8 +1063,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "اسود",
@@ -1103,8 +1102,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "بيج",
@@ -1140,8 +1139,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "اسود",
@@ -1199,7 +1198,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "فضي"
@@ -1228,8 +1227,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "كحلي",
@@ -1273,8 +1272,8 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "اخضر",
@@ -1307,8 +1306,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "اسود",
@@ -1355,7 +1354,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "اسود"
@@ -1388,9 +1387,9 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL",
-   "XXXL",
-   "XXXXL"
+   "2XL",
+   "3XL",
+   "4XL"
   ],
   "colors": [
    "رمادي",
@@ -1433,7 +1432,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "مينت"
@@ -1470,9 +1469,9 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL",
-   "XXXXL"
+   "2XL",
+   "3XL",
+   "4XL"
   ],
   "colors": [
    "اسود"
@@ -1525,9 +1524,9 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL",
-   "XXXXL"
+   "2XL",
+   "3XL",
+   "4XL"
   ],
   "colors": [
    "اسود * ابيض"
@@ -1560,9 +1559,9 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL",
-   "XXXXL"
+   "2XL",
+   "3XL",
+   "4XL"
   ],
   "colors": [
    "اخضر منت * ابيض"
@@ -1599,8 +1598,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "رمادي",
@@ -1685,8 +1684,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XL3"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "مينت",
@@ -1747,7 +1746,7 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "اسود",
@@ -1828,8 +1827,8 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "ابيض"
@@ -1879,8 +1878,8 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "مينت"
@@ -1909,9 +1908,9 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL",
-   "XXXL",
-   "XXXXL"
+   "2XL",
+   "3XL",
+   "4XL"
   ],
   "colors": [
    "بيج",
@@ -1951,9 +1950,9 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL",
-   "XXXL",
-   "XXXXL"
+   "2XL",
+   "3XL",
+   "4XL"
   ],
   "colors": [
    "مينت"
@@ -1989,9 +1988,9 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL",
-   "XXXL",
-   "XXXXL"
+   "2XL",
+   "3XL",
+   "4XL"
   ],
   "colors": [
    "رمادي",
@@ -2024,9 +2023,9 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL",
-   "XXXL",
-   "XXXXL"
+   "2XL",
+   "3XL",
+   "4XL"
   ],
   "colors": [
    "ابيض",
@@ -2119,8 +2118,8 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "اسود",
@@ -2204,8 +2203,8 @@ const PRODUCTS = [
    "M",
    "L",
    "XL",
-   "XXL",
-   "XXXL"
+   "2XL",
+   "3XL"
   ],
   "colors": [
    "بيج",
@@ -2246,7 +2245,7 @@ const PRODUCTS = [
   "sizes": [
    "L",
    "XL",
-   "XXL"
+   "2XL"
   ],
   "colors": [
    "لبني"
@@ -2294,7 +2293,7 @@ const PRODUCTS = [
   "category": "جواكت",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "أحمر",
@@ -2309,7 +2308,7 @@ const PRODUCTS = [
   "desc": "فرو حرير مضلع، سوستة وتطريز، دافي وخفيف.",
   "out": [],
   "weight": {
-   "ون سايز": [
+   "One size": [
     55,
     85
    ]
@@ -2325,7 +2324,7 @@ const PRODUCTS = [
   "category": "جواكت",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "بني"
@@ -2349,7 +2348,7 @@ const PRODUCTS = [
   "category": "بالطو وترنش",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "أزرق"
@@ -2363,7 +2362,7 @@ const PRODUCTS = [
   "desc": "جلد مستورد مبطن سيليا، بحزام، لوك خروج وسهرة.",
   "out": [],
   "weight": {
-   "ون سايز": [
+   "One size": [
     80,
     85
    ]
@@ -2379,7 +2378,7 @@ const PRODUCTS = [
   "category": "فساتين",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "كاروهات رمادي"
@@ -2403,7 +2402,7 @@ const PRODUCTS = [
   "category": "بالطو وترنش",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "أسود"
@@ -2427,7 +2426,7 @@ const PRODUCTS = [
   "category": "طقم",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "كاروهات",
@@ -2444,7 +2443,7 @@ const PRODUCTS = [
   "desc": "بليزر جوخ بيدبول، اسكيرت شمواه، توب شعيرات قطن.",
   "out": [],
   "weight": {
-   "ون سايز": [
+   "One size": [
     80,
     85
    ]
@@ -2461,7 +2460,7 @@ const PRODUCTS = [
   "category": "طقم",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "أسود"
@@ -2474,7 +2473,7 @@ const PRODUCTS = [
   "desc": "ميلتون مخلوط معالج، كمر عريض وشروال واسع.",
   "out": [],
   "weight": {
-   "ون سايز": [
+   "One size": [
     80,
     85
    ]
@@ -2490,7 +2489,7 @@ const PRODUCTS = [
   "category": "ترنجات",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "أسود",
@@ -2516,7 +2515,7 @@ const PRODUCTS = [
   "category": "طقم",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "أبيض/كريمي",
@@ -2543,7 +2542,7 @@ const PRODUCTS = [
   "category": "طقم",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "كاروهات بيبي بلو/بينك"
@@ -2558,7 +2557,7 @@ const PRODUCTS = [
   "desc": "جوخ كاروهات مستورد، جيبة اسكوبه، حزام أبيض. ينفع محجبات.",
   "out": [],
   "weight": {
-   "ون سايز": [
+   "One size": [
     65,
     85
    ]
@@ -2574,7 +2573,7 @@ const PRODUCTS = [
   "category": "فساتين",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "أسود + كوت أحمر"
@@ -2598,7 +2597,7 @@ const PRODUCTS = [
   "category": "فساتين",
   "section": "رجالي",
   "sizes": [
-   "ون سايز"
+   "One size"
   ],
   "colors": [
    "نبيتي",
