@@ -4,10 +4,10 @@ const STORE = {
  "tagline": "ترنجات · بنطلونات · قمصان · جواكت · شحن لكل المحافظات",
  "whatsapp": "201102057395",
  "whatsappDisplay": "01102057395",
- "email": "mohamedfayeznada@gmail.com",
+ "email": "",
  "shipping": 80,
  "currency": "ج.م",
- "formEndpoint": "https://formsubmit.co/ajax/mohamedfayeznada@gmail.com",
+ "formEndpoint": "https://formsubmit.co/ajax/1cdcba24be53d094b6adfcb6ac19a8b6",
  "heroId": "3135",
  "pinFirst": "",
  "governorates": [

@@ -163,6 +163,38 @@
     fe.style.display = 'none';
   }
 
+
+  function notifyOwner(order, payload, data) {
+    var url = (typeof STORE !== 'undefined' && STORE.formEndpoint) ? STORE.formEndpoint : '';
+    if (!url) return Promise.resolve(false);
+    var lines = payload.items.map(function (it, i) {
+      return (i + 1) + ') ' + it.name + ' — كود ' + it.code + (it.size ? ' — مقاس ' + it.size : '') +
+             (it.color ? ' — لون ' + it.color : '') + ' — ' + it.qty + ' × ' + it.price + ' = ' + (it.price * it.qty);
+    }).join('\n');
+    var body = {
+      _subject: 'طلب جديد ' + order.order_no + ' — ' + data.name + ' — ' + order.subtotal + ' ج.م',
+      _template: 'table',
+      'رقم الطلب': order.order_no,
+      'الاسم': data.name,
+      'الموبايل': data.mobile,
+      'موبايل 2': data.mobile2 || '-',
+      'المحافظة': data.governorate,
+      'المنطقة': data.city,
+      'الشارع': data.street,
+      'علامة مميزة': data.landmark || '-',
+      'ملاحظات': data.notes || '-',
+      'الأصناف': lines,
+      'الإجمالي الفرعي': order.subtotal,
+      'الشحن': (order.shipping == null ? 'يتحدد عند التأكيد' : order.shipping),
+      'الإجمالي': order.total
+    };
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     clearErrs();
@@ -212,7 +244,7 @@
       };
       saveLastOrder(order);
       if (mode !== 'single') saveCart([]);
-      successView(order);
+      notifyOwner(order, payload, data).then(function (sent) { successView(order, sent); });
     }).catch(function (err) {
       btn.disabled = false;
       btn.textContent = 'أكد الطلب';
@@ -223,7 +255,7 @@
     });
   });
 
-  function successView(o) {
+  function successView(o, notified) {
     var lines = o.items.map(function (it, i) {
       return (i + 1) + ') ' + it.name + (it.size ? ' — مقاس ' + it.size : '') + (it.color ? ' — لون ' + it.color : '') +
         ' — ' + it.qty + ' × ' + money(it.price) + ' = ' + money(it.price * it.qty) + ' ' + STORE.currency;
@@ -251,10 +283,15 @@
           '<a class="btn btn-gold" href="track.html">تتبع الطلب</a>' +
           '<a class="btn btn-ghost" href="' + orderInquiryLink(o.order_no) + '" target="_blank" rel="noopener">استفسار على واتساب</a>' +
         '</div>' +
+        (notified ? '' : (
+          '<div class="notify-warn" style="margin-top:12px;padding:12px 14px;border:1px solid #C0392B;border-radius:10px;background:#FFF3F0;color:#7B241C;font-size:13px;line-height:1.7">' +
+            '<b>مهم:</b> طلبك اتسجل عندنا، بس إشعار المتجر ما اتبعتش. عشان نأكد الطلب بسرعة، ابعتلنا رقم الطلب على واتساب ' + STORE.whatsappDisplay + ' من <a href="' + orderInquiryLink(o.order_no) + '" target="_blank" rel="noopener" style="color:#7B241C;text-decoration:underline">الرابط ده</a>.' +
+          '</div>'
+        )) +
         '<p class="hint-line" style="margin-top:12px">الدفع عند الاستلام — بتعاين الشحنة الأول. لو رفضت الاستلام، مصاريف الشحن بتتحسب عليك.<br>الشحن ' + (o.shipping == null ? 'يتحدد عند التأكيد' : priceText(o.shipping)) + ' · الإجمالي ' + priceText(o.total) + (o.shipping == null ? ' + الشحن' : '') + '</p>' +
       '</div></div>' +
       '<div class="panel" style="margin-top:12px"><div class="empty-state" style="padding:8px">' +
-        '<a class="btn btn-ghost" href="index.html">اتفرج على منتجات تانية</a>' +
+        '<a class="btn btn-ghost" href="store.html">اتفرج على منتجات تانية</a>' +
       '</div></div>' +
     '</div>';
 
