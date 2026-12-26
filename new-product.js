@@ -29,6 +29,14 @@
     return Math.max(1, Math.min(99, s));
   }
 
+  function fitLine() {
+    if (!p.fit || p.fit.maxKg == null) return '';
+    var ar = p.fit.minKg ? ('من ' + p.fit.minKg + ' لـ ' + p.fit.maxKg + ' كجم')
+                         : ('حتى ' + p.fit.maxKg + ' كجم');
+    var en = p.fit.minKg ? (p.fit.minKg + '–' + p.fit.maxKg + ' kg') : ('up to ' + p.fit.maxKg + ' kg');
+    return bi(en, ar);
+  }
+
   function colorLabel(c) {
     var en = FX.colorEn(c);
     return en ? bi(en, c) : c;
@@ -76,7 +84,10 @@
 
   function guideHtml() {
     var rows = weightRows();
-    if (!rows.length) return '';
+    if (!rows.length) {
+      if (!p.fit || p.fit.maxKg == null) return '';
+      rows = [{ size: p.fit.label, r: [p.fit.minKg || '—', p.fit.maxKg] }];
+    }
     return '<div class="modal" id="guideModal" hidden>' +
       '<div class="modal-card">' +
         '<button class="modal-x" type="button" data-close="1">✕</button>' +
@@ -170,10 +181,14 @@
         (p.sizes.length > 1
           ? '<div class="opt-group"><div class="opt-label">' + bi('Size', 'المقاس') +
               '<span class="opt-right">' + (sel.size ? sel.size : bi('Select size', 'اختار مقاس')) +
-              (weightRows().length ? ' · <button class="link-btn" type="button" data-guide="1">' + bi('Size guide', 'دليل المقاسات') + '</button>' : '') +
+              ((weightRows().length || (p.fit && p.fit.maxKg != null)) ? ' · <button class="link-btn" type="button" data-guide="1">' + bi('Size guide', 'دليل المقاسات') + '</button>' : '') +
               '</span></div><div class="opts" data-group="size">' + sizes + '</div></div>'
           : '<div class="opt-group"><div class="opt-label">' + bi('Size', 'المقاس') +
-              '<span class="opt-right">' + bi('One size', '<span dir="rtl">' + p.sizes[0] + '</span>') + '</span></div></div>') +
+              '<span class="opt-right">' + bi(p.sizes[0], 'مقاس ' + p.sizes[0]) +
+              ((p.fit && p.fit.maxKg != null) ? ' · <button class="link-btn" type="button" data-guide="1">' + bi('Size guide', 'دليل المقاسات') + '</button>' : '') +
+              '</span></div>' +
+              (p.fit && p.fit.maxKg != null ? '<div class="fit-line">' + fitLine() + '</div>' : '') +
+            '</div>') +
         (p.colors.length > 1
           ? '<div class="opt-group"><div class="opt-label">' + bi('Colour', 'اللون') +
               '<span class="opt-right">' + (sel.color ? colorLabel(sel.color) : bi('Select colour', 'اختار لون')) + '</span></div>' +
