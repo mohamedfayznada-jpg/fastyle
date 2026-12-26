@@ -19,6 +19,32 @@
   function clean(x) { return FX && FX.clean ? FX.clean(x) : String(x == null ? '' : x).trim(); }
   function list(v) { return Array.isArray(v) ? v.slice() : (v ? [v] : []); }
 
+  /* ---- display-only text normalisation (the data files stay untouched) ---- */
+  var SIZE_ORDER = { S: 0, M: 1, L: 2, XL: 3, '2XL': 4, '3XL': 5, '4XL': 6 };
+
+  function latinDigits(v) {
+    return String(v == null ? '' : v).replace(/[\u0660-\u0669]/g, function (d) {
+      return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d));
+    });
+  }
+
+  function normSizeTokens(v) {
+    return v.replace(/X{2,4}L/g, function (m) { return (m.length - 1) + 'XL'; });
+  }
+
+  function sizeRange(a, b) {
+    var ia = SIZE_ORDER[a], ib = SIZE_ORDER[b];
+    if (ia === undefined || ib === undefined) return a + '–' + b;
+    return ia <= ib ? (a + '–' + b) : (b + '–' + a);
+  }
+
+  function fixDesc(v) {
+    var t = normSizeTokens(latinDigits(v));
+    t = t.replace(/(^|[^A-Za-z0-9\u0600-\u06FF])((?:[0-9]X{0,2}L|XL|L|M|S))\s*[–—-]\s*((?:[0-9]X{0,2}L|XL|L|M|S))(?!\w|[\u0600-\u06FF])/g,
+      function (m, pre, a, b) { return pre + sizeRange(a, b); });
+    return t;
+  }
+
   function badgeOf(p) {
     if (p.unavailable || p.stock === 0) return { tag: 'غير متاح', hot: false };
     if (typeof STORE !== 'undefined' && STORE.pinFirst && String(STORE.pinFirst) === String(p.id)) return { tag: 'الأكثر طلبًا', hot: true };
@@ -69,7 +95,7 @@
       name: p.name,
       price: Number(p.price) || 0,
       stock: p.stock,
-      desc: p.desc || p.material || '',
+      desc: fixDesc(p.desc || p.material || ''),
       sizes: sizes,
       colors: colors,
       tag: b.tag,
