@@ -63,7 +63,7 @@
         '<div style="margin-top:14px">' +
           '<div class="sum-row"><span>الإجمالي الفرعي (' + orderQtyText(items) + ' قطعة)</span><span>' + priceText(subtotal()) + '</span></div>' +
           '<div class="sum-row"><span>الشحن</span><span id="shipVal">٨٠ ج.م</span></div>' +
-          '<div class="sum-row total"><span>الإجمالي</span><b id="totVal">' + priceText(subtotal()) + '</b></div>' +
+          '<div class="sum-row total"><span>الإجمالي</span><b id="totVal">' + priceText(totalNow()) + '</b></div>' +
           '<div class="hint-line" id="shipHint" style="margin-top:8px">الشحن ٨٠ ج.م لكل المحافظات.</div>' +
         '</div>' +
       '</div>' +
@@ -144,6 +144,7 @@
   gov.addEventListener('change', function () { fillAreas(); refreshShip(); });
   areaSel.addEventListener('change', toggleFree);
   fillAreas();
+  refreshShip();
 
   function setErr(name, msg) {
     var el = form.elements[name];
