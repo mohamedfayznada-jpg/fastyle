@@ -82,15 +82,8 @@
 <script src="data-v2.js"></script>
 <script src="data-w.js"></script>
 <script src="app.js"></script>
-<script src="cart.js?v=94"></script>
-<script>
-(function () {
-  document.querySelectorAll('a[href="order.html"]').forEach(function (a) { a.href = 'new-order.html'; });
-  document.querySelectorAll('a[href^="product.html"]').forEach(function (a) {
-    a.href = a.getAttribute('href').replace('product.html', 'new-product.html');
-  });
-  updateCartCount();
-})();
-</script>
+<script src="new-bi.js?v=95"></script>
+<script src="new-cart.js?v=95"></script>
+<script>updateCartCount();</script>
 </body>
 </html>
