@@ -330,12 +330,12 @@ footer .fine{margin-top:30px;padding-top:16px;border-top:1px solid rgba(246,239,
     var g=(p.gallery&&p.gallery.length)?p.gallery.slice():[]; if(p.image&&g.indexOf(p.image)<0) g.unshift(p.image);
     P.push({id:String(p.id),code:String(p.code||p.id),name:p.name||'قطعة',price:(p.price==null?'':p.price),
       section:'رجالي',category:p.category||'ملابس',sizes:arr(p.sizes),colors:arr(p.colors),
-      images:g,desc:p.desc||'',colorImages:p.colorImages||{},stock:p.stock});
+      images:g,desc:p.desc||'',colorImages:p.colorImages||{},stock:p.stock,spin:p.spin||''});
   });
   WOM.forEach(function(p){
     P.push({id:String(p.id),code:String(p.code),name:p.name||'قطعة',price:(p.price==null?'':p.price),
       section:'حريمي',category:p.category||'حريمي',sizes:arr(p.sizes),colors:arr(p.colors),
-      images:(p.gallery||[p.image]).filter(Boolean),desc:p.desc||'',material:p.material||'',colorImages:{}});
+      images:(p.gallery||[p.image]).filter(Boolean),desc:p.desc||'',material:p.material||'',colorImages:{},spin:p.spin||''});
   });
 
   /* ── cart ── */
@@ -426,6 +426,15 @@ footer .fine{margin-top:30px;padding-top:16px;border-top:1px solid rgba(246,239,
       + '<div class="sh-meta"><span>الدفع عند الاستلام</span><span>شحن لكل المحافظات</span></div>'
       + '</div>';
     document.getElementById('shBody').innerHTML=h;
+    if(p.spin){
+      var fimg=document.querySelector('.gal img');
+      if(fimg){
+        var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+          if(!e.isIntersecting) return; io.disconnect();
+          var pre=new Image(); pre.onload=function(){ fimg.src=p.spin; }; pre.src=p.spin; }); });
+        io.observe(fimg);
+      }
+    }
     document.getElementById('shK').textContent=p.section+' · '+(p.category||'');
     var gal=document.querySelector('.gal');
     gal.addEventListener('scroll',function(){

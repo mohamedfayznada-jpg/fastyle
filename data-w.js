@@ -1,4 +1,4 @@
-// Fastyle — كتالوج الحريمي (من قنوات التوريد) — صور webp
+// Fastyle — كتالوج الحريمي — webp · سعر بيع نهائي · spin = animated webp
 const WOMEN = [
  {
   "id": "w-006",
@@ -19,7 +19,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 560,
+  "spin": "006-spin.webp"
  },
  {
   "id": "w-222",
@@ -41,7 +42,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "الچيبه اسكوبه كريب وكاردجان رويال مطبوع💯💯",
-  "price": null
+  "price": 575
  },
  {
   "id": "w-0206",
@@ -64,7 +65,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ريب مضلع نضيف تقيل ومحمل بيدفي 🫶🏻",
-  "price": null
+  "price": 580
  },
  {
   "id": "w-721",
@@ -85,7 +86,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطيفه مضلع مستورد عالى الجودة",
-  "price": null
+  "price": 610,
+  "spin": "721-spin.webp"
  },
  {
   "id": "w-731",
@@ -108,7 +110,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطيفه فرنساوى عالى الجودة💯💯",
-  "price": null
+  "price": 610,
+  "spin": "731-spin.webp"
  },
  {
   "id": "w-310",
@@ -131,7 +134,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "جوخ كاروه جاكيت جلد مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 610,
+  "spin": "310-spin.webp"
  },
  {
   "id": "w-1209",
@@ -151,7 +155,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ميلتون مخلوط معالج عالى الجودة 💯💯",
-  "price": null
+  "price": 645,
+  "spin": "1209-spin.webp"
  },
  {
   "id": "w-2019",
@@ -170,7 +175,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "بلوش ناعم عالى الجودة 💯💯",
-  "price": null
+  "price": 645
  },
  {
   "id": "w-3015",
@@ -193,7 +198,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 670
  },
  {
   "id": "w-0026",
@@ -216,7 +221,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ميلتون مخلوط مستورد عالى الجوده💯💯",
-  "price": null
+  "price": 685,
+  "spin": "0026-spin.webp"
  },
  {
   "id": "w-501",
@@ -236,7 +242,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ميلتون قطن مستورد عالي الجودة 💯💯",
-  "price": null
+  "price": 685,
+  "spin": "501-spin.webp"
  },
  {
   "id": "w-01000",
@@ -259,7 +266,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "عجينه محمل مستورد تقيل عالى الجودة💯💯",
-  "price": null
+  "price": 695,
+  "spin": "01000-spin.webp"
  },
  {
   "id": "w-735",
@@ -282,7 +290,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "سويدى شمواه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 710,
+  "spin": "735-spin.webp"
  },
  {
   "id": "w-044",
@@ -300,7 +309,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "عجينه ليكرا مستورد عالى الجودة 💯💯",
-  "price": null
+  "price": 730,
+  "spin": "044-spin.webp"
  },
  {
   "id": "w-22012",
@@ -321,7 +331,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "سويدى شمواه مستورد عالي الجودة💯💯",
-  "price": null
+  "price": 730
  },
  {
   "id": "w-31",
@@ -344,7 +354,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 745
  },
  {
   "id": "w-00303",
@@ -360,7 +370,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "روزالين مستوردة تقيلة واقفة وشيك جداا والجيبة بليسيه 🫶🏻",
-  "price": null
+  "price": 755
  },
  {
   "id": "w-99",
@@ -383,7 +393,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 780,
+  "spin": "99-spin.webp"
  },
  {
   "id": "w-1055",
@@ -399,7 +410,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "روزالين مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 790
  },
  {
   "id": "w-5006",
@@ -415,7 +426,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "شمواه سويدى مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 790
  },
  {
   "id": "w-544",
@@ -432,7 +443,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "البالطو جوخ ليكرا مستورد والبيزك دريس ريب مستورد عالى الجودة",
-  "price": null
+  "price": 825
  },
  {
   "id": "w-4111",
@@ -455,7 +466,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطيفه فرنساوي محمل مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 825
  },
  {
   "id": "w-1118",
@@ -478,7 +489,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "البالطو جوخ ليكرا مستورد والبيزك دريس ريب مستورد عالى الجودة",
-  "price": null
+  "price": 850,
+  "spin": "1118-spin.webp"
  },
  {
   "id": "w-577",
@@ -494,7 +506,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "شيفون تركى مبطن روزته عالى الجودة💯💯",
-  "price": null
+  "price": 875
  },
  {
   "id": "w-1019",
@@ -514,7 +526,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ليجن غطس شتوى مستورد مطبوع سبلميشن💯💯",
-  "price": null
+  "price": 875
  },
  {
   "id": "w-569",
@@ -532,7 +544,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 885
  },
  {
   "id": "w-4045",
@@ -552,7 +564,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "شانيليا عجينه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 930,
+  "spin": "4045-spin.webp"
  },
  {
   "id": "w-1444",
@@ -575,7 +588,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "چينز مغسول مستورد خامه وهميه💯💯",
-  "price": null
+  "price": 975
  },
  {
   "id": "w-119",
@@ -597,7 +610,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "مكتكت مستورد تقيل عالى الجودة💯💯",
-  "price": null
+  "price": 520
  },
  {
   "id": "w-2026",
@@ -620,7 +633,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 555
  },
  {
   "id": "w-904",
@@ -640,7 +653,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "شانيليا عجينه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 580
  },
  {
   "id": "w-12145",
@@ -662,7 +675,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 580
  },
  {
   "id": "w-8086",
@@ -685,7 +698,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطيفه مضلع مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 580
  },
  {
   "id": "w-00015",
@@ -708,7 +721,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 630
  },
  {
   "id": "w-025",
@@ -731,7 +744,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "عجينة",
-  "price": null
+  "price": 665,
+  "spin": "025-spin.webp"
  },
  {
   "id": "w-1702",
@@ -754,7 +768,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ميلتون قطن مغسول تقيل نضيف بيدفي اوي ومش بيوبر 🫶🏻",
-  "price": null
+  "price": 665
  },
  {
   "id": "w-0008",
@@ -777,7 +791,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 675,
+  "spin": "0008-spin.webp"
  },
  {
   "id": "w-083",
@@ -795,7 +810,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ميلتون مستورد مبطن من جوه تقيل شتوي بيدفي موت وناعم ومريح جد",
-  "price": null
+  "price": 700
  },
  {
   "id": "w-0800",
@@ -818,7 +833,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "عجينه فوطه مكتكت مستورد عالي الجوده💯💯",
-  "price": null
+  "price": 700
  },
  {
   "id": "w-0200",
@@ -839,7 +854,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "عجينه فوطه مكتكت مستورد عالي الجوده💯💯",
-  "price": null
+  "price": 725
  },
  {
   "id": "w-530",
@@ -862,7 +877,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "جوخ ليكرا مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 725,
+  "spin": "530-spin.webp"
  },
  {
   "id": "w-6000",
@@ -880,7 +896,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "جوخ ليكرا مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 725
  },
  {
   "id": "w-236",
@@ -903,7 +919,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "مكتكت",
-  "price": null
+  "price": 725,
+  "spin": "236-spin.webp"
  },
  {
   "id": "w-438",
@@ -926,7 +943,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ميلتون قطن مستورد",
-  "price": null
+  "price": 725,
+  "spin": "438-spin.webp"
  },
  {
   "id": "w-803",
@@ -948,7 +966,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 725
  },
  {
   "id": "w-0190",
@@ -971,7 +989,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "عجينه تقيله محمل مستوردة عاليه الجوده 💯💯",
-  "price": null
+  "price": 725,
+  "spin": "0190-spin.webp"
  },
  {
   "id": "w-3535",
@@ -988,7 +1007,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 725
  },
  {
   "id": "w-235",
@@ -1011,7 +1030,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطيفه رش استراس مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 740
  },
  {
   "id": "w-0201",
@@ -1029,7 +1048,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "سويدى شمواه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 740
  },
  {
   "id": "w-0733",
@@ -1050,7 +1069,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ميلتون مخلوط معالج عالى الجودة 💯💯",
-  "price": null
+  "price": 750,
+  "spin": "0733-spin.webp"
  },
  {
   "id": "w-735",
@@ -1073,7 +1093,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "سويدى شمواه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 710,
+  "spin": "735-spin.webp"
  },
  {
   "id": "w-593",
@@ -1094,7 +1115,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطيفة",
-  "price": null
+  "price": 775,
+  "spin": "593-spin.webp"
  },
  {
   "id": "w-4064",
@@ -1114,7 +1136,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "جاكيت جلد مستورد عالي الجوده💯💯",
-  "price": null
+  "price": 785
  },
  {
   "id": "w-2011",
@@ -1136,7 +1158,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "جلد مستورد عالى الجودة 💯",
-  "price": null
+  "price": 785,
+  "spin": "2011-spin.webp"
  },
  {
   "id": "w-1120",
@@ -1159,7 +1182,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطيفه فرنساوى شتوى مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 785,
+  "spin": "1120-spin.webp"
  },
  {
   "id": "w-1355",
@@ -1182,7 +1206,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 820,
+  "spin": "1355-spin.webp"
  },
  {
   "id": "w-744",
@@ -1205,7 +1230,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "جوخ والتلبيسة شمواه",
-  "price": null
+  "price": 820,
+  "spin": "744-spin.webp"
  },
  {
   "id": "w-4060",
@@ -1224,7 +1250,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "فرو مكتكت مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 845
  },
  {
   "id": "w-4040",
@@ -1247,7 +1273,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "شانيليا عجينه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 845,
+  "spin": "4040-spin.webp"
  },
  {
   "id": "w-5006",
@@ -1263,7 +1290,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "شمواه سويدى مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 790
  },
  {
   "id": "w-1066",
@@ -1279,7 +1306,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "روزالين عاليه الجودة💯💯",
-  "price": null
+  "price": 855
  },
  {
   "id": "w-234",
@@ -1299,7 +1326,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "الجيبه سكوبا ليكرا طباعه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 880,
+  "spin": "234-spin.webp"
  },
  {
   "id": "w-017",
@@ -1322,7 +1350,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "سويدى شمواه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 690
  },
  {
   "id": "w-3015",
@@ -1345,7 +1373,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "سويدى شمواه مبرد مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 670
  },
  {
   "id": "w-092",
@@ -1367,7 +1395,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "عجبنه",
-  "price": null
+  "price": 880
  },
  {
   "id": "w-0900",
@@ -1390,7 +1418,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "عجينه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 880,
+  "spin": "0900-spin.webp"
  },
  {
   "id": "w-0121",
@@ -1413,7 +1442,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "الجاكيت 💫جوخ ليكرا مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 905,
+  "spin": "0121-spin.webp"
  },
  {
   "id": "w-554",
@@ -1436,7 +1466,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "شانيليا عجينه مستورده عاليه الجودة💯💯",
-  "price": null
+  "price": 905
  },
  {
   "id": "w-023",
@@ -1459,7 +1489,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "",
-  "price": null
+  "price": 905,
+  "spin": "023-spin.webp"
  },
  {
   "id": "w-019",
@@ -1482,7 +1513,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "عجينه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 905,
+  "spin": "019-spin.webp"
  },
  {
   "id": "w-7005",
@@ -1504,7 +1536,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "جوخ",
-  "price": null
+  "price": 915
  },
  {
   "id": "w-708",
@@ -1525,7 +1557,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطن اسفنجى مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 940,
+  "spin": "708-spin.webp"
  },
  {
   "id": "w-010",
@@ -1543,7 +1576,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "چينز قطن روباعى مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 940
  },
  {
   "id": "w-745",
@@ -1564,7 +1597,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "جوكار ملمس قطيفة",
-  "price": null
+  "price": 940,
+  "spin": "745-spin.webp"
  },
  {
   "id": "w-710",
@@ -1587,7 +1621,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطن اسفنجى مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 955,
+  "spin": "710-spin.webp"
  },
  {
   "id": "w-738",
@@ -1605,7 +1640,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ميلتون قطن معالج مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 960,
+  "spin": "738-spin.webp"
  },
  {
   "id": "w-546",
@@ -1628,7 +1664,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "شانيليا عجينه مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 970,
+  "spin": "546-spin.webp"
  },
  {
   "id": "w-0057",
@@ -1650,7 +1687,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "جينز مستورد",
-  "price": null
+  "price": 970,
+  "spin": "0057-spin.webp"
  },
  {
   "id": "w-1024",
@@ -1667,7 +1705,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطن اسفنجى مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 1030
  },
  {
   "id": "w-750",
@@ -1689,7 +1727,7 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ميلتون قطن مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 1065
  },
  {
   "id": "w-754",
@@ -1711,7 +1749,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "قطن اسفنجى مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 1085,
+  "spin": "754-spin.webp"
  },
  {
   "id": "w-755",
@@ -1734,7 +1773,8 @@ const WOMEN = [
   ],
   "desc": "",
   "material": "ميلتون قطن مستورد عالى الجودة💯💯",
-  "price": null
+  "price": 1085,
+  "spin": "755-spin.webp"
  }
 ];
 if (typeof window!=='undefined'){window.WOMEN=WOMEN;}
