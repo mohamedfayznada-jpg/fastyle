@@ -236,9 +236,9 @@ body::before{display:none}
 .btn .bi,.btn-gold .bi,.btn-ghost .bi,.opt .bi{align-items:center;text-align:center}
 .pdp-cat{display:block;margin-bottom:8px}
 .pdp-cat .en{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);font-weight:600}
-.pdp-cat .ar{font-size:9.5px;margin-top:3px}
+.pdp-cat .ar{font-size:9.5px;margin-top:3px;text-align:left}
 .pdp h1{font-family:'Jost',sans-serif;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.08;margin:0 0 10px}
-.pdp h1 small{display:block;font-family:'Lemonada',sans-serif;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:7px;letter-spacing:0;direction:rtl;unicode-bidi:isolate;line-height:1.9}
+.pdp h1 small{display:block;text-align:left;font-family:'Lemonada',sans-serif;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:7px;letter-spacing:0;direction:rtl;unicode-bidi:isolate;line-height:1.9}
 .p-about-h{margin:20px 0 6px}
 .p-about-h .en{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);font-weight:600}
 .p-about-h .ar{font-size:9.5px;margin-top:2px}
