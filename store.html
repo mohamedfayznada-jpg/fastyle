@@ -284,19 +284,20 @@ a { color: inherit; text-decoration: none; }
 .btn-hero-ghost:hover { background: #FFFFFF; color: #0B0B0B; border-color: #FFFFFF; }
 
 @media (max-width: 720px) {
-  .hero-stage { flex-direction: column; min-height: 580px; }
-  .split-pane { flex: 1 1 50% !important; min-height: 290px; }
+  .hero-stage { flex-direction: column; min-height: 620px; }
+  .split-pane { flex: 1 1 50% !important; min-height: 310px; }
   .split-pane + .split-pane { border-inline-start: 0; border-top: 1px solid rgba(255,255,255,0.20); }
   .split-pane:first-of-type .pane-foot { bottom: auto; top: 52px; inset-inline: 16px; justify-content: space-between; }
   .split-pane.end .pane-foot { bottom: 18px; top: auto; inset-inline: 16px; justify-content: space-between; flex-direction: row-reverse; }
   .pane-top { top: 14px; inset-inline: 16px; }
+  .split-pane.end .pane-top { top: auto; bottom: 76px; }
   .pane-arrow { width: 32px; height: 32px; }
   .pf-title { font-size: 18px; }
   .pf-sub { font-size: 9px; margin-top: 4px; }
-  .split-pane.end img { object-position: 50% 4%; }
+  .split-pane.end img { object-position: 50% 0%; }
   .hero-overlay {
-    justify-content: center; padding: 14px 16px 52px;
-    background: linear-gradient(to bottom, transparent 24%, rgba(8,8,8,0.62) 46%, transparent 66%);
+    justify-content: center; padding: 10px 16px 76px;
+    background: linear-gradient(to bottom, transparent 22%, rgba(8,8,8,0.62) 44%, transparent 64%);
   }
   .hero-h1 { font-size: 36px; }
   .hero-cta-row { margin-top: 14px; gap: 8px; }
@@ -512,9 +513,13 @@ a { color: inherit; text-decoration: none; }
 }
 .card-media img {
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%;
-  transition: transform 0.72s var(--ease), opacity 0.25s var(--ease), filter 0.4s var(--ease);
+  transition: transform 0.72s var(--ease), opacity 0.35s var(--ease), filter 0.4s var(--ease);
   filter: saturate(0.92) contrast(1.03);
 }
+.card-media img.alt-img {
+  position: absolute; inset: 0; opacity: 0; z-index: 1; pointer-events: none;
+}
+.card:hover .card-media img.alt-img { opacity: 1; }
 .card-media img.swapping { opacity: 0.35; }
 .card:hover .card-media img { transform: scale(1.05); filter: saturate(1.02) contrast(1.05); }
 .card-sheen {
@@ -910,6 +915,19 @@ a { color: inherit; text-decoration: none; }
 }
 .toast.on { transform: translate(-50%, 0); opacity: 1; }
 .empty-msg { padding: 48px 16px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.to-top {
+  position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 380;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line-strong); color: var(--ink);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.16);
+  display: inline-flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transform: translateY(14px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), background 0.22s, color 0.22s;
+}
+.to-top.on { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.to-top:hover { background: var(--inv-bg); color: var(--inv-ink); border-color: var(--inv-bg); }
 </style>
 </head>
 <body>
@@ -1275,6 +1293,10 @@ a { color: inherit; text-decoration: none; }
   <div class="receipt-edge" style="transform:rotate(180deg)"></div>
 </aside>
 
+<button class="to-top" id="toTopBtn" aria-label="العودة للأعلى" title="العودة للأعلى">
+  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+</button>
+
 <div class="toast" id="toast">
   <svg class="ico ico-sm" style="color:var(--accent)" viewBox="0 0 24 24"><path d="m5 12 5 5 9-9"/></svg>
   <span id="toastMsg">تمت الإضافة للحقيبة</span>
@@ -1420,12 +1442,15 @@ a { color: inherit; text-decoration: none; }
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
 
-  /* Scroll Progress & Active Section */
+  /* Scroll Progress, Back-to-Top & Active Section */
   var scrollProg = document.getElementById('scrollProg');
+  var toTopBtn = document.getElementById('toTopBtn');
   window.addEventListener('scroll', function () {
     var max = document.documentElement.scrollHeight - window.innerHeight;
     scrollProg.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
+    if (toTopBtn) toTopBtn.classList.toggle('on', window.scrollY > 520);
   }, { passive: true });
+  if (toTopBtn) toTopBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   var secSpy = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) {
@@ -1619,6 +1644,7 @@ a { color: inherit; text-decoration: none; }
       var ci = state.cardColorIdx[p.id] || 0;
       var colName = p.colors[ci] || p.colors[0];
       var img = cardImage(p, colName);
+      var altImg = (p.images || []).filter(function (x) { return x && x !== img; })[0] || '';
       var wished = state.wish.indexOf(p.id) >= 0;
       var out = !isAvailable(p);
       var tag = out ? 'غير متاح' : (p.stock !== null && p.stock <= 15 ? 'كمية محدودة' : '');
@@ -1631,6 +1657,7 @@ a { color: inherit; text-decoration: none; }
             (tag ? '<span class="card-tag' + (out ? '' : ' hot') + '">' + tag + '</span>' : '') +
             '<button class="wish-btn' + (wished ? ' on' : '') + '" data-wish="' + esc(p.id) + '" aria-label="المفضلة">' + ICON.heart + '</button>' +
             '<img id="cimg-' + esc(p.id) + '" loading="lazy" src="' + esc(img) + '" alt="' + esc(p.name) + '">' +
+            (altImg ? '<img class="alt-img" loading="lazy" src="' + esc(altImg) + '" alt="">' : '') +
             '<div class="card-sheen"></div>' +
             (!out && quickSizes.length ? '<div class="quick-dock" onclick="event.stopPropagation()">' +
               '<div class="qd-label"><span>إضافة سريعة (' + esc(colName) + ')</span><span>اختر المقاس</span></div>' +
