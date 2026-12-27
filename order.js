@@ -5,7 +5,7 @@
   var items = [];
 
   if (mode === 'single') {
-    var p = findProduct(qs.get('id'));
+    var p = findAny(qs.get('id'));
     if (p) {
       var size = qs.get('size') || (p.sizes.length === 1 ? p.sizes[0] : '');
       var color = qs.get('color') || (p.colors.length === 1 ? p.colors[0] : '');

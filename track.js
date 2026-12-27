@@ -51,19 +51,19 @@
     out.innerHTML =
       '<div style="border-top:1px solid var(--line);padding-top:14px">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
-          '<span class="order-no"><b>' + o.order_no + '</b></span>' + badge(o.status) +
+          '<span class="order-no"><b>' + esc(o.order_no) + '</b></span>' + badge(o.status) +
         '</div>' +
         timeline(o) +
         '<div class="kv">' +
           '<span>وقت الطلب</span><b>' + fmtDate(o.created_at) + '</b>' +
           '<span>آخر تحديث</span><b>' + fmtDate(o.status_at) + '</b>' +
-          '<span>المحافظة</span><b>' + (o.governorate || '—') + '</b>' +
+          '<span>المحافظة</span><b>' + esc(o.governorate || '—') + '</b>' +
           '<span>طريقة الدفع</span><b>الدفع عند الاستلام (كاش)</b>' +
           '<span>مدة التوصيل</span><b>من ثلاثة إلى خمسة أيام عمل</b>' +
           '<span>الشحن</span><b>' + (o.shipping == null ? 'يتحدد عند التأكيد' : priceText(o.shipping)) + '</b>' +
           '<span>الإجمالي</span><b style="color:var(--gold)">' + priceText(o.total) + (o.shipping == null ? ' + الشحن' : '') + '</b>' +
         '</div>' +
-        (o.admin_note ? '<div class="notice"><b>ملاحظة من المتجر:</b> ' + o.admin_note + '</div>' : '') +
+        (o.admin_note ? '<div class="notice"><b>ملاحظة من المتجر:</b> ' + esc(o.admin_note) + '</div>' : '') +
         '<div class="order-box">' + lines.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>' +
         '<div class="buy-row" style="justify-content:center">' +
           '<a class="btn btn-ghost" href="' + orderInquiryLink(o.order_no) + '" target="_blank" rel="noopener">استفسار على واتساب</a>' +

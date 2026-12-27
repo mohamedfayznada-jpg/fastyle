@@ -10,6 +10,12 @@ function priceText(n) {
   return money(n) + ' ' + STORE.currency;
 }
 
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function findProduct(id) {
   return PRODUCTS.filter(function (p) { return String(p.id) === String(id); })[0] || null;
 }

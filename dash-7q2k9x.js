@@ -62,24 +62,24 @@
     listEl.innerHTML = rows.map(function (o) {
       var st = statusInfo(o.status);
       var lines = (o.items || []).map(function (it) {
-        return (it.code ? '[' + it.code + '] ' : '') + it.name + (it.size ? ' · ' + it.size : '') + (it.color ? ' · ' + it.color : '') + ' × ' + it.qty + ' — ' + money(it.price * it.qty);
+        return (it.code ? '[' + esc(it.code) + '] ' : '') + esc(it.name) + (it.size ? ' · ' + esc(it.size) : '') + (it.color ? ' · ' + esc(it.color) : '') + ' × ' + Number(it.qty || 1) + ' — ' + money(it.price * it.qty);
       }).join('<br>');
       var acts = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'].map(function (s) {
-        return '<button data-no="' + o.order_no + '" data-s="' + s + '" class="' + (o.status === s ? 'cur' : '') + '">' + statusInfo(s).short + '</button>';
+        return '<button data-no="' + esc(o.order_no) + '" data-s="' + s + '" class="' + (o.status === s ? 'cur' : '') + '">' + statusInfo(s).short + '</button>';
       }).join('');
       return '<div class="acard">' +
-        '<div class="top"><span class="no">' + o.order_no + '</span>' +
-          '<span class="status-badge ' + o.status + '">' + st.label + '</span></div>' +
+        '<div class="top"><span class="no">' + esc(o.order_no) + '</span>' +
+          '<span class="status-badge ' + esc(o.status) + '">' + st.label + '</span></div>' +
         '<div class="when">' + fmtDate(o.created_at) + (o.status !== 'new' ? ' · آخر تحديث ' + fmtDate(o.status_at) : '') + '</div>' +
-        '<div class="who"><b>' + o.customer_name + '</b> · <a href="tel:' + o.mobile + '" dir="ltr" style="color:var(--gold)">' + o.mobile + '</a>' +
-          (o.mobile2 ? ' · <a href="tel:' + o.mobile2 + '" dir="ltr" style="color:var(--muted)">' + o.mobile2 + '</a>' : '') + '</div>' +
-        '<div class="addr">' + o.governorate + ' — ' + o.city + '<br>' + o.street + (o.landmark ? '<br>علامة: ' + o.landmark : '') + '</div>' +
+        '<div class="who"><b>' + esc(o.customer_name) + '</b> · <a href="tel:' + esc(o.mobile) + '" dir="ltr" style="color:var(--gold)">' + esc(o.mobile) + '</a>' +
+          (o.mobile2 ? ' · <a href="tel:' + esc(o.mobile2) + '" dir="ltr" style="color:var(--muted)">' + esc(o.mobile2) + '</a>' : '') + '</div>' +
+        '<div class="addr">' + esc(o.governorate) + ' — ' + esc(o.city) + '<br>' + esc(o.street) + (o.landmark ? '<br>علامة: ' + esc(o.landmark) : '') + '</div>' +
         '<div class="lines">' + lines + '</div>' +
         '<div class="lines">الإجمالي <b style="color:var(--gold)">' + priceText(o.total) + '</b> (شحن ' + money(o.shipping) + ') · دفع عند الاستلام</div>' +
-        (o.notes ? '<div class="lines">ملاحظات العميل: ' + o.notes + '</div>' : '') +
-        (o.admin_note ? '<div class="lines">ملاحظة داخلية: ' + o.admin_note + '</div>' : '') +
+        (o.notes ? '<div class="lines">ملاحظات العميل: ' + esc(o.notes) + '</div>' : '') +
+        (o.admin_note ? '<div class="lines">ملاحظة داخلية: ' + esc(o.admin_note) + '</div>' : '') +
         '<div class="acts">' + acts +
-          '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/2' + String(o.mobile).replace(/^0/, '') + '?text=' + encodeURIComponent('Fastyle — بخصوص طلبك ' + o.order_no) + '">واتساب العميل</a>' +
+          '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/2' + encodeURIComponent(String(o.mobile).replace(/^0/, '')) + '?text=' + encodeURIComponent('Fastyle — بخصوص طلبك ' + o.order_no) + '">واتساب العميل</a>' +
         '</div>' +
       '</div>';
     }).join('');

@@ -64,7 +64,7 @@
       var d = Number(q.getAttribute('data-q'));
       items.forEach(function (it) {
         if (it.key === key) {
-          var p = findProduct(it.id);
+          var p = findAny(it.id);
           var cap = 99;
           var cs = p ? colorStock(p, it.color) : null;
           if (cs !== null) cap = Math.max(1, Math.min(99, cs));

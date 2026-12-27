@@ -1,7 +1,7 @@
 /* Fastyle — product page: gallery + zoom, color images, size guide + calculator, similar products */
 (function () {
   var id = new URLSearchParams(location.search).get('id');
-  var p = findProduct(id) || PRODUCTS[0];
+  var p = findAny(id) || PRODUCTS[0];
   document.title = p.name + ' — Fastyle';
 
   var root = document.getElementById('pdp');
