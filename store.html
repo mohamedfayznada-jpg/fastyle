@@ -2008,7 +2008,13 @@ a { color: inherit; text-decoration: none; }
   document.getElementById('ftBag').addEventListener('click', openDrawer);
   document.getElementById('drClose').addEventListener('click', closeAll);
 
-  function notifyOwner(order, payload, data) {
+  function localOrderNo() {
+    var h = '';
+    for (var i = 0; i < 8; i++) h += '0123456789ABCDEF'[Math.floor(Math.random() * 16)];
+    return 'FY-' + h;
+  }
+
+  function notifyOwner(order, payload, data, dbError) {
     var url = (typeof STORE !== 'undefined' && STORE.formEndpoint) ? STORE.formEndpoint : '';
     if (!url) return Promise.resolve(false);
     var lines = payload.items.map(function (it, i) {
@@ -2019,13 +2025,14 @@ a { color: inherit; text-decoration: none; }
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _subject: 'طلب جديد ' + order.order_no + ' — ' + data.name + ' — ' + order.subtotal + ' ج.م',
+        _subject: (dbError ? '⚠️ طلب غير مسجّل في الداتابيز ' : 'طلب جديد ') + order.order_no + ' — ' + data.name + ' — ' + order.subtotal + ' ج.م',
         _template: 'table',
         'رقم الطلب': order.order_no, 'الاسم': data.name, 'الموبايل': data.mobile,
         'موبايل 2': data.mobile2 || '-', 'المحافظة': data.governorate, 'المنطقة': data.city,
         'الشارع': data.street, 'علامة مميزة': data.landmark || '-', 'ملاحظات': data.notes || '-',
         'الأصناف': lines, 'الإجمالي الفرعي': order.subtotal,
         'الشحن': order.shipping == null ? 'يتحدد عند التأكيد' : order.shipping, 'الإجمالي': order.total,
+        'حالة التسجيل': dbError ? ('⚠️ لم يتسجل في قاعدة البيانات — السبب: ' + dbError + ' — سجّله يدويًا فورًا') : 'مسجل في قاعدة البيانات',
         'سياسة الاستلام': 'لو رفض العميل استلام الأوردر، مصاريف الشحن بتتحسب على العميل.'
       })
     }).then(function (r) { return r.ok; }).catch(function () { return false; });
@@ -2133,23 +2140,30 @@ a { color: inherit; text-decoration: none; }
         };
 
         btn.disabled = true; btn.textContent = 'جاري تسجيل الطلب…';
+        // التسجيل في الداتابيز محاولة أولى بس — لو فشلت (أو الدومين مش بيتحلّل) الطلب بيكمل بالإيميل
+        // ومفيش أي خطأ بيظهر للعميل. رقم الطلب بيبقى محلي في الحالة دي.
         sbRpc('fastyle_place_order', { p: payload }).then(function (res) {
+          if (!res || !res.order_no) throw new Error('empty response');
+          return { order_no: res.order_no, created_at: res.created_at, status: res.status || 'new',
+                   subtotal: res.subtotal, shipping: res.shipping, total: res.total, saved: true, why: '' };
+        }).catch(function (err) {
+          var why = '';
+          try { why = (err && (err.message || err.code)) ? String(err.message || err.code) : String(err || ''); } catch (e) { why = ''; }
+          if (!why) why = 'تعذر الوصول لقاعدة البيانات';
+          return { order_no: localOrderNo(), created_at: new Date().toISOString(), status: 'new',
+                   subtotal: sub, shipping: (ship === null ? null : ship), total: total, saved: false, why: why };
+        }).then(function (r) {
           var order = {
-            order_no: res.order_no, created_at: res.created_at, status: res.status || 'new',
-            subtotal: res.subtotal, shipping: res.shipping, total: res.total,
+            order_no: r.order_no, created_at: r.created_at, status: r.status,
+            subtotal: r.subtotal, shipping: r.shipping, total: r.total,
             items: payload.items, name: nm, mobile: ph
           };
           saveLastOrder(order);
           state.lastOrderNo = order.order_no;
           saveCart([]); bumpBag();
-          notifyOwner(order, payload, dataObj).then(function () {
+          notifyOwner(order, payload, dataObj, r.saved ? null : r.why).then(function () {
             state.drawerMode = 'done'; renderDrawer();
           });
-        }).catch(function (err) {
-          btn.disabled = false; btn.innerHTML = '<span>تأكيد الطلب الآن</span>' + ICON.arrowL;
-          var ge = document.getElementById('ckGlobalErr');
-          ge.textContent = orderErrorMessage(err.code);
-          ge.classList.add('show');
         });
       });
       return;
