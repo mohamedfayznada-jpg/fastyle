@@ -881,6 +881,14 @@ a { color: inherit; text-decoration: none; }
 }
 .ck-global-err.show { display: block; }
 
+.cod-note {
+  display: block; padding: 11px 13px; border-radius: var(--r-sm);
+  background: var(--accent-soft); border: 1px solid var(--accent);
+  color: var(--accent); font-size: 12.5px; font-weight: 700; line-height: 1.75;
+  text-align: right; margin: 2px 0 0;
+}
+.cod-note b { font-weight: 800; }
+
 .stamp-box {
   border: 2px solid var(--accent); color: var(--accent); border-radius: 3px;
   padding: 12px 18px; text-align: center; transform: rotate(-2.5deg);
@@ -1180,7 +1188,7 @@ a { color: inherit; text-decoration: none; }
     <div class="tb-cell">
       <span class="tb-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M2 7h12v10H2z"/><path d="M14 10h4l3 3v4h-7V10z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></span>
       <div class="tb-h">شحن لكل المحافظات</div>
-      <p class="tb-p">تسعيرة شفافة لكل محافظة تظهر تلقائيًا داخل إيصال الطلب.</p>
+      <p class="tb-p">تسعيرة شفافة لكل محافظة تظهر تلقائيًا داخل إيصال الطلب. ولو رفضت استلام الأوردر، مصاريف الشحن بتتحسب عليك.</p>
     </div>
     <div class="tb-cell">
       <span class="tb-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg></span>
@@ -1216,6 +1224,7 @@ a { color: inherit; text-decoration: none; }
         <a href="https://wa.me/201102057395" target="_blank" rel="noopener">واتساب: <span class="num">01102057395</span></a>
         <p>القاهرة — شحن لجميع المحافظات</p>
         <p>كل الطلبات تُؤكّد هاتفيًا قبل الشحن</p>
+        <p>لو رفضت استلام الأوردر، مصاريف الشحن بتتحسب عليك</p>
       </div>
     </div>
     <div class="ft-base">
@@ -2016,7 +2025,8 @@ a { color: inherit; text-decoration: none; }
         'موبايل 2': data.mobile2 || '-', 'المحافظة': data.governorate, 'المنطقة': data.city,
         'الشارع': data.street, 'علامة مميزة': data.landmark || '-', 'ملاحظات': data.notes || '-',
         'الأصناف': lines, 'الإجمالي الفرعي': order.subtotal,
-        'الشحن': order.shipping == null ? 'يتحدد عند التأكيد' : order.shipping, 'الإجمالي': order.total
+        'الشحن': order.shipping == null ? 'يتحدد عند التأكيد' : order.shipping, 'الإجمالي': order.total,
+        'سياسة الاستلام': 'لو رفض العميل استلام الأوردر، مصاريف الشحن بتتحسب على العميل.'
       })
     }).then(function (r) { return r.ok; }).catch(function () { return false; });
   }
@@ -2038,6 +2048,7 @@ a { color: inherit; text-decoration: none; }
           '<button type="button" class="copy-pill" id="copyRefBtn">' + ICON.copy + '<span>نسخ رقم الطلب</span></button>' +
           '<h3 style="margin:18px 0 8px;font-size:18px;font-weight:700">تم تسجيل طلبك بنجاح</h3>' +
           '<p style="font-size:12.5px;color:var(--muted);line-height:1.8">هنكلمك لتأكيد المقاس والعنوان قبل الشحن. احتفظ برقم الطلب لمتابعته في أي وقت.</p>' +
+          '<div class="cod-note" style="margin-top:14px">لو رفضت استلام الأوردر، مصاريف الشحن بتتحسب عليك.</div>' +
           '<div class="barcode" style="margin:22px auto;width:82%"></div>' +
         '</div>';
       drFoot.innerHTML =
@@ -2088,6 +2099,7 @@ a { color: inherit; text-decoration: none; }
       drFoot.innerHTML =
         '<div class="sum-line"><span>الشحن (' + esc(state.gov) + ')</span><span>' + shipTxt + '</span></div>' +
         '<div class="sum-line tot"><span>الإجمالي عند الاستلام</span><b>' + money(total) + ' ج.م' + (ship === null && !shipRes.na ? ' + الشحن' : '') + '</b></div>' +
+        '<div class="cod-note" id="codNote">لو رفضت استلام الأوردر، مصاريف الشحن بتتحسب عليك.</div>' +
         '<button class="dr-cta" id="confirmBtn"' + (shipRes.na ? ' disabled' : '') + '><span>تأكيد الطلب الآن</span>' + ICON.arrowL + '</button>' +
         '<button class="dr-back" id="backCart">' + ICON.arrowR + '<span>العودة للحقيبة</span></button>';
 
