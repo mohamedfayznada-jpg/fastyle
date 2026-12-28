@@ -2021,9 +2021,12 @@ a { color: inherit; text-decoration: none; }
       return (i + 1) + ') ' + it.name + ' — كود ' + it.code + (it.size ? ' — مقاس ' + it.size : '') +
              (it.color ? ' — لون ' + it.color : '') + ' — ' + it.qty + ' × ' + it.price + ' = ' + (it.price * it.qty);
     }).join('\n');
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000) : null;
     return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      signal: ctrl ? ctrl.signal : undefined,
       body: JSON.stringify({
         _subject: (dbError ? '⚠️ طلب غير مسجّل في الداتابيز ' : 'طلب جديد ') + order.order_no + ' — ' + data.name + ' — ' + order.subtotal + ' ج.م',
         _template: 'table',
@@ -2035,7 +2038,17 @@ a { color: inherit; text-decoration: none; }
         'حالة التسجيل': dbError ? ('⚠️ لم يتسجل في قاعدة البيانات — السبب: ' + dbError + ' — سجّله يدويًا فورًا') : 'مسجل في قاعدة البيانات',
         'سياسة الاستلام': 'لو رفض العميل استلام الأوردر، مصاريف الشحن بتتحسب على العميل.'
       })
-    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+    }).then(function (r) { if (timer) clearTimeout(timer); return r.ok; })
+      .catch(function () { if (timer) clearTimeout(timer); return false; });
+  }
+
+  function savePending(order, payload, data, why) {
+    try {
+      var k = 'fastyle_pending_orders';
+      var list = JSON.parse(localStorage.getItem(k) || '[]');
+      list.push({ at: new Date().toISOString(), why: why || '', order: order, payload: payload, data: data });
+      localStorage.setItem(k, JSON.stringify(list.slice(-20)));
+    } catch (e) {}
   }
 
   function renderDrawer() {
@@ -2055,6 +2068,7 @@ a { color: inherit; text-decoration: none; }
           '<button type="button" class="copy-pill" id="copyRefBtn">' + ICON.copy + '<span>نسخ رقم الطلب</span></button>' +
           '<h3 style="margin:18px 0 8px;font-size:18px;font-weight:700">تم تسجيل طلبك بنجاح</h3>' +
           '<p style="font-size:12.5px;color:var(--muted);line-height:1.8">هنكلمك لتأكيد المقاس والعنوان قبل الشحن. احتفظ برقم الطلب لمتابعته في أي وقت.</p>' +
+          (state.emailOk === false ? '<div class="cod-note" style="margin-top:14px;border-color:#b45309">مهم: اضغط زر واتساب تحت وابعتلنا رقم الطلب ده عشان نأكده فورًا.</div>' : '') +
           '<div class="cod-note" style="margin-top:14px">لو رفضت استلام الأوردر، مصاريف الشحن بتتحسب عليك.</div>' +
           '<div class="barcode" style="margin:22px auto;width:82%"></div>' +
         '</div>';
@@ -2161,7 +2175,9 @@ a { color: inherit; text-decoration: none; }
           saveLastOrder(order);
           state.lastOrderNo = order.order_no;
           saveCart([]); bumpBag();
-          notifyOwner(order, payload, dataObj, r.saved ? null : r.why).then(function () {
+          notifyOwner(order, payload, dataObj, r.saved ? null : r.why).then(function (mailed) {
+            state.emailOk = !!mailed;
+            if (!mailed) savePending(order, payload, dataObj, r.why || 'email failed');
             state.drawerMode = 'done'; renderDrawer();
           });
         });
