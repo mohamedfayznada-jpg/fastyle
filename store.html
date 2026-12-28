@@ -2042,6 +2042,34 @@ a { color: inherit; text-decoration: none; }
       .catch(function () { if (timer) clearTimeout(timer); return false; });
   }
 
+  function orderWaText(order, payload, data) {
+    var L = [];
+    L.push('طلب جديد من موقع Fastyle');
+    L.push('رقم الطلب: ' + order.order_no);
+    L.push('الاسم: ' + data.name);
+    L.push('الموبايل: ' + data.mobile + (data.mobile2 ? ' / ' + data.mobile2 : ''));
+    L.push('المحافظة: ' + data.governorate);
+    L.push('المنطقة: ' + data.city);
+    L.push('العنوان: ' + data.street);
+    if (data.notes) L.push('ملاحظات: ' + data.notes);
+    L.push('— الأصناف —');
+    (payload.items || []).forEach(function (it, i) {
+      L.push((i + 1) + ') ' + it.name + ' | كود ' + it.code +
+        (it.size ? ' | مقاس ' + it.size : '') +
+        (it.color ? ' | لون ' + it.color : '') +
+        ' | ' + it.qty + ' × ' + it.price + ' = ' + (it.price * it.qty));
+    });
+    L.push('الإجمالي الفرعي: ' + order.subtotal);
+    L.push('الشحن: ' + (order.shipping == null ? 'يتحدد عند التأكيد' : order.shipping));
+    L.push('الإجمالي: ' + order.total);
+    L.push('ملاحظة: لو العميل رفض الاستلام، مصاريف الشحن بتتحسب عليه.');
+    return L.join('\n');
+  }
+  function orderWaLink(order, payload, data) {
+    var num = (typeof STORE !== 'undefined' && STORE.whatsapp) ? STORE.whatsapp : '201102057395';
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(orderWaText(order, payload, data));
+  }
+
   function savePending(order, payload, data, why) {
     try {
       var k = 'fastyle_pending_orders';
@@ -2072,9 +2100,10 @@ a { color: inherit; text-decoration: none; }
           '<div class="cod-note" style="margin-top:14px">لو رفضت استلام الأوردر، مصاريف الشحن بتتحسب عليك.</div>' +
           '<div class="barcode" style="margin:22px auto;width:82%"></div>' +
         '</div>';
+      var waHref = state.waLink || orderInquiryLink(ref);
       drFoot.innerHTML =
-        '<button class="dr-cta" id="trackNowBtn"><span>تتبع طلبي الآن</span>' + ICON.arrowL + '</button>' +
-        '<a class="dr-back" target="_blank" rel="noopener" href="' + orderInquiryLink(ref) + '">استفسار على واتساب</a>';
+        '<a class="dr-cta" id="waSendBtn" target="_blank" rel="noopener" href="' + waHref + '" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px"><span>ابعت الطلب على واتساب</span></a>' +
+        '<button class="dr-back" id="trackNowBtn"><span>تتبع طلبي الآن</span>' + ICON.arrowL + '</button>';
       document.getElementById('copyRefBtn').addEventListener('click', function () {
         try { navigator.clipboard.writeText(ref); } catch (e) {}
         this.innerHTML = ICON.check + '<span>تم النسخ</span>';
@@ -2174,7 +2203,10 @@ a { color: inherit; text-decoration: none; }
           };
           saveLastOrder(order);
           state.lastOrderNo = order.order_no;
+          try { state.waLink = orderWaLink(order, payload, dataObj); } catch (e) { state.waLink = ''; }
           saveCart([]); bumpBag();
+          // واتساب هو مسار التسليم الأساسي: بنفتحه فورًا بعد التأكيد
+          try { if (state.waLink) window.open(state.waLink, '_blank'); } catch (e) {}
           notifyOwner(order, payload, dataObj, r.saved ? null : r.why).then(function (mailed) {
             state.emailOk = !!mailed;
             if (!mailed) savePending(order, payload, dataObj, r.why || 'email failed');
