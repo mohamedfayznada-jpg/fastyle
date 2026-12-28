@@ -2044,7 +2044,7 @@ a { color: inherit; text-decoration: none; }
 
   function orderWaText(order, payload, data) {
     var L = [];
-    L.push('طلب جديد من موقع Fastyle');
+    L.push('طلب جديد من فاستيل');
     L.push('رقم الطلب: ' + order.order_no);
     L.push('الاسم: ' + data.name);
     L.push('الموبايل: ' + data.mobile + (data.mobile2 ? ' / ' + data.mobile2 : ''));
@@ -2096,7 +2096,7 @@ a { color: inherit; text-decoration: none; }
           '<button type="button" class="copy-pill" id="copyRefBtn">' + ICON.copy + '<span>نسخ رقم الطلب</span></button>' +
           '<h3 style="margin:18px 0 8px;font-size:18px;font-weight:700">تم تسجيل طلبك بنجاح</h3>' +
           '<p style="font-size:12.5px;color:var(--muted);line-height:1.8">هنكلمك لتأكيد المقاس والعنوان قبل الشحن. احتفظ برقم الطلب لمتابعته في أي وقت.</p>' +
-          (state.emailOk === false ? '<div class="cod-note" style="margin-top:14px;border-color:#b45309">مهم: اضغط زر واتساب تحت وابعتلنا رقم الطلب ده عشان نأكده فورًا.</div>' : '') +
+          (state.waOpened === false ? '<div class="cod-note" style="margin-top:14px;border-color:#b45309">مهم: اضغط زر واتساب تحت وابعتلنا رقم الطلب ده عشان نأكده فورًا.</div>' : '') +
           '<div class="cod-note" style="margin-top:14px">لو رفضت استلام الأوردر، مصاريف الشحن بتتحسب عليك.</div>' +
           '<div class="barcode" style="margin:22px auto;width:82%"></div>' +
         '</div>';
@@ -2206,7 +2206,13 @@ a { color: inherit; text-decoration: none; }
           try { state.waLink = orderWaLink(order, payload, dataObj); } catch (e) { state.waLink = ''; }
           saveCart([]); bumpBag();
           // واتساب هو مسار التسليم الأساسي: بنفتحه فورًا بعد التأكيد
-          try { if (state.waLink) window.open(state.waLink, '_blank'); } catch (e) {}
+          state.waOpened = false;
+          try {
+            if (state.waLink) {
+              var waWin = window.open(state.waLink, '_blank');
+              state.waOpened = !!(waWin && !waWin.closed);
+            }
+          } catch (e) { state.waOpened = false; }
           notifyOwner(order, payload, dataObj, r.saved ? null : r.why).then(function (mailed) {
             state.emailOk = !!mailed;
             if (!mailed) savePending(order, payload, dataObj, r.why || 'email failed');
