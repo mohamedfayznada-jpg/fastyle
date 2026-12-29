@@ -83,7 +83,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز"
   ],
   "colors": "",
   "image": "006-02.webp",
@@ -114,7 +114,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (60-90 كجم)"
   ],
   "colors": "",
   "image": "222-01.webp",
@@ -145,7 +145,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "0206-02.webp",
@@ -177,7 +177,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "721-02.webp",
@@ -208,7 +208,7 @@ const WOMEN = [
   "category": "اسدال",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 90 كجم)"
   ],
   "colors": "",
   "image": "731-01.webp",
@@ -241,7 +241,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (75-85 كجم)"
   ],
   "colors": "",
   "image": "310-05.webp",
@@ -274,7 +274,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (80-85 كجم)"
   ],
   "colors": "",
   "image": "1209-01.webp",
@@ -332,7 +332,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "3015-01.webp",
@@ -364,7 +364,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (80-85 كجم)"
   ],
   "colors": "",
   "image": "0026-01.webp",
@@ -397,7 +397,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز"
   ],
   "colors": "",
   "image": "501-01.webp",
@@ -427,7 +427,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "01000-02.webp",
@@ -460,7 +460,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (80-85 كجم)"
   ],
   "colors": "",
   "image": "735-01.webp",
@@ -493,7 +493,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (80-85 كجم)"
   ],
   "colors": "",
   "image": "044-01.webp",
@@ -521,7 +521,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (80-85 كجم)"
   ],
   "colors": "",
   "image": "22012-01.webp",
@@ -551,7 +551,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (60-90 كجم)"
   ],
   "colors": "",
   "image": "31-05.webp",
@@ -583,7 +583,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "00303-07.webp",
@@ -608,7 +608,7 @@ const WOMEN = [
   "category": "قمصان",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "99-01.webp",
@@ -670,7 +670,7 @@ const WOMEN = [
   "category": "سالوبيت",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "5006-03.webp",
@@ -695,7 +695,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "544-01.webp",
@@ -721,7 +721,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "4111-06.webp",
@@ -753,7 +753,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "1118-01.webp",
@@ -811,7 +811,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "1019-01.webp",
@@ -867,7 +867,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "4045-01.webp",
@@ -897,7 +897,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "1444-01.webp",
@@ -1052,7 +1052,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (80-85 كجم)"
   ],
   "colors": "",
   "image": "8086-01.webp",
@@ -1214,7 +1214,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "083-01.webp",
@@ -1241,7 +1241,7 @@ const WOMEN = [
   "category": "تونيك",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز"
   ],
   "colors": "",
   "image": "0800-01.webp",
@@ -1303,7 +1303,7 @@ const WOMEN = [
   "category": "أخرى",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "530-01.webp",
@@ -1336,7 +1336,7 @@ const WOMEN = [
   "category": "أخرى",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "6000-03.webp",
@@ -1363,7 +1363,7 @@ const WOMEN = [
   "category": "تونيك",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "236-02.webp",
@@ -1396,7 +1396,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "438-03.webp",
@@ -1429,7 +1429,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "803-01.webp",
@@ -1460,7 +1460,7 @@ const WOMEN = [
   "category": "قمصان",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (70-90 كجم)"
   ],
   "colors": "",
   "image": "0190-01.webp",
@@ -1493,7 +1493,7 @@ const WOMEN = [
   "category": "أخرى",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "3535-01.webp",
@@ -1578,7 +1578,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (80-85 كجم)"
   ],
   "colors": "",
   "image": "0733-01.webp",
@@ -1609,7 +1609,7 @@ const WOMEN = [
   "category": "اسدال",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "593-02.webp",
@@ -1669,7 +1669,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز"
   ],
   "colors": "",
   "image": "2011-01.webp",
@@ -1701,7 +1701,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (85-90 كجم)"
   ],
   "colors": "",
   "image": "1120-01.webp",
@@ -1767,7 +1767,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "744-02.webp",
@@ -1828,7 +1828,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (80-85 كجم)"
   ],
   "colors": "",
   "image": "4040-02.webp",
@@ -1916,7 +1916,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (65-85 كجم)"
   ],
   "colors": "",
   "image": "017-01.webp",
@@ -1976,7 +1976,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "0900-02.webp",
@@ -2107,7 +2107,7 @@ const WOMEN = [
   "category": "فساتين",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (85-90 كجم)"
   ],
   "colors": "",
   "image": "019-02.webp",
@@ -2202,7 +2202,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "",
   "image": "010-02.webp",
@@ -2386,7 +2386,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (85-90 كجم)"
   ],
   "colors": "",
   "image": "1024-06.webp",
@@ -2412,7 +2412,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (لحد 85 كجم)"
   ],
   "colors": "واسعه يجنن",
   "image": "750-03.webp",
@@ -2443,7 +2443,7 @@ const WOMEN = [
   "category": "طقم",
   "section": "حريمي",
   "sizes": [
-   "L"
+   "ون سايز (85-90 كجم)"
   ],
   "colors": "",
   "image": "754-01.webp",
