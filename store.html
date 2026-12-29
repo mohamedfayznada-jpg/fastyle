@@ -1415,7 +1415,7 @@ a { color: inherit; text-decoration: none; }
       images: g.filter(Boolean), desc: cleanTxt(p.desc || (p.material ? 'الخامة: ' + p.material : '')),
       colorImages: {}, colorStock: null, out: [], stock: null, unavailable: false,
       weight: null, minW: wr ? wr.min : 52, maxW: wr ? wr.max : 92,
-      src: p.src || 'malik', spin: p.spin || ''
+      src: p.src || 'malik', spin: p.spin || '', wNew: true
     });
   });
 
@@ -1636,6 +1636,7 @@ a { color: inherit; text-decoration: none; }
     });
     if (state.sort === 'low') out.sort(function (a, b) { return a.price - b.price; });
     if (state.sort === 'high') out.sort(function (a, b) { return b.price - a.price; });
+    if (state.sort === 'feat') out.sort(function (a, b) { return (a.wNew ? 0 : 1) - (b.wNew ? 0 : 1); });
     return out;
   }
 
