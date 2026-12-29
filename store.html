@@ -1642,7 +1642,7 @@ a { color: inherit; text-decoration: none; }
   function cardImage(p, colName) {
     var map = p.colorImages || {};
     var src = colName && map[colName] ? (Array.isArray(map[colName]) ? map[colName][0] : map[colName]) : '';
-    return src || p.images[0] || '';
+    return p.images[0] || src || '';
   }
 
   function renderGrid() {
