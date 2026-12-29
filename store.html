@@ -648,7 +648,7 @@ a { color: inherit; text-decoration: none; }
 .pdp-close:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 .pdp-media-col { display: flex; flex-direction: column; background: var(--surface-card); min-height: 480px; min-width: 0; }
-.pdp-media { position: relative; flex: 1; overflow: hidden; cursor: zoom-in; min-height: 360px; }
+.pdp-media { position: relative; flex: 1; overflow: hidden; cursor: zoom-in; min-height: 360px; touch-action: none; }
 .pdp-media img {
   width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; background: var(--surface-card);
   transition: transform 0.18s ease-out, opacity 0.22s;
@@ -1810,26 +1810,42 @@ a { color: inherit; text-decoration: none; }
 
   /* عارض الصور: pinch zoom على نقطة اللمس + سحب في كل الاتجاهات */
   (function () {
-    var zScale = 1, tx = 0, ty = 0, sx = 0, sy = 0, sDist = 0, sScale = 1, sTx = 0, sTy = 0, moved = false;
+    var zScale = 1, tx = 0, ty = 0, sx = 0, sy = 0, sDist = 0, sScale = 1, sTx = 0, sTy = 0, sMx = 0, sMy = 0, moved = false;
+    var ox = 0, oy = 0, originAtPoint = false;
+    function setOrigin(px, py) {
+      var r = pdpMedia.getBoundingClientRect();
+      ox = Math.max(0, Math.min(r.width, px));
+      oy = Math.max(0, Math.min(r.height, py));
+      originAtPoint = true;
+    }
     function clampPan() {
       var r = pdpMedia.getBoundingClientRect();
-      var maxX = Math.max(0, (zScale - 1) * r.width / 2);
-      var maxY = Math.max(0, (zScale - 1) * r.height / 2);
-      tx = Math.max(-maxX, Math.min(maxX, tx));
-      ty = Math.max(-maxY, Math.min(maxY, ty));
+      var cx = originAtPoint ? ox : r.width / 2;
+      var cy = originAtPoint ? oy : r.height / 2;
+      var loX = (r.width - cx) * (1 - zScale), hiX = cx * (zScale - 1);
+      var loY = (r.height - cy) * (1 - zScale), hiY = cy * (zScale - 1);
+      tx = Math.max(loX, Math.min(hiX, tx));
+      ty = Math.max(loY, Math.min(hiY, ty));
     }
     function apply() {
       clampPan();
-      pdpImg.style.transformOrigin = '50% 50%';
+      var r = pdpMedia.getBoundingClientRect();
+      var px = originAtPoint ? ox : r.width / 2;
+      var py = originAtPoint ? oy : r.height / 2;
+      pdpImg.style.transformOrigin = (px / Math.max(1, r.width) * 100) + '% ' + (py / Math.max(1, r.height) * 100) + '%';
       pdpImg.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + zScale + ')';
       pdpMedia.style.cursor = zScale > 1.01 ? 'grab' : 'zoom-in';
     }
-    function reset() { zScale = 1; tx = 0; ty = 0; apply(); }
+    function reset() { zScale = 1; tx = 0; ty = 0; originAtPoint = false; apply(); }
     window.__pdpResetZoom = reset;
     function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+    function midPt(t) {
+      var r = pdpMedia.getBoundingClientRect();
+      return { x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top };
+    }
     pdpMedia.addEventListener('touchstart', function (e) {
       var t = e.touches;
-      if (t.length === 2) { sDist = dist(t); sScale = zScale; sTx = tx; sTy = ty; }
+      if (t.length === 2) { sDist = dist(t); sScale = zScale; sTx = tx; sTy = ty; var m0 = midPt(t); setOrigin(m0.x, m0.y); sMx = m0.x; sMy = m0.y; apply(); }
       else if (t.length === 1) { sx = t[0].clientX; sy = t[0].clientY; sTx = tx; sTy = ty; moved = false; }
     }, { passive: true });
     pdpMedia.addEventListener('touchmove', function (e) {
@@ -1839,7 +1855,9 @@ a { color: inherit; text-decoration: none; }
         var f = dist(t) / sDist;
         zScale = Math.max(1, Math.min(5, sScale * f));
         var k = zScale / sScale;
-        tx = sTx * k; ty = sTy * k;
+        var m = midPt(t);
+        tx = (m.x - ox) + k * sTx;
+        ty = (m.y - oy) + k * sTy;
         apply();
       } else if (t.length === 1 && zScale > 1.01) {
         e.preventDefault();
