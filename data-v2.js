@@ -339,10 +339,10 @@ const PRODUCTS = [
   "colors": [
    "أسود"
   ],
-  "image": "3033-model.webp",
+  "image": "3033-color2.webp",
   "gallery": [
-   "3033-model.webp",
-   "3033-color2.webp"
+   "3033-color2.webp",
+   "3033-model.webp"
   ],
   "colorImages": {},
   "desc": "وصف المنتجيتميز الترنج بتصميم أوفر سايز عصري مع بنطلون واسع (وايد ليج)، ومصنوع من خامة الميلتون المصنوعة من القطن ومزود بطباعة فوم بارزة تضفي لمسة أنيقة ومميزة على التصميم، مما يجعله الخيار المثالي لإطلالة مريحة وعملية تناسب الاستخدام اليومي.مقاسات المنتجالمقاس L: يناسب الأوزان من 50 إلى 70 كيلوجرام.المقاس XL: يناسب الأوزان من 70 إلى 80 كيلوجرام.المقاس XXL: يناسب الأوزان من 80 إلى 95 كيلوجرام.المقاس XXXL: يناسب الأوزان من 95 إلى 110 كيلوجرام.ألوان المنتجأسودجنزاريشانيهكحلي",
@@ -508,10 +508,10 @@ const PRODUCTS = [
    "لبني",
    "جملي"
   ],
-  "image": "3051-color2.webp",
+  "image": "3051.webp",
   "gallery": [
-   "3051-color2.webp",
    "3051.webp",
+   "3051-color2.webp",
    "3051-model.webp",
    "3051-g1.webp",
    "3051-g2.webp",
@@ -575,10 +575,10 @@ const PRODUCTS = [
    "مينت",
    "زيتي"
   ],
-  "image": "3050-color2.webp",
+  "image": "3050.webp",
   "gallery": [
-   "3050-color2.webp",
    "3050.webp",
+   "3050-color2.webp",
    "3050-model.webp",
    "3050-g1.webp",
    "3050-g2.webp",
@@ -929,10 +929,10 @@ const PRODUCTS = [
    "بيج",
    "رمادي غامق"
   ],
-  "image": "3122-g4.webp",
+  "image": "3122-g2.webp",
   "gallery": [
-   "3122-g4.webp",
-   "3122-g2.webp"
+   "3122-g2.webp",
+   "3122-g4.webp"
   ],
   "colorImages": {
    "فضي": "3122-c-fadi.webp"
@@ -1043,13 +1043,13 @@ const PRODUCTS = [
    "اسود",
    "رمادي"
   ],
-  "image": "3071-g4.webp",
+  "image": "p3071.webp",
   "gallery": [
-   "3071-g4.webp",
    "p3071.webp",
    "3071-g1.webp",
    "3071-g2.webp",
    "3071-g3.webp",
+   "3071-g4.webp",
    "3071-g5.webp",
    "3071-g6.webp",
    "3071-g8.webp"
@@ -1619,15 +1619,15 @@ const PRODUCTS = [
    "كحلي",
    "اورنج"
   ],
-  "image": "p2971.webp",
+  "image": "2971-g6.webp",
   "gallery": [
+   "2971-g6.webp",
    "p2971.webp",
    "2971-g1.webp",
    "2971-g2.webp",
    "2971-g3.webp",
    "2971-g4.webp",
    "2971-g5.webp",
-   "2971-g6.webp",
    "2971-g7.webp",
    "2971-g8.webp"
   ],
@@ -1706,11 +1706,11 @@ const PRODUCTS = [
    "رمادي",
    "بيج"
   ],
-  "image": "p2951.webp",
+  "image": "2951-g3.webp",
   "gallery": [
+   "2951-g3.webp",
    "p2951.webp",
    "2951-g2.webp",
-   "2951-g3.webp",
    "2951-g4.webp",
    "2951-g5.webp",
    "2951-g6.webp",
@@ -2048,11 +2048,11 @@ const PRODUCTS = [
    "بيج",
    "زيتي"
   ],
-  "image": "p2820.webp",
+  "image": "2820-g2.webp",
   "gallery": [
+   "2820-g2.webp",
    "p2820.webp",
    "2820-g1.webp",
-   "2820-g2.webp",
    "2820-g3.webp",
    "2820-g4.webp",
    "2820-g5.webp",
@@ -2139,11 +2139,11 @@ const PRODUCTS = [
    "ابيض",
    "ازرق"
   ],
-  "image": "p2759.webp",
+  "image": "2759-g3.webp",
   "gallery": [
+   "2759-g3.webp",
    "p2759.webp",
    "2759-g1.webp",
-   "2759-g3.webp",
    "2759-g4.webp",
    "2759-g5.webp",
    "2759-g6.webp",
@@ -2263,12 +2263,12 @@ const PRODUCTS = [
   "colors": [
    "لبني"
   ],
-  "image": "p2662.webp",
+  "image": "2662-g3.webp",
   "gallery": [
+   "2662-g3.webp",
    "p2662.webp",
    "2662-g1.webp",
    "2662-g2.webp",
-   "2662-g3.webp",
    "2662-g4.webp",
    "2662-g5.webp",
    "2662-g6.webp",
