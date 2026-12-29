@@ -43,7 +43,7 @@ const STORE = {
 const PRODUCTS = [
  {
   "id": "3135",
-  "code": "3135",
+  "code": "AZ-3135",
   "name": "ترنج وتر بروف",
   "price": 920,
   "stock": 265,
@@ -92,7 +92,7 @@ const PRODUCTS = [
  },
  {
   "id": "3057",
-  "code": "3057",
+  "code": "AZ-3057",
   "name": "ترنج رجالي بسكوته",
   "price": 770,
   "stock": 218,
@@ -164,7 +164,7 @@ const PRODUCTS = [
  },
  {
   "id": "2998",
-  "code": "2998",
+  "code": "AZ-2998",
   "name": "ترنج بوكس فيت كباسين",
   "price": 790,
   "stock": 418,
@@ -216,7 +216,7 @@ const PRODUCTS = [
  },
  {
   "id": "2988",
-  "code": "2988",
+  "code": "AZ-2988",
   "name": "ترنج شتوي مبطن تقيل",
   "price": 710,
   "stock": 448,
@@ -281,7 +281,7 @@ const PRODUCTS = [
  },
  {
   "id": "3138",
-  "code": "3138",
+  "code": "AZ-3138",
   "name": "ترنج قصات قطن",
   "price": 880,
   "stock": 261,
@@ -324,7 +324,7 @@ const PRODUCTS = [
  },
  {
   "id": "3033",
-  "code": "3033",
+  "code": "AZ-3033",
   "name": "F94 - ترنج أوفر سايز",
   "price": 790,
   "stock": 162,
@@ -382,7 +382,7 @@ const PRODUCTS = [
  },
  {
   "id": "2997",
-  "code": "2997",
+  "code": "AZ-2997",
   "name": "ترنج دبل سوستة بولو",
   "price": 790,
   "stock": 242,
@@ -431,7 +431,7 @@ const PRODUCTS = [
  },
  {
   "id": "2884",
-  "code": "2884",
+  "code": "AZ-2884",
   "name": "ترنج اوفر سايز كابتشو",
   "price": 500,
   "stock": 610,
@@ -489,7 +489,7 @@ const PRODUCTS = [
  },
  {
   "id": "3051",
-  "code": "3051",
+  "code": "AZ-3051",
   "name": "هودي ميلتون مبطّن غامق",
   "price": 520,
   "stock": 298,
@@ -556,7 +556,7 @@ const PRODUCTS = [
  },
  {
   "id": "3050",
-  "code": "3050",
+  "code": "AZ-3050",
   "name": "هودي ميلتون مبطّن فاتح",
   "price": 520,
   "stock": 263,
@@ -623,7 +623,7 @@ const PRODUCTS = [
  },
  {
   "id": "3040",
-  "code": "3040",
+  "code": "AZ-3040",
   "name": "سويتشيرت بياقة",
   "price": 475,
   "stock": 354,
@@ -679,7 +679,7 @@ const PRODUCTS = [
  },
  {
   "id": "3003",
-  "code": "3003",
+  "code": "AZ-3003",
   "name": "سويتشيرت الأهلي",
   "price": 450,
   "stock": 489,
@@ -727,7 +727,7 @@ const PRODUCTS = [
  },
  {
   "id": "3139",
-  "code": "3139",
+  "code": "AZ-3139",
   "name": "LOCK - سويتشيرت",
   "price": 560,
   "stock": 109,
@@ -762,7 +762,7 @@ const PRODUCTS = [
  },
  {
   "id": "3137",
-  "code": "3137",
+  "code": "AZ-3137",
   "name": "A5 - ترنج رجالي",
   "price": 880,
   "stock": 133,
@@ -804,7 +804,7 @@ const PRODUCTS = [
  },
  {
   "id": "3134",
-  "code": "3134",
+  "code": "AZ-3134",
   "name": "بنطلون رجالي لاين",
   "price": 449,
   "stock": 108,
@@ -833,7 +833,7 @@ const PRODUCTS = [
  },
  {
   "id": "3133",
-  "code": "3133",
+  "code": "AZ-3133",
   "name": "بنطلون رجالي كسرتين",
   "price": 449,
   "stock": 157,
@@ -862,7 +862,7 @@ const PRODUCTS = [
  },
  {
   "id": "3126",
-  "code": "3126",
+  "code": "AZ-3126",
   "name": "بنطلون كلاسيك سوفت مُستورد",
   "price": 560,
   "stock": 189,
@@ -912,7 +912,7 @@ const PRODUCTS = [
  },
  {
   "id": "3122",
-  "code": "3122",
+  "code": "AZ-3122",
   "name": "جاكت سوفت مُستورد",
   "price": 1170,
   "stock": 302,
@@ -944,7 +944,7 @@ const PRODUCTS = [
  },
  {
   "id": "3120",
-  "code": "3120",
+  "code": "AZ-3120",
   "name": "بنطلون غطس بيزك",
   "price": 369,
   "stock": 141,
@@ -989,7 +989,7 @@ const PRODUCTS = [
  },
  {
   "id": "3119",
-  "code": "3119",
+  "code": "AZ-3119",
   "name": "بنطلون سوفت بيزك",
   "price": 344,
   "stock": 87,
@@ -1025,7 +1025,7 @@ const PRODUCTS = [
  },
  {
   "id": "3071",
-  "code": "3071",
+  "code": "AZ-3071",
   "name": "adidas - بنطلون غطس",
   "price": 565,
   "stock": 260,
@@ -1067,7 +1067,7 @@ const PRODUCTS = [
  },
  {
   "id": "3066",
-  "code": "3066",
+  "code": "AZ-3066",
   "name": "فيست بامب",
   "price": 535,
   "stock": 381,
@@ -1106,7 +1106,7 @@ const PRODUCTS = [
  },
  {
   "id": "3065",
-  "code": "3065",
+  "code": "AZ-3065",
   "name": "قميص جوخ كاروه",
   "price": 500,
   "stock": 175,
@@ -1143,7 +1143,7 @@ const PRODUCTS = [
  },
  {
   "id": "3058",
-  "code": "3058",
+  "code": "AZ-3058",
   "name": "Balenciaga - سويتشيرت",
   "price": 520,
   "stock": 129,
@@ -1202,7 +1202,7 @@ const PRODUCTS = [
  },
  {
   "id": "3049",
-  "code": "3049",
+  "code": "AZ-3049",
   "name": "ترنج بوكس فيت وايد ليج",
   "price": 975,
   "stock": 103,
@@ -1231,7 +1231,7 @@ const PRODUCTS = [
  },
  {
   "id": "3041",
-  "code": "3041",
+  "code": "AZ-3041",
   "name": "STWD - شروال وايد ليج",
   "price": 520,
   "stock": 643,
@@ -1275,7 +1275,7 @@ const PRODUCTS = [
  },
  {
   "id": "3031",
-  "code": "3031",
+  "code": "AZ-3031",
   "name": "قميص جوخ بيزك",
   "price": 550,
   "stock": 744,
@@ -1310,7 +1310,7 @@ const PRODUCTS = [
  },
  {
   "id": "3020",
-  "code": "3020",
+  "code": "AZ-3020",
   "name": "united - سويت نص سوسته",
   "price": 510,
   "stock": 242,
@@ -1358,7 +1358,7 @@ const PRODUCTS = [
  },
  {
   "id": "3019",
-  "code": "3019",
+  "code": "AZ-3019",
   "name": "ترنج راوند تطريز pcs",
   "price": 820,
   "stock": 105,
@@ -1390,7 +1390,7 @@ const PRODUCTS = [
  },
  {
   "id": "3018",
-  "code": "3018",
+  "code": "AZ-3018",
   "name": "جاكيت جوخ كباسين",
   "price": 575,
   "stock": 1171,
@@ -1436,7 +1436,7 @@ const PRODUCTS = [
  },
  {
   "id": "2990",
-  "code": "2990",
+  "code": "AZ-2990",
   "name": "AE7- ترنج",
   "price": 710,
   "stock": 120,
@@ -1473,7 +1473,7 @@ const PRODUCTS = [
  },
  {
   "id": "2989",
-  "code": "2989",
+  "code": "AZ-2989",
   "name": "NORMAL - ترنج شتوي",
   "price": 710,
   "stock": 181,
@@ -1528,7 +1528,7 @@ const PRODUCTS = [
  },
  {
   "id": "2987",
-  "code": "2987",
+  "code": "AZ-2987",
   "name": "ترنج B5 أوفر سايز",
   "price": 710,
   "stock": 241,
@@ -1563,7 +1563,7 @@ const PRODUCTS = [
  },
  {
   "id": "2986",
-  "code": "2986",
+  "code": "AZ-2986",
   "name": "ترنج Vibes أوفر سايز",
   "price": 710,
   "stock": 128,
@@ -1602,7 +1602,7 @@ const PRODUCTS = [
  },
  {
   "id": "2971",
-  "code": "2971",
+  "code": "AZ-2971",
   "name": "سويتشيرت راوند",
   "price": 249,
   "stock": 124,
@@ -1648,7 +1648,7 @@ const PRODUCTS = [
  },
  {
   "id": "2968",
-  "code": "2968",
+  "code": "AZ-2968",
   "name": "100% - بلوزه بوبلين قطن",
   "price": 313,
   "stock": 1075,
@@ -1688,7 +1688,7 @@ const PRODUCTS = [
  },
  {
   "id": "2951",
-  "code": "2951",
+  "code": "AZ-2951",
   "name": "بوكليت كاردونية",
   "price": 495,
   "stock": 457,
@@ -1749,7 +1749,7 @@ const PRODUCTS = [
  },
  {
   "id": "2904",
-  "code": "2904",
+  "code": "AZ-2904",
   "name": "بنطلون كاردونية مضلع",
   "price": 455,
   "stock": 786,
@@ -1794,7 +1794,7 @@ const PRODUCTS = [
  },
  {
   "id": "2878",
-  "code": "2878",
+  "code": "AZ-2878",
   "name": "عبايه كتان أسباني - نسائي",
   "price": 590,
   "stock": 1290,
@@ -1830,7 +1830,7 @@ const PRODUCTS = [
  },
  {
   "id": "2859",
-  "code": "2859",
+  "code": "AZ-2859",
   "name": "Fred Perry - قميص اكسفورد سادة",
   "price": 500,
   "stock": 977,
@@ -1881,7 +1881,7 @@ const PRODUCTS = [
  },
  {
   "id": "2858",
-  "code": "2858",
+  "code": "AZ-2858",
   "name": "Fred Perry - قميص اكسفورد مقلم",
   "price": 500,
   "stock": 1771,
@@ -1911,8 +1911,8 @@ const PRODUCTS = [
  },
  {
   "id": "2849",
-  "code": "2849",
-  "name": "قميص مقلم كود 2849",
+  "code": "AZ-2849",
+  "name": "قميص مقلم",
   "price": 425,
   "stock": 3034,
   "category": "قمصان",
@@ -1953,7 +1953,7 @@ const PRODUCTS = [
  },
  {
   "id": "2837",
-  "code": "2837",
+  "code": "AZ-2837",
   "name": "قميص اكسفورد نص ياقه",
   "price": 400,
   "stock": 1570,
@@ -1991,7 +1991,7 @@ const PRODUCTS = [
  },
  {
   "id": "2830",
-  "code": "2830",
+  "code": "AZ-2830",
   "name": "قميص مقلم اكسفورد",
   "price": 400,
   "stock": 1224,
@@ -2026,7 +2026,7 @@ const PRODUCTS = [
  },
  {
   "id": "2820",
-  "code": "2820",
+  "code": "AZ-2820",
   "name": "OXFORD - قميص أمريكان ايجل",
   "price": 400,
   "stock": 6869,
@@ -2076,7 +2076,7 @@ const PRODUCTS = [
  },
  {
   "id": "2791",
-  "code": "2791",
+  "code": "AZ-2791",
   "name": "بنطلون كلاسيك سوفت",
   "price": 460,
   "stock": 0,
@@ -2099,7 +2099,7 @@ const PRODUCTS = [
  },
  {
   "id": "2790",
-  "code": "2790",
+  "code": "AZ-2790",
   "name": "بنطلون سوفت مضلع",
   "price": 388,
   "stock": 0,
@@ -2122,7 +2122,7 @@ const PRODUCTS = [
  },
  {
   "id": "2759",
-  "code": "2759",
+  "code": "AZ-2759",
   "name": "جاكت بامب أسباني",
   "price": 760,
   "stock": 310,
@@ -2167,7 +2167,7 @@ const PRODUCTS = [
  },
  {
   "id": "2747",
-  "code": "2747",
+  "code": "AZ-2747",
   "name": "شيميز شتوي - 100% قطن",
   "price": 274,
   "stock": 311,
@@ -2206,7 +2206,7 @@ const PRODUCTS = [
  },
  {
   "id": "2687",
-  "code": "2687",
+  "code": "AZ-2687",
   "name": "قميص محجر قطن",
   "price": 275,
   "stock": 312,
@@ -2249,7 +2249,7 @@ const PRODUCTS = [
  },
  {
   "id": "2662",
-  "code": "2662",
+  "code": "AZ-2662",
   "name": "قميص مقلم ساده",
   "price": 300,
   "stock": 81,
@@ -2299,7 +2299,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw01",
-  "code": "fsw01",
+  "code": "AZ-fsw01",
   "name": "جاكت فرو سوسته تطريز",
   "price": 460,
   "stock": 5,
@@ -2330,7 +2330,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw02",
-  "code": "fsw02",
+  "code": "AZ-fsw02",
   "name": "جاكيت ووتر بروف مبطن",
   "price": 500,
   "stock": 5,
@@ -2354,7 +2354,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw03",
-  "code": "fsw03",
+  "code": "AZ-fsw03",
   "name": "ترنش كوت جلد بحزام",
   "price": 540,
   "stock": 5,
@@ -2384,7 +2384,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw05",
-  "code": "fsw05",
+  "code": "AZ-fsw05",
   "name": "توينز دريس قطعتين بحزام",
   "price": 610,
   "stock": 5,
@@ -2408,7 +2408,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw06",
-  "code": "fsw06",
+  "code": "AZ-fsw06",
   "name": "بالطو جوخ 2 جيب",
   "price": 610,
   "stock": 5,
@@ -2432,7 +2432,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw07",
-  "code": "fsw07",
+  "code": "AZ-fsw07",
   "name": "سوت 3 قطع (بليزر + توب + اسكيرت)",
   "price": 620,
   "stock": 5,
@@ -2466,7 +2466,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw08",
-  "code": "fsw08",
+  "code": "AZ-fsw08",
   "name": "سوت قطعتين هاي وسط شروال",
   "price": 645,
   "stock": 5,
@@ -2495,7 +2495,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw09",
-  "code": "fsw09",
+  "code": "AZ-fsw09",
   "name": "ترنج قطعتين طباعة",
   "price": 670,
   "stock": 5,
@@ -2521,7 +2521,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw10",
-  "code": "fsw10",
+  "code": "AZ-fsw10",
   "name": "طقم طباعة ملكي قطعتين",
   "price": 755,
   "stock": 5,
@@ -2548,7 +2548,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw11",
-  "code": "fsw11",
+  "code": "AZ-fsw11",
   "name": "طقم كاروهات 3 قطع (بليزر + جيبة + حزام)",
   "price": 780,
   "stock": 5,
@@ -2579,7 +2579,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw12",
-  "code": "fsw12",
+  "code": "AZ-fsw12",
   "name": "طقم دريس ريب + كوت جوخ",
   "price": 850,
   "stock": 5,
@@ -2603,7 +2603,7 @@ const PRODUCTS = [
  },
  {
   "id": "fsw13",
-  "code": "fsw13",
+  "code": "AZ-fsw13",
   "name": "دريس بحزام سلسلة وإسكارف",
   "price": 930,
   "stock": 5,
