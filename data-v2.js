@@ -325,7 +325,7 @@ const PRODUCTS = [
  {
   "id": "3033",
   "code": "AZ-3033",
-  "name": "F94 - ترنج أوفر سايز",
+  "name": "ترنج أوفر سايز",
   "price": 790,
   "stock": 162,
   "category": "ترنجات",
@@ -763,7 +763,7 @@ const PRODUCTS = [
  {
   "id": "3137",
   "code": "AZ-3137",
-  "name": "A5 - ترنج رجالي",
+  "name": "ترنج رجالي",
   "price": 880,
   "stock": 133,
   "category": "ترنجات",
@@ -1437,7 +1437,7 @@ const PRODUCTS = [
  {
   "id": "2990",
   "code": "AZ-2990",
-  "name": "AE7- ترنج",
+  "name": "ترنج",
   "price": 710,
   "stock": 120,
   "category": "ترنجات",
@@ -1529,7 +1529,7 @@ const PRODUCTS = [
  {
   "id": "2987",
   "code": "AZ-2987",
-  "name": "ترنج B5 أوفر سايز",
+  "name": "ترنج أوفر سايز",
   "price": 710,
   "stock": 241,
   "category": "ترنجات",
