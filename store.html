@@ -1636,7 +1636,7 @@ a { color: inherit; text-decoration: none; }
     });
     if (state.sort === 'low') out.sort(function (a, b) { return a.price - b.price; });
     if (state.sort === 'high') out.sort(function (a, b) { return b.price - a.price; });
-    if (state.sort === 'feat' && state.filter === 'الحريمي') out.sort(function (a, b) { return (a.wNew ? 0 : 1) - (b.wNew ? 0 : 1); });
+    if (state.sort === 'feat' && state.filter === 'حريمي') out.sort(function (a, b) { return (a.wNew ? 0 : 1) - (b.wNew ? 0 : 1); });
     return out;
   }
 
