@@ -1796,7 +1796,7 @@ const PRODUCTS = [
   "id": "2878",
   "code": "2878",
   "name": "عبايه كتان أسباني - نسائي",
-  "price": 520,
+  "price": 590,
   "stock": 1290,
   "category": "أخرى",
   "section": "رجالي",
