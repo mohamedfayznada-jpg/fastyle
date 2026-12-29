@@ -644,9 +644,8 @@ const WOMEN = [
    "L"
   ],
   "colors": "كحلي، بيج، بني، نبيتي، أسود",
-  "image": "1055-01.webp",
+  "image": "1055-02.webp",
   "gallery": [
-   "1055-01.webp",
    "1055-02.webp",
    "1055-03.webp",
    "1055-04.webp",
