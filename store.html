@@ -650,7 +650,7 @@ a { color: inherit; text-decoration: none; }
 .pdp-media-col { display: flex; flex-direction: column; background: var(--surface-card); min-height: 480px; min-width: 0; }
 .pdp-media { position: relative; flex: 1; overflow: hidden; cursor: zoom-in; min-height: 360px; }
 .pdp-media img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%;
+  width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; background: var(--surface-card);
   transition: transform 0.18s ease-out, opacity 0.22s;
   transform-origin: var(--zx, 50%) var(--zy, 50%);
 }
@@ -1807,11 +1807,76 @@ a { color: inherit; text-decoration: none; }
   var pdpThumbs = document.getElementById('pdpThumbs');
   var pdpBody = document.getElementById('pdpBody');
 
-  pdpMedia.addEventListener('pointermove', function (e) {
-    var r = pdpMedia.getBoundingClientRect();
-    pdpImg.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%');
-    pdpImg.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100) + '%');
-  });
+  /* عارض الصور: pinch zoom على نقطة اللمس + سحب في كل الاتجاهات */
+  (function () {
+    var zScale = 1, tx = 0, ty = 0, sx = 0, sy = 0, sDist = 0, sScale = 1, sTx = 0, sTy = 0, moved = false;
+    function clampPan() {
+      var r = pdpMedia.getBoundingClientRect();
+      var maxX = Math.max(0, (zScale - 1) * r.width / 2);
+      var maxY = Math.max(0, (zScale - 1) * r.height / 2);
+      tx = Math.max(-maxX, Math.min(maxX, tx));
+      ty = Math.max(-maxY, Math.min(maxY, ty));
+    }
+    function apply() {
+      clampPan();
+      pdpImg.style.transformOrigin = '50% 50%';
+      pdpImg.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + zScale + ')';
+      pdpMedia.style.cursor = zScale > 1.01 ? 'grab' : 'zoom-in';
+    }
+    function reset() { zScale = 1; tx = 0; ty = 0; apply(); }
+    window.__pdpResetZoom = reset;
+    function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+    pdpMedia.addEventListener('touchstart', function (e) {
+      var t = e.touches;
+      if (t.length === 2) { sDist = dist(t); sScale = zScale; sTx = tx; sTy = ty; }
+      else if (t.length === 1) { sx = t[0].clientX; sy = t[0].clientY; sTx = tx; sTy = ty; moved = false; }
+    }, { passive: true });
+    pdpMedia.addEventListener('touchmove', function (e) {
+      var t = e.touches;
+      if (t.length === 2 && sDist > 0) {
+        e.preventDefault();
+        var f = dist(t) / sDist;
+        zScale = Math.max(1, Math.min(5, sScale * f));
+        var k = zScale / sScale;
+        tx = sTx * k; ty = sTy * k;
+        apply();
+      } else if (t.length === 1 && zScale > 1.01) {
+        e.preventDefault();
+        var dx = t[0].clientX - sx, dy = t[0].clientY - sy;
+        if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+        tx = sTx + dx; ty = sTy + dy;
+        apply();
+      }
+    }, { passive: false });
+    pdpMedia.addEventListener('touchend', function (e) {
+      if (e.touches.length === 0) { sDist = 0; }
+      if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; sTx = tx; sTy = ty; }
+    }, { passive: true });
+    var lastTap = 0, lastX = 0, lastY = 0;
+    pdpMedia.addEventListener('click', function (e) {
+      if (moved) { moved = false; return; }
+      var now = Date.now();
+      var r = pdpMedia.getBoundingClientRect();
+      if (now - lastTap < 320 && Math.abs(e.clientX - lastX) < 30 && Math.abs(e.clientY - lastY) < 30) {
+        if (zScale > 1.01) { reset(); }
+        else {
+          zScale = 2.4;
+          var fx = (e.clientX - r.left) - r.width / 2;
+          var fy = (e.clientY - r.top) - r.height / 2;
+          tx = -fx * (zScale - 1) / zScale;
+          ty = -fy * (zScale - 1) / zScale;
+          apply();
+        }
+        lastTap = 0;
+      } else { lastTap = now; lastX = e.clientX; lastY = e.clientY; }
+    });
+    pdpMedia.addEventListener('mousemove', function (e) {
+      if (zScale > 1.01) return;
+      var r = pdpMedia.getBoundingClientRect();
+      pdpImg.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%');
+      pdpImg.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  })();
 
   function suggestSize(p, w) {
     if (p.weight) {
@@ -1848,6 +1913,7 @@ a { color: inherit; text-decoration: none; }
     var colName = p.colors[state.pdpColorIdx] || p.colors[0];
     var imgs = pdpGallery(p, colName);
     if (state.pdpImgIdx >= imgs.length) state.pdpImgIdx = 0;
+    if (window.__pdpResetZoom) window.__pdpResetZoom();
     pdpImg.src = imgs[state.pdpImgIdx] || '';
     pdpImg.alt = p.name;
 
@@ -1897,9 +1963,15 @@ a { color: inherit; text-decoration: none; }
       '</div>' +
 
       '<div class="ruler-box">' +
-        '<div class="ruler-top"><span>حاسبة المقاس بالوزن</span><span class="ruler-out">' + state.pdpWeight + ' كجم · ' + (rec ? ('المقترح ' + esc(rec)) : 'مفيش مقاس يناسب الوزن ده — كلّمنا') + '</span></div>' +
-        '<input class="ruler-slider" type="range" id="weightRange" min="48" max="125" value="' + state.pdpWeight + '">' +
-        '<div class="ruler-ticks"><span>48 كجم</span><span>70 كجم</span><span>95 كجم</span><span>125 كجم</span></div>' +
+        (function () {
+          var loW = Math.max(30, Math.round(p.minW)), hiW = Math.max(loW + 1, Math.round(p.maxW));
+          var wv = Math.min(hiW, Math.max(loW, state.pdpWeight));
+          var mid1 = Math.round(loW + (hiW - loW) / 3), mid2 = Math.round(loW + (hiW - loW) * 2 / 3);
+          var outTxt = rec ? ('المقترح ' + esc(rec)) : 'الوزن ده بره المقاس المتاح';
+          return '<div class="ruler-top"><span>حاسبة المقاس بالوزن</span><span class="ruler-out">' + state.pdpWeight + ' كجم · ' + outTxt + '</span></div>' +
+            '<input class="ruler-slider" type="range" id="weightRange" min="' + loW + '" max="' + hiW + '" value="' + wv + '">' +
+            '<div class="ruler-ticks"><span>' + loW + ' كجم</span><span>' + mid1 + ' كجم</span><span>' + mid2 + ' كجم</span><span>' + hiW + ' كجم</span></div>';
+        })() +
       '</div>' +
 
       '<div class="pdp-actions">' +
