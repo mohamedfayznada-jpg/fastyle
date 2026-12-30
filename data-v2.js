@@ -2280,31 +2280,7 @@ const PRODUCTS = [
     85
    ]
   },
-  "src": "angazny"
- },
-{
-  "id": "fsw02",
-  "code": "AZ-fsw02",
-  "name": "جاكيت ووتر بروف مبطن",
-  "price": 500,
-  "stock": 5,
-  "category": "جواكت",
-  "section": "رجالي",
-  "sizes": [
-   "One size"
-  ],
-  "colors": [
-   "بني"
-  ],
-  "image": "fs-w02-1.webp",
-  "gallery": [
-   "fs-w02-1.webp"
-  ],
-  "colorImages": {},
-  "desc": "ووتر بروف مستورد، مبطن، المية بتتنزلق عن القماش.",
-  "out": [],
-  "weight": {},
-  "src": "angazny"
+  "src": "malik"
  },
 {
   "id": "fsw03",
@@ -2334,31 +2310,7 @@ const PRODUCTS = [
     85
    ]
   },
-  "src": "angazny"
- },
-{
-  "id": "fsw05",
-  "code": "AZ-fsw05",
-  "name": "توينز دريس قطعتين بحزام",
-  "price": 610,
-  "stock": 5,
-  "category": "فساتين",
-  "section": "رجالي",
-  "sizes": [
-   "One size"
-  ],
-  "colors": [
-   "كاروهات رمادي"
-  ],
-  "image": "fs-w05-1.webp",
-  "gallery": [
-   "fs-w05-1.webp"
-  ],
-  "colorImages": {},
-  "desc": "قطيفة مضلع مستورد وتوب شمواه، ينفع محجبات وكل قطعة لوحدها.",
-  "out": [],
-  "weight": {},
-  "src": "angazny"
+  "src": "malik"
  },
 {
   "id": "fsw06",
@@ -2382,7 +2334,7 @@ const PRODUCTS = [
   "desc": "جوخ، قصّة واسعة، جيبين.",
   "out": [],
   "weight": {},
-  "src": "angazny"
+  "src": "malik"
  },
 {
   "id": "fsw07",
@@ -2416,7 +2368,7 @@ const PRODUCTS = [
    ]
   },
   "spin": "fsw07-spin.webp",
-  "src": "angazny"
+  "src": "malik"
  },
 {
   "id": "fsw08",
@@ -2445,7 +2397,7 @@ const PRODUCTS = [
     85
    ]
   },
-  "src": "angazny"
+  "src": "malik"
  },
 {
   "id": "fsw09",
@@ -2471,7 +2423,7 @@ const PRODUCTS = [
   "desc": "ميلتون قطن 100% مبطن، سوستة وبنطلون واسع.",
   "out": [],
   "weight": {},
-  "src": "angazny"
+  "src": "malik"
  },
 {
   "id": "fsw10",
@@ -2498,7 +2450,7 @@ const PRODUCTS = [
   "desc": "طقم قطعتين بطبعة ملكي، خامة تقيلة.",
   "out": [],
   "weight": {},
-  "src": "angazny"
+  "src": "malik"
  },
 {
   "id": "fsw11",
@@ -2529,7 +2481,7 @@ const PRODUCTS = [
     85
    ]
   },
-  "src": "angazny"
+  "src": "malik"
  },
 {
   "id": "fsw12",
@@ -2553,7 +2505,7 @@ const PRODUCTS = [
   "desc": "بيزك دريس ريب مستورد وكوت جوخ ليكرا، كل قطعة تتلبس لوحدها.",
   "out": [],
   "weight": {},
-  "src": "angazny"
+  "src": "malik"
  },
 {
   "id": "fsw13",
@@ -2583,7 +2535,7 @@ const PRODUCTS = [
   "desc": "دريس بحزام سلسلة وإسكارف صدر.",
   "out": [],
   "weight": {},
-  "src": "angazny"
+  "src": "malik"
  }
 ];
 if (typeof window!=='undefined'){window.STORE=STORE;window.PRODUCTS=PRODUCTS;}
