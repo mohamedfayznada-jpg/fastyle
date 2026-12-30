@@ -41,7 +41,7 @@ const STORE = {
  "pricesOn": true
 };
 const PRODUCTS = [
- {
+{
   "id": "3135",
   "code": "AZ-3135",
   "name": "ترنج وتر بروف",
@@ -90,7 +90,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "3057",
   "code": "AZ-3057",
   "name": "ترنج رجالي بسكوته",
@@ -162,7 +162,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "2998",
   "code": "AZ-2998",
   "name": "ترنج بوكس فيت كباسين",
@@ -214,7 +214,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "2988",
   "code": "AZ-2988",
   "name": "ترنج شتوي مبطن تقيل",
@@ -279,7 +279,7 @@ const PRODUCTS = [
   "weight": {},
   "src": "angazny"
  },
- {
+{
   "id": "3138",
   "code": "AZ-3138",
   "name": "ترنج قصات قطن",
@@ -322,7 +322,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "3033",
   "code": "AZ-3033",
   "name": "ترنج أوفر سايز",
@@ -380,7 +380,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "2997",
   "code": "AZ-2997",
   "name": "ترنج دبل سوستة بولو",
@@ -429,7 +429,7 @@ const PRODUCTS = [
   "spin": "2997-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "2884",
   "code": "AZ-2884",
   "name": "ترنج اوفر سايز كابتشو",
@@ -487,7 +487,7 @@ const PRODUCTS = [
   "spin": "2884-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "3051",
   "code": "AZ-3051",
   "name": "هودي ميلتون مبطّن غامق",
@@ -554,7 +554,7 @@ const PRODUCTS = [
   "spin": "3051-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "3050",
   "code": "AZ-3050",
   "name": "هودي ميلتون مبطّن فاتح",
@@ -621,7 +621,7 @@ const PRODUCTS = [
   "spin": "3050-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "3040",
   "code": "AZ-3040",
   "name": "سويتشيرت بياقة",
@@ -677,7 +677,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "3003",
   "code": "AZ-3003",
   "name": "سويتشيرت الأهلي",
@@ -725,7 +725,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "3139",
   "code": "AZ-3139",
   "name": "LOCK - سويتشيرت",
@@ -760,7 +760,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3137",
   "code": "AZ-3137",
   "name": "ترنج رجالي",
@@ -802,7 +802,7 @@ const PRODUCTS = [
   "spin": "3137-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "3134",
   "code": "AZ-3134",
   "name": "بنطلون رجالي لاين",
@@ -831,7 +831,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3133",
   "code": "AZ-3133",
   "name": "بنطلون رجالي كسرتين",
@@ -860,7 +860,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3126",
   "code": "AZ-3126",
   "name": "بنطلون كلاسيك سوفت مُستورد",
@@ -910,7 +910,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3122",
   "code": "AZ-3122",
   "name": "جاكت سوفت مُستورد",
@@ -942,7 +942,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3120",
   "code": "AZ-3120",
   "name": "بنطلون غطس بيزك",
@@ -987,7 +987,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3119",
   "code": "AZ-3119",
   "name": "بنطلون سوفت بيزك",
@@ -1023,7 +1023,7 @@ const PRODUCTS = [
   "spin": "3119-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "3071",
   "code": "AZ-3071",
   "name": "adidas - بنطلون غطس",
@@ -1065,7 +1065,7 @@ const PRODUCTS = [
   "spin": "3071-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "3066",
   "code": "AZ-3066",
   "name": "فيست بامب",
@@ -1104,7 +1104,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3065",
   "code": "AZ-3065",
   "name": "قميص جوخ كاروه",
@@ -1141,7 +1141,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3058",
   "code": "AZ-3058",
   "name": "Balenciaga - سويتشيرت",
@@ -1200,7 +1200,7 @@ const PRODUCTS = [
   "spin": "3058-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "3049",
   "code": "AZ-3049",
   "name": "ترنج بوكس فيت وايد ليج",
@@ -1229,7 +1229,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3041",
   "code": "AZ-3041",
   "name": "STWD - شروال وايد ليج",
@@ -1273,7 +1273,7 @@ const PRODUCTS = [
   "spin": "3041-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "3031",
   "code": "AZ-3031",
   "name": "قميص جوخ بيزك",
@@ -1308,7 +1308,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3020",
   "code": "AZ-3020",
   "name": "united - سويت نص سوسته",
@@ -1356,7 +1356,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "3019",
   "code": "AZ-3019",
   "name": "ترنج راوند تطريز pcs",
@@ -1388,7 +1388,7 @@ const PRODUCTS = [
   "spin": "3019-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "3018",
   "code": "AZ-3018",
   "name": "جاكيت جوخ كباسين",
@@ -1434,7 +1434,7 @@ const PRODUCTS = [
   "spin": "3018-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "2990",
   "code": "AZ-2990",
   "name": "ترنج",
@@ -1471,7 +1471,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2989",
   "code": "AZ-2989",
   "name": "NORMAL - ترنج شتوي",
@@ -1526,7 +1526,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2987",
   "code": "AZ-2987",
   "name": "ترنج أوفر سايز",
@@ -1561,7 +1561,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2986",
   "code": "AZ-2986",
   "name": "ترنج Vibes أوفر سايز",
@@ -1600,7 +1600,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2971",
   "code": "AZ-2971",
   "name": "سويتشيرت راوند",
@@ -1646,7 +1646,7 @@ const PRODUCTS = [
   "spin": "2971-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "2968",
   "code": "AZ-2968",
   "name": "100% - بلوزه بوبلين قطن",
@@ -1686,7 +1686,7 @@ const PRODUCTS = [
   "spin": "2968-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "2951",
   "code": "AZ-2951",
   "name": "بوكليت كاردونية",
@@ -1747,7 +1747,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2904",
   "code": "AZ-2904",
   "name": "بنطلون كاردونية مضلع",
@@ -1792,7 +1792,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2878",
   "code": "AZ-2878",
   "name": "عبايه كتان أسباني - نسائي",
@@ -1828,7 +1828,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2859",
   "code": "AZ-2859",
   "name": "Fred Perry - قميص اكسفورد سادة",
@@ -1879,7 +1879,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2858",
   "code": "AZ-2858",
   "name": "Fred Perry - قميص اكسفورد مقلم",
@@ -1909,7 +1909,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2849",
   "code": "AZ-2849",
   "name": "قميص مقلم",
@@ -1951,7 +1951,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2837",
   "code": "AZ-2837",
   "name": "قميص اكسفورد نص ياقه",
@@ -1989,7 +1989,7 @@ const PRODUCTS = [
   "spin": "2837-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "2830",
   "code": "AZ-2830",
   "name": "قميص مقلم اكسفورد",
@@ -2024,7 +2024,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2820",
   "code": "AZ-2820",
   "name": "OXFORD - قميص أمريكان ايجل",
@@ -2074,53 +2074,7 @@ const PRODUCTS = [
   "spin": "2820-spin.webp",
   "src": "angazny"
  },
- {
-  "id": "2791",
-  "code": "AZ-2791",
-  "name": "بنطلون كلاسيك سوفت",
-  "price": 460,
-  "stock": 0,
-  "category": "بنطلونات",
-  "section": "رجالي",
-  "sizes": [],
-  "colors": [],
-  "image": "p2791.webp",
-  "gallery": [
-   "p2791.webp",
-   "2791-g4.webp",
-   "2791-g5.webp",
-   "2791-g6.webp"
-  ],
-  "colorImages": {},
-  "desc": "بنطلون كلاسيك سوفت تلبيس محترم جداً طري ومريح فاللبس ضد الوبر والانكماش لا يحتاج مكوى بنطلون شيك جداً تلبسه علي اكتر من outfit مقاسات وfit مظبوط الوان اساسيه وتريندي اهتمام بأدق التفاصيل ب تقفيل محترمm 50-60 L 61-70 Xl 71-80 2xl 81-90 3x 91-100 4xl. 101-125",
-  "out": [],
-  "weight": null,
-  "src": "angazny"
- },
- {
-  "id": "2790",
-  "code": "AZ-2790",
-  "name": "بنطلون سوفت مضلع",
-  "price": 388,
-  "stock": 0,
-  "category": "بنطلونات",
-  "section": "رجالي",
-  "sizes": [],
-  "colors": [],
-  "image": "2790-g1.webp",
-  "gallery": [
-   "2790-g1.webp",
-   "2790-g2.webp",
-   "2790-g6.webp",
-   "2790-g7.webp"
-  ],
-  "colorImages": {},
-  "desc": "بنطلون سوفت مضلع بنطلون سوفت مضلع تلبيس محترم جداً طري ومريح فاللبس ضد الوبر والانكماش لا يحتاج مكوىبنطلون شيك جداً تلبسه علي اكتر من outfitمقاسات وfit مظبوط الوان اساسيه وتريندي اهتمام بأدق التفاصيل ب تقفيل محترمالالوان بترولي اسود بيج كحليالمقاسات m 60-75L 76-85Xl 86-952xl 96-1153x 116-125لينك الميديا ميديا اضافية ميديا اضافيه",
-  "out": [],
-  "weight": null,
-  "src": "angazny"
- },
- {
+{
   "id": "2759",
   "code": "AZ-2759",
   "name": "جاكت بامب أسباني",
@@ -2165,7 +2119,7 @@ const PRODUCTS = [
   "spin": "2759-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "2747",
   "code": "AZ-2747",
   "name": "شيميز شتوي - 100% قطن",
@@ -2204,7 +2158,7 @@ const PRODUCTS = [
   "weight": null,
   "src": "angazny"
  },
- {
+{
   "id": "2687",
   "code": "AZ-2687",
   "name": "قميص محجر قطن",
@@ -2247,7 +2201,7 @@ const PRODUCTS = [
   "spin": "2687-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "2662",
   "code": "AZ-2662",
   "name": "قميص مقلم ساده",
@@ -2297,7 +2251,7 @@ const PRODUCTS = [
   "spin": "2662-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "fsw01",
   "code": "AZ-fsw01",
   "name": "جاكت فرو سوسته تطريز",
@@ -2328,7 +2282,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "fsw02",
   "code": "AZ-fsw02",
   "name": "جاكيت ووتر بروف مبطن",
@@ -2352,7 +2306,7 @@ const PRODUCTS = [
   "weight": {},
   "src": "angazny"
  },
- {
+{
   "id": "fsw03",
   "code": "AZ-fsw03",
   "name": "ترنش كوت جلد بحزام",
@@ -2382,7 +2336,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "fsw05",
   "code": "AZ-fsw05",
   "name": "توينز دريس قطعتين بحزام",
@@ -2406,7 +2360,7 @@ const PRODUCTS = [
   "weight": {},
   "src": "angazny"
  },
- {
+{
   "id": "fsw06",
   "code": "AZ-fsw06",
   "name": "بالطو جوخ 2 جيب",
@@ -2430,7 +2384,7 @@ const PRODUCTS = [
   "weight": {},
   "src": "angazny"
  },
- {
+{
   "id": "fsw07",
   "code": "AZ-fsw07",
   "name": "سوت 3 قطع (بليزر + توب + اسكيرت)",
@@ -2464,7 +2418,7 @@ const PRODUCTS = [
   "spin": "fsw07-spin.webp",
   "src": "angazny"
  },
- {
+{
   "id": "fsw08",
   "code": "AZ-fsw08",
   "name": "سوت قطعتين هاي وسط شروال",
@@ -2493,7 +2447,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "fsw09",
   "code": "AZ-fsw09",
   "name": "ترنج قطعتين طباعة",
@@ -2519,7 +2473,7 @@ const PRODUCTS = [
   "weight": {},
   "src": "angazny"
  },
- {
+{
   "id": "fsw10",
   "code": "AZ-fsw10",
   "name": "طقم طباعة ملكي قطعتين",
@@ -2546,7 +2500,7 @@ const PRODUCTS = [
   "weight": {},
   "src": "angazny"
  },
- {
+{
   "id": "fsw11",
   "code": "AZ-fsw11",
   "name": "طقم كاروهات 3 قطع (بليزر + جيبة + حزام)",
@@ -2577,7 +2531,7 @@ const PRODUCTS = [
   },
   "src": "angazny"
  },
- {
+{
   "id": "fsw12",
   "code": "AZ-fsw12",
   "name": "طقم دريس ريب + كوت جوخ",
@@ -2601,7 +2555,7 @@ const PRODUCTS = [
   "weight": {},
   "src": "angazny"
  },
- {
+{
   "id": "fsw13",
   "code": "AZ-fsw13",
   "name": "دريس بحزام سلسلة وإسكارف",
