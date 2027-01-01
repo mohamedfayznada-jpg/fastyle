@@ -1431,7 +1431,7 @@ a { color: inherit; text-decoration: none; }
     sizeFilter: null, maxPrice: 1500, shown: 16,
     cardColorIdx: {}, wish: readWish(),
     gov: 'القاهرة', area: '', cityFree: '',
-    drawerMode: 'cart', lastOrderNo: (lastOrder() && lastOrder().order_no) || '',
+    drawerMode: 'cart', lastOrderNo: (lastOrder() && lastOrder().order_no) || '', lastOrderSaved: true,
     pdpId: null, pdpColorIdx: 0, pdpImgIdx: 0, pdpSize: '', pdpWeight: 78
   };
 
@@ -2178,6 +2178,24 @@ a { color: inherit; text-decoration: none; }
     } catch (e) {}
   }
 
+  function flushPending() {
+    var k = 'fastyle_pending_orders';
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return; }
+    if (!Array.isArray(list) || !list.length) return;
+    var keep = [], i = 0;
+    function next() {
+      if (i >= list.length) { try { localStorage.setItem(k, JSON.stringify(keep)); } catch (e) {} return; }
+      var rec = list[i++];
+      if (!rec || !rec.order || !rec.payload) { next(); return; }
+      notifyOwner(rec.order, rec.payload, rec.data || {}, rec.why || 'pending retry').then(function (mailed) {
+        if (!mailed) keep.push(rec);
+        next();
+      }).catch(function () { keep.push(rec); next(); });
+    }
+    next();
+  }
+
   function renderDrawer() {
     var items = getCart();
     var sub = cartSubtotal();
@@ -2187,14 +2205,17 @@ a { color: inherit; text-decoration: none; }
     var total = sub + (ship || 0);
 
     if (state.drawerMode === 'done') {
-      document.getElementById('drTitle').textContent = 'تم تسجيل طلبك';
+      var saved = state.lastOrderSaved !== false;
+      document.getElementById('drTitle').textContent = saved ? 'تم تسجيل طلبك' : 'طلبك اتسجل مبدئيًا';
       var ref = state.lastOrderNo;
       drBody.innerHTML =
         '<div style="text-align:center;padding:20px 8px">' +
           '<div class="stamp-box">CONFIRMED · COD<br>' + esc(ref) + '</div>' +
           '<button type="button" class="copy-pill" id="copyRefBtn">' + ICON.copy + '<span>نسخ رقم الطلب</span></button>' +
-          '<h3 style="margin:18px 0 8px;font-size:18px;font-weight:700">تم تسجيل طلبك بنجاح</h3>' +
-          '<p style="font-size:12.5px;color:var(--muted);line-height:1.8">هنكلمك لتأكيد المقاس والعنوان قبل الشحن. احتفظ برقم الطلب لمتابعته في أي وقت.</p>' +
+          '<h3 style="margin:18px 0 8px;font-size:18px;font-weight:700">' + (saved ? 'تم تسجيل طلبك بنجاح' : 'طلبك اتسجل مبدئيًا') + '</h3>' +
+          '<p style="font-size:12.5px;color:var(--muted);line-height:1.8">' + (saved
+            ? 'هنكلمك لتأكيد المقاس والعنوان قبل الشحن. احتفظ برقم الطلب لمتابعته في أي وقت.'
+            : 'محتاجين نبعتلنا رسالة واتساب فيها رقم الطلب ده عشان نحفظه ونأكده معاك — من غير الرسالة دي الطلب مش هيوصلنا.') + '</p>' +
           (state.waOpened === false ? '<div class="cod-note" style="margin-top:14px;border-color:#b45309">مهم: اضغط زر واتساب تحت وابعتلنا رقم الطلب ده عشان نأكده فورًا.</div>' : '') +
           '<div class="cod-note" style="margin-top:14px">لو رفضت استلام الأوردر، مصاريف الشحن بتتحسب عليك.</div>' +
           '<div class="barcode" style="margin:22px auto;width:82%"></div>' +
@@ -2202,13 +2223,14 @@ a { color: inherit; text-decoration: none; }
       var waHref = state.waLink || orderInquiryLink(ref);
       drFoot.innerHTML =
         '<a class="dr-cta" id="waSendBtn" target="_blank" rel="noopener" href="' + waHref + '" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px"><span>ابعت الطلب على واتساب</span></a>' +
-        '<button class="dr-back" id="trackNowBtn"><span>تتبع طلبي الآن</span>' + ICON.arrowL + '</button>';
+        (saved ? '<button class="dr-back" id="trackNowBtn"><span>تتبع طلبي الآن</span>' + ICON.arrowL + '</button>' : '');
       document.getElementById('copyRefBtn').addEventListener('click', function () {
         try { navigator.clipboard.writeText(ref); } catch (e) {}
         this.innerHTML = ICON.check + '<span>تم النسخ</span>';
         showToast('تم نسخ رقم الطلب: ' + ref);
       });
-      document.getElementById('trackNowBtn').addEventListener('click', function () { openTrack(ref); });
+      var trackBtn = document.getElementById('trackNowBtn');
+      if (trackBtn) trackBtn.addEventListener('click', function () { openTrack(ref); });
       return;
     }
 
@@ -2304,6 +2326,7 @@ a { color: inherit; text-decoration: none; }
           };
           saveLastOrder(order);
           state.lastOrderNo = order.order_no;
+          state.lastOrderSaved = !!r.saved;
           try { state.waLink = orderWaLink(order, payload, dataObj); } catch (e) { state.waLink = ''; }
           saveCart([]); bumpBag();
           // واتساب هو مسار التسليم الأساسي: بنفتحه فورًا بعد التأكيد
@@ -2405,6 +2428,7 @@ a { color: inherit; text-decoration: none; }
   renderSubcats();
   renderGrid();
   route();
+  flushPending();
 })();
 </script>
 </body>
