@@ -210,6 +210,7 @@
     function run() {
       queued = false;
       targets.forEach(function (id) { flowPanel(document.getElementById(id)); });
+      demoNotice();
     }
     function schedule() { if (!queued) { queued = true; requestAnimationFrame(run); } }
     targets.forEach(function (id) {
@@ -219,6 +220,46 @@
     });
     run();
   })();
+
+  /* ======================================================================
+     4b. Preview build — the order screen must say nothing was saved
+     ==================================================================== */
+  function demoNotice() {
+    if (!window.__FASTYLE_DEMO__) return;
+    var body = document.getElementById('drBody');
+    if (!body) return;
+    var stamp = body.querySelector('.stamp-box');
+    if (!stamp) return;
+    var m = stamp.textContent.match(/DEMO-[A-Z0-9]+/);
+    if (!m) return;
+    if (!body.querySelector('.fx-demo-note')) {
+      var note = document.createElement('div');
+      note.className = 'fx-demo-note';
+      note.innerHTML = '<strong>دي نسخة تجريبية</strong> — الطلب ده مش هيتسجل في قاعدة البيانات ومش هيتبعت لأي حد. المتجر الحقيقي زي ما هو.';
+      body.insertBefore(note, body.firstChild);
+    }
+    if (stamp.getAttribute('data-demo') !== '1') {
+      stamp.setAttribute('data-demo', '1');
+      stamp.innerHTML = 'DEMO · NOT SAVED<br>' + m[0];
+    }
+    var h3 = body.querySelector('h3');
+    if (h3 && h3.getAttribute('data-demo') !== '1') {
+      h3.setAttribute('data-demo', '1');
+      h3.textContent = 'الطلب مش هيتسجل — نسخة تجريبية';
+    }
+    var p = body.querySelector('p');
+    if (p && p.getAttribute('data-demo') !== '1') {
+      p.setAttribute('data-demo', '1');
+      p.textContent = 'التجربة وصلت لآخر خطوة بنجاح، لكن النسخة التجريبية مش بتسجّل أوردرات ولا بتبعت واتساب.';
+    }
+    var wa = document.getElementById('waSendBtn');
+    if (wa && !wa.classList.contains('fx-off')) {
+      wa.classList.add('fx-off');
+      wa.removeAttribute('href');
+      var s = wa.querySelector('span');
+      if (s) s.textContent = 'واتساب متوقف في النسخة التجريبية';
+    }
+  }
 
   /* ======================================================================
      5. Section reveals + card entrance (BlurFade / AnimatedContent ports)
