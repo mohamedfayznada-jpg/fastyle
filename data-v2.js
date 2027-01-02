@@ -7,7 +7,7 @@ const STORE = {
  "shipping": 80,
  "currency": "ج.م",
  "formEndpoint": "https://formsubmit.co/ajax/1cdcba24be53d094b6adfcb6ac19a8b6",
- "heroId": "3135",
+ "heroId": "2884",
  "pinFirst": "",
  "governorates": [
   "القاهرة",
@@ -41,55 +41,6 @@ const STORE = {
  "pricesOn": true
 };
 const PRODUCTS = [
- {
-  "id": "3135",
-  "code": "AZ-3135",
-  "name": "ترنج وتر بروف",
-  "price": 920,
-  "stock": 265,
-  "category": "ترنجات",
-  "section": "رجالي",
-  "sizes": [
-   "L",
-   "XL",
-   "2XL"
-  ],
-  "colors": [
-   "اسود",
-   "زيتي",
-   "ابيض"
-  ],
-  "image": "3135.webp",
-  "gallery": [
-   "3135.webp",
-   "3135-color2.webp",
-   "3135-g1.webp",
-   "3135-g2.webp",
-   "3135-g3.webp"
-  ],
-  "colorImages": {
-   "اسود": "3135-c-aswad.webp",
-   "زيتي": "3135-c-zayti.webp",
-   "ابيض": "3135-c-abyad.webp"
-  },
-  "desc": "ترنج شتوي بخامة ووتر بروف: المية بتتنزلق عن القماشة ومش بتتشرب، وجواه سليه داخلية بتدفّي من غير تقل. سوستة كاملة وأستيك ياباني في الوسط، وقصة رياضية تنفع خروج وشغل وجيم.\nمقاسات L–XXL تناسب من ٦٠ لـ٩٥ كجم · أسود / زيتي / أبيض.",
-  "out": [],
-  "weight": {
-   "L": [
-    60,
-    71
-   ],
-   "XL": [
-    72,
-    82
-   ],
-   "2XL": [
-    83,
-    95
-   ]
-  },
-  "src": "angazny"
- },
  {
   "id": "3057",
   "code": "AZ-3057",
@@ -178,8 +129,9 @@ const PRODUCTS = [
   "colors": [
    "برجاندي"
   ],
-  "image": "2998.webp",
+  "image": "img-scene/AZ-2998.jpg",
   "gallery": [
+   "img-scene/AZ-2998.jpg",
    "2998.webp",
    "2998-color2.webp",
    "2998-model.webp"
@@ -339,8 +291,9 @@ const PRODUCTS = [
   "colors": [
    "أسود"
   ],
-  "image": "3033-model.webp",
+  "image": "img-scene/AZ-3033.jpg",
   "gallery": [
+   "img-scene/AZ-3033.jpg",
    "3033-model.webp",
    "3033-color2.webp"
   ],
@@ -396,8 +349,9 @@ const PRODUCTS = [
   "colors": [
    "زيتي"
   ],
-  "image": "2997.webp",
+  "image": "img-scene/AZ-2997.jpg",
   "gallery": [
+   "img-scene/AZ-2997.jpg",
    "2997.webp",
    "2997-color2.webp",
    "2997-model.webp"
@@ -449,8 +403,9 @@ const PRODUCTS = [
    "لبني",
    "ابيض"
   ],
-  "image": "2884-color2.webp",
+  "image": "img-scene/AZ-2884.jpg",
   "gallery": [
+   "img-scene/AZ-2884.jpg",
    "2884-color2.webp",
    "2884-model.webp",
    "2884-g1.webp",
@@ -468,7 +423,7 @@ const PRODUCTS = [
    "زيتي": "2884-c-zayti.webp",
    "ابيض": "2884-c-abyad.webp"
   },
-  "desc": "أرخص ترنج في المتجر: أوفر سايز بكابوشة، خامة ميلتون ليكرا معالجة ضد الانكماش. لو أول مرة تجرب أوفر سايز، ابدأ بده.\nمقاسات L–XXL تناسب من ٥٥ لـ١٠٠ كجم · أسود / أبيض / بيج / زيتي / لبني.",
+  "desc": "أرخص ترنج في المتجر: أوفر سايز بكابوشة، خامة ميلتون ليكرا معالجة ضد الانكماش. لو أول مرة تجرب أوفر سايز، ابدأ بده.\nمقاسات L–XXL تناسب من ٥٥ لـ١٠٠ كجم · أسود / أبيض / بيج / زيتي / لبني. الصورة المعروضة بلون البيج، وباقي الألوان متوفرة.",
   "out": [],
   "weight": {
    "L": [
@@ -485,73 +440,6 @@ const PRODUCTS = [
    ]
   },
   "spin": "2884-spin.webp",
-  "src": "angazny"
- },
- {
-  "id": "3051",
-  "code": "AZ-3051",
-  "name": "هودي ميلتون مبطّن غامق",
-  "price": 520,
-  "stock": 298,
-  "category": "سويتشيرتات وهودي",
-  "section": "رجالي",
-  "sizes": [
-   "L",
-   "XL",
-   "2XL",
-   "3XL"
-  ],
-  "colors": [
-   "زيتي",
-   "اسود",
-   "نبيتي",
-   "لبني",
-   "جملي"
-  ],
-  "image": "3051-color2.webp",
-  "gallery": [
-   "3051-color2.webp",
-   "3051.webp",
-   "3051-model.webp",
-   "3051-g1.webp",
-   "3051-g2.webp",
-   "3051-g3.webp",
-   "3051-g4.webp",
-   "3051-g5.webp"
-  ],
-  "colorImages": {
-   "اسود": "3051-c-aswad.webp",
-   "نبيتي": "3051-c-nabeti.webp",
-   "لبني": "3051-c-labani.webp",
-   "جملي": "3051-c-gamli.webp",
-   "زيتي": "3051-c-zayti.webp"
-  },
-  "desc": "هودي ميلتون قطن لايت مبطّن من الداخل، معالجة ضد الوبرة، وطباعة DTF عالية الجودة مش بتقشر. كابوشة كبيرة وجيب قدام.\nمقاسات L–3XL تناسب من ٥٥ لـ١٠٥ كجم · أسود / جملي / زيتي / نبيتي / لبني.",
-  "out": [
-   [
-    "اسود",
-    "XL3"
-   ]
-  ],
-  "weight": {
-   "L": [
-    55,
-    67
-   ],
-   "XL": [
-    68,
-    79
-   ],
-   "2XL": [
-    80,
-    91
-   ],
-   "3XL": [
-    92,
-    105
-   ]
-  },
-  "spin": "3051-spin.webp",
   "src": "angazny"
  },
  {
@@ -575,8 +463,9 @@ const PRODUCTS = [
    "مينت",
    "زيتي"
   ],
-  "image": "3050-color2.webp",
+  "image": "img-scene/AZ-3050.jpg",
   "gallery": [
+   "img-scene/AZ-3050.jpg",
    "3050-color2.webp",
    "3050.webp",
    "3050-model.webp",
@@ -641,8 +530,9 @@ const PRODUCTS = [
    "موف",
    "لبني"
   ],
-  "image": "3040.webp",
+  "image": "img-scene/AZ-3040.jpg",
   "gallery": [
+   "img-scene/AZ-3040.jpg",
    "3040.webp",
    "3040-color2.webp",
    "3040-model.webp",
@@ -742,8 +632,9 @@ const PRODUCTS = [
    "اسود",
    "زيتي"
   ],
-  "image": "p3139.webp",
+  "image": "img-scene/AZ-3139.jpg",
   "gallery": [
+   "img-scene/AZ-3139.jpg",
    "p3139.webp",
    "3139-g1.webp",
    "3139-g2.webp",
@@ -1115,8 +1006,9 @@ const PRODUCTS = [
   "colors": [
    "فضي"
   ],
-  "image": "p3049.webp",
+  "image": "img-scene/AZ-3049.jpg",
   "gallery": [
+   "img-scene/AZ-3049.jpg",
    "p3049.webp",
    "3049-g1.webp"
   ],
@@ -1150,8 +1042,9 @@ const PRODUCTS = [
    "نبيتي",
    "اسود"
   ],
-  "image": "p3041.webp",
+  "image": "img-scene/AZ-3041.jpg",
   "gallery": [
+   "img-scene/AZ-3041.jpg",
    "p3041.webp",
    "3041-g1.webp",
    "3041-g2.webp",
@@ -1194,8 +1087,9 @@ const PRODUCTS = [
    "لبني",
    "رمادي"
   ],
-  "image": "3031-g1.webp",
+  "image": "3031-g2.webp",
   "gallery": [
+   "3031-g2.webp",
    "3031-g1.webp",
    "3031-g2.webp"
   ],
@@ -1228,8 +1122,9 @@ const PRODUCTS = [
    "كحلي",
    "بيج"
   ],
-  "image": "p3020.webp",
+  "image": "img-scene/AZ-3020.jpg",
   "gallery": [
+   "img-scene/AZ-3020.jpg",
    "p3020.webp",
    "3020-g1.webp",
    "3020-g2.webp"
@@ -1271,8 +1166,9 @@ const PRODUCTS = [
   "colors": [
    "اسود"
   ],
-  "image": "p3019.webp",
+  "image": "img-scene/AZ-3019.jpg",
   "gallery": [
+   "img-scene/AZ-3019.jpg",
    "p3019.webp",
    "3019-g1.webp",
    "3019-g2.webp",
@@ -1500,52 +1396,6 @@ const PRODUCTS = [
   "src": "angazny"
  },
  {
-  "id": "2971",
-  "code": "AZ-2971",
-  "name": "سويتشيرت راوند",
-  "price": 249,
-  "stock": 124,
-  "category": "سويتشيرتات وهودي",
-  "section": "رجالي",
-  "sizes": [
-   "L",
-   "XL",
-   "2XL",
-   "3XL"
-  ],
-  "colors": [
-   "رمادي",
-   "كحلي",
-   "اورنج"
-  ],
-  "image": "2971-g6.webp",
-  "gallery": [
-   "2971-g6.webp",
-   "p2971.webp",
-   "2971-g1.webp",
-   "2971-g2.webp",
-   "2971-g3.webp",
-   "2971-g4.webp",
-   "2971-g5.webp",
-   "2971-g7.webp",
-   "2971-g8.webp"
-  ],
-  "colorImages": {
-   "اورنج": "2971-c-orange.webp",
-   "رمادي": "2971-c-ramadi.webp"
-  },
-  "desc": "بلوفر ميلتون شتوي (بلوش ناعم) مبطن من الداخل بطانه داخليه ألوان (أورانج- رمادي - أسود - أبيض)مقاسات (L-XL-XXL-XXXL) تــلبيس واسع ومُريح - المُنتج تقيل وعملي جداً في الشتاء يعمل علي التدفئه بشكل مُمتازجدول المقاسات L 55-70XL 70-85XXL 85-100XXXL 100-110",
-  "out": [
-   [
-    "رمادي",
-    "XL3"
-   ]
-  ],
-  "weight": null,
-  "spin": "2971-spin.webp",
-  "src": "angazny"
- },
- {
   "id": "2968",
   "code": "AZ-2968",
   "name": "100% - بلوزه بوبلين قطن",
@@ -1665,8 +1515,9 @@ const PRODUCTS = [
    "رمادي",
    "زيتي"
   ],
-  "image": "p2904.webp",
+  "image": "img-scene/AZ-2904.jpg",
   "gallery": [
+   "img-scene/AZ-2904.jpg",
    "p2904.webp",
    "2904-g1.webp",
    "2904-g2.webp",
@@ -1697,7 +1548,7 @@ const PRODUCTS = [
   "name": "عبايه كتان أسباني - نسائي",
   "price": 590,
   "stock": 1290,
-  "category": "أخرى",
+  "category": "فساتين",
   "section": "رجالي",
   "sizes": [
    "4XL",
@@ -1749,8 +1600,9 @@ const PRODUCTS = [
    "مينت",
    "رمادي"
   ],
-  "image": "p2849.webp",
+  "image": "img-scene/AZ-2849.jpg",
   "gallery": [
+   "img-scene/AZ-2849.jpg",
    "p2849.webp",
    "2849-g1.webp",
    "2849-g2.webp",
@@ -1805,41 +1657,6 @@ const PRODUCTS = [
   "out": [],
   "weight": null,
   "spin": "2837-spin.webp",
-  "src": "angazny"
- },
- {
-  "id": "2830",
-  "code": "AZ-2830",
-  "name": "قميص مقلم اكسفورد",
-  "price": 400,
-  "stock": 1224,
-  "category": "قمصان",
-  "section": "رجالي",
-  "sizes": [
-   "M",
-   "L",
-   "XL",
-   "2XL",
-   "3XL",
-   "4XL"
-  ],
-  "colors": [
-   "رمادي",
-   "بني"
-  ],
-  "image": "p2830.webp",
-  "gallery": [
-   "p2830.webp",
-   "2830-g1.webp",
-   "2830-g4.webp"
-  ],
-  "colorImages": {
-   "بني": "2830-c-bonni.webp",
-   "رمادي": "2830-c-ramadi.webp"
-  },
-  "desc": "قميص مقلم اكسفورد- خامة اكسفورد قطن - تطريز بأعالي الجوده- الالوان: لبني - كافيه - كشمير - رمادي- المقاسات (m- L- XL - XXL )- التلبيس:-M 55 kg : 65kg- L 66 kg : 75kg -XL 75kg : 85kg -2xl 85kg : 95 kg3XL 95:105 kgالدرايف :",
-  "out": [],
-  "weight": null,
   "src": "angazny"
  },
  {
@@ -2025,7 +1842,7 @@ const PRODUCTS = [
   "name": "جاكت فرو سوسته تطريز",
   "price": 460,
   "stock": 5,
-  "category": "جواكت",
+  "category": "بالطو وترنش",
   "section": "رجالي",
   "sizes": [
    "One size"
@@ -2265,8 +2082,9 @@ const PRODUCTS = [
   "colors": [
    "أسود + كوت أحمر"
   ],
-  "image": "fs-w12-1.webp",
+  "image": "img-scene/AZ-fsw12.jpg",
   "gallery": [
+   "img-scene/AZ-fsw12.jpg",
    "fs-w12-1.webp"
   ],
   "colorImages": {},

@@ -40,8 +40,9 @@ const WOMEN = [
    "ون سايز لحد 85 كجم"
   ],
   "colors": "زيتي، بيج، أسود، بني، كريمي",
-  "image": "3027-01.webp",
+  "image": "img-scene/B-3027.jpg",
   "gallery": [
+   "img-scene/B-3027.jpg",
    "3027-01.webp",
    "3027-02.webp",
    "3027-03.webp",
@@ -1476,7 +1477,7 @@ const WOMEN = [
  {
   "id": "w-0190",
   "code": "B-0190",
-  "name": "بلاوز شانيل",
+  "name": "بلاوز ياقة بولو",
   "category": "قمصان",
   "section": "حريمي",
   "sizes": [
@@ -2304,34 +2305,6 @@ const WOMEN = [
    "minKg": 85,
    "maxKg": 90,
    "raw": "ون سايز تلبيس ل85.90ك مرتاح"
-  }
- },
- {
-  "id": "w-738",
-  "code": "B-738",
-  "name": "سوت قطعتين اديداس سوسته",
-  "category": "طقم",
-  "section": "حريمي",
-  "sizes": [
-   "L"
-  ],
-  "colors": "",
-  "image": "738-02.webp",
-  "gallery": [
-   "738-02.webp",
-   "738-01.webp",
-   "738-03.webp"
-  ],
-  "desc": "",
-  "material": "ميلتون قطن معالج مستورد عالى الجودة💯💯",
-  "price": 960,
-  "spin": "738-spin.webp",
-  "src": "ashraf",
-  "fit": {
-   "label": "L",
-   "minKg": null,
-   "maxKg": 85,
-   "raw": "ون سايز تلبيس ل85ك مرتاح وممكن اكتر"
   }
  },
  {
