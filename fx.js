@@ -19,6 +19,8 @@
     window.__fxerr.push('rej: ' + ((r && (r.message || r)) || 'unknown'));
   });
 
+  var step = function (n) { window.__fxstep = n; };
+  step('boot');
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -64,6 +66,7 @@
   document.documentElement.dataset.fx = 'ready';
   if (Motion) document.documentElement.classList.add('fx-motion');
 
+  step('svg');
   /* ======================================================================
      1. SVG filter used by the liquid-glass rim (Liquid Glass React port)
      ==================================================================== */
@@ -83,6 +86,7 @@
     document.body.appendChild(svg);
   })();
 
+  step('glass');
   /* ======================================================================
      2. Liquid glass header
      ==================================================================== */
@@ -112,6 +116,7 @@
     }, { passive: true });
   })();
 
+  step('marquee');
   /* ======================================================================
      3. Marquee — seamless, speed tied to width (Magic UI port)
      ==================================================================== */
@@ -128,6 +133,7 @@
     track.classList.add('fx-run');
   })();
 
+  step('nf');
   /* ======================================================================
      4. NumberFlow — bag count, hero price, receipt totals
      ==================================================================== */
@@ -178,6 +184,7 @@
 
   /* bag counter — reimplemented so the animated digits survive updates.
      Same behaviour as the original: text + `.empty` class. */
+  step('bag');
   (function bagCount() {
     if (typeof window.updateCartCount !== 'function' || typeof window.cartCount !== 'function') return;
     window.updateCartCount = function () {
@@ -190,6 +197,7 @@
     window.updateCartCount();
   })();
 
+  step('hero');
   (function heroPrice() {
     var hp = document.getElementById('heroPrice');
     if (!hp) return;
@@ -197,6 +205,7 @@
     if (/^\d+$/.test(raw)) mountNumber(hp, Number(raw), true);
   })();
 
+  step('totals');
   (function watchTotals() {
     var targets = ['drFoot', 'drBody', 'resCount', 'pdpBody'];
     var queued = false;
@@ -216,6 +225,7 @@
   /* ======================================================================
      5. Section reveals + card entrance (BlurFade / AnimatedContent ports)
      ==================================================================== */
+  step('reveals');
   (function reveals() {
     function showSection(sec) {
       var head = sec.querySelector('.sec-head');
@@ -267,6 +277,7 @@
   /* ======================================================================
      6. Magnetic primary buttons (React Bits Magnet port)
      ==================================================================== */
+  step('magnet');
   (function magnet() {
     if (!animate) return;
     var current = null;
@@ -294,6 +305,7 @@
   /* ======================================================================
      7. Click sparks (React Bits ClickSpark port)
      ==================================================================== */
+  step('sparks');
   (function sparks() {
     if (REDUCED) return;
     var SEL = '[data-qadd], .wish-btn, #pdpAddBtn, #confirmBtn, .copy-pill, #goCk, .qd-sizes button';
@@ -336,6 +348,7 @@
     }).observe(el, { attributes: true, attributeFilter: ['class'] });
   }
 
+  step('drawers');
   (function drawers() {
     ['drawer', 'wishDrawer'].forEach(function (id) {
       var el = document.getElementById(id);
@@ -357,6 +370,7 @@
   /* ======================================================================
      9. Advanced-filter panel: stagger its controls when it opens
      ==================================================================== */
+  step('adv');
   (function advPanel() {
     var panel = document.getElementById('advPanel');
     if (!panel || !animate) return;
@@ -385,6 +399,7 @@
     requestAnimationFrame(step);
   }
 
+  step('eased');
   (function easedScroll() {
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
@@ -410,6 +425,7 @@
     }
   })();
 
+  step('heroScroll');
   (function heroScroll() {
     var hero = document.getElementById('top');
     if (!hero) return;
@@ -440,6 +456,7 @@
   /* ======================================================================
      11. Small interaction flourishes
      ==================================================================== */
+  step('flourish');
   (function flourishes() {
     var themeBtn = document.getElementById('themeToggle');
     if (themeBtn) {
@@ -471,6 +488,7 @@
   /* ======================================================================
      12. Decorator — idempotent, re-runs after the store re-renders
      ==================================================================== */
+  step('decorate');
   var decorating = false;
   function decorate() {
     if (decorating) return;
@@ -509,6 +527,7 @@
   }).observe(document.body, { childList: true, subtree: true });
 
   /* demo tag — makes it obvious this is the preview build */
+  step('tag');
   (function demoTag() {
     if (document.querySelector('.fx-demo-tag')) return;
     var a = document.createElement('a');
@@ -520,6 +539,7 @@
   })();
 
   /* expose a tiny hook so the page can be inspected during QA */
+  step('done');
   window.FX = {
     motion: !!Motion, numberFlow: !!NFClass, bezier: !!Bez,
     reduced: REDUCED,
