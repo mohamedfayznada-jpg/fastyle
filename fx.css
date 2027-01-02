@@ -382,8 +382,8 @@ number-flow {
 .fx-word > span { display: inline-block; transform: translateY(110%); }
 
 /* --- image / panel reveals ---------------------------------------------- */
-.fx-clip { clip-path: inset(0 0 100% 0); transition: clip-path 1.05s var(--fx-ease-out); }
-.fx-clip.fx-in { clip-path: inset(0 0 0 0); }
+.fx-motion .fx-clip { clip-path: inset(0 0 100% 0); transition: clip-path 1.05s var(--fx-ease-out); }
+.fx-motion .fx-clip.fx-in { clip-path: inset(0 0 0 0); }
 
 /* --- scroll progress: thicker, with a glow ------------------------------ */
 .scroll-prog {
