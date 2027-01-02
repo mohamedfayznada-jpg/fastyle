@@ -145,11 +145,10 @@
     if (!nf) {
       host.textContent = '';
       nf = document.createElement('number-flow');
-      nf.setAttribute('locales', 'en-US');
-      try { nf.format = { useGrouping: true }; } catch (e) {}
+      try { nf.locales = 'en-US'; } catch (e) {}
       host.appendChild(nf);
     }
-    nf.value = Number(value) || 0;
+    try { nf.update(Number(value) || 0); } catch (e) { return false; }
     return true;
   }
 
@@ -166,12 +165,11 @@
     nfSeen.add(el);
     var rest = node.nodeValue.slice(m[0].length);
     var nf = document.createElement('number-flow');
-    nf.setAttribute('locales', 'en-US');
-    try { nf.format = { useGrouping: true }; } catch (e) {}
-    nf.value = value;
+    try { nf.locales = 'en-US'; } catch (e) {}
     node.nodeValue = m[1];
     el.insertBefore(nf, el.childNodes[1] || null);
     if (rest) el.appendChild(document.createTextNode(rest));
+    try { nf.update(value); } catch (e) { nf.textContent = String(value); }
   }
 
   function flowPanel(root) {
