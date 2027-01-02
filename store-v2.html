@@ -940,7 +940,7 @@ a { color: inherit; text-decoration: none; }
 .to-top.on { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .to-top:hover { background: var(--inv-bg); color: var(--inv-ink); border-color: var(--inv-bg); }
 </style>
-<link rel="stylesheet" href="fx.css?v=12">
+<link rel="stylesheet" href="fx.css?v=13">
 </head>
 <body>
 <div class="grain"></div>
@@ -1050,46 +1050,13 @@ a { color: inherit; text-decoration: none; }
   <div class="sec-head">
     <div>
       <span class="sec-index">01 / LOOKBOOK</span>
-      <h2 class="sec-title">اسحب الستارة واكتشف اللوك</h2>
+      <h2 class="sec-title">اللوك بوك</h2>
     </div>
-    <p class="sec-sub">اسحب المقبض الدائري أو استخدم أسهم الكيبورد للمقارنة بين الإضاءة، واضغط على النقاط فوق اللوك لعرض القطع فورًا.</p>
+    <p class="sec-sub">لوكات كاملة من الكولكشن. اضغط على أي لوك تفتحلك القطعة بتفاصيلها ومقاساتها وألوانها على طول.</p>
   </div>
-
-  <div class="lookbook-stage" id="lbStage">
-    <img class="lb-img" src="assets/img/lookbook.webp" alt="حملة فاستايل الشتوية — القاهرة">
-    <div class="lb-clip" id="lbClip">
-      <img class="lb-img fx-mono" id="lbFxImg" src="assets/img/lookbook.webp" alt="">
-    </div>
-    <span class="lb-badge l">RAW DAYLIGHT</span>
-    <span class="lb-badge r" id="lbMoodBadge">MONOCHROME</span>
-    <div class="lb-handle" id="lbHandle" tabindex="0" role="slider" aria-label="شريط مقارنة الإضاءة" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">
-      <div class="lb-knob">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg>
-      </div>
-    </div>
-
-    <div class="hotspot" style="top:44%; left:38%;">
-      <button class="hs-pin" data-open="3135" aria-label="عرض ترنج وتر بروف">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-      </button>
-      <div class="hs-card">
-        <span class="hc-nm">ترنج وتر بروف</span>
-        <span class="hc-pr"><span class="num" id="heroPrice">920</span> ج.م · كود <span class="num" id="heroCode">3135</span></span>
-        <span class="hc-go">عرض التفاصيل <svg class="ico ico-xs" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></span>
-      </div>
-    </div>
-    
-  </div>
-
-  <div class="lb-bar">
-    <div class="mood-pills" id="moodPills">
-      <button class="mood-btn on" data-mood="mono">أحادي</button>
-      <button class="mood-btn" data-mood="noir">تباين سينمائي</button>
-      <button class="mood-btn" data-mood="warm">دافئ ذهبي</button>
-    </div>
-    <span class="lb-note"><strong>حملة شتاء 2026</strong> — القاهرة</span>
-  </div>
+  <div class="lb-grid" id="lbGrid"></div>
 </section>
+
 
 <!-- 4. Architectural Catalog (All 145 Real Products) -->
 <section class="sec wrap reveal" id="catalog">
@@ -1501,43 +1468,6 @@ a { color: inherit; text-decoration: none; }
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-
-  /* Lookbook Curtain Slider */
-  var lbStage = document.getElementById('lbStage');
-  var lbClip = document.getElementById('lbClip');
-  var lbHandle = document.getElementById('lbHandle');
-  var lbFxImg = document.getElementById('lbFxImg');
-  var lbMoodBadge = document.getElementById('lbMoodBadge');
-  var curPct = 50, dragging = false;
-  function applySplit(pct) {
-    curPct = Math.max(8, Math.min(92, pct));
-    lbClip.style.clipPath = 'inset(0 0 0 ' + curPct + '%)';
-    lbHandle.style.left = curPct + '%';
-    lbHandle.setAttribute('aria-valuenow', Math.round(curPct));
-  }
-  lbHandle.addEventListener('pointerdown', function (e) { dragging = true; lbHandle.setPointerCapture(e.pointerId); });
-  lbStage.addEventListener('pointerdown', function (e) {
-    if (e.target.closest('.hotspot')) return;
-    dragging = true; var r = lbStage.getBoundingClientRect();
-    applySplit(((e.clientX - r.left) / r.width) * 100);
-  });
-  window.addEventListener('pointermove', function (e) {
-    if (!dragging) return; var r = lbStage.getBoundingClientRect();
-    applySplit(((e.clientX - r.left) / r.width) * 100);
-  });
-  window.addEventListener('pointerup', function () { dragging = false; });
-  lbHandle.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') applySplit(curPct - 5);
-    if (e.key === 'ArrowRight') applySplit(curPct + 5);
-  });
-  document.getElementById('moodPills').addEventListener('click', function (e) {
-    var b = e.target.closest('.mood-btn'); if (!b) return;
-    document.querySelectorAll('.mood-btn').forEach(function (x) { x.classList.remove('on'); });
-    b.classList.add('on');
-    var m = b.dataset.mood;
-    lbFxImg.className = 'lb-img fx-' + m;
-    lbMoodBadge.textContent = m === 'mono' ? 'MONOCHROME' : (m === 'noir' ? 'HIGH CONTRAST' : 'WARM FILM');
-  });
 
   /* Tabs & Subcategories */
   var tabRail = document.getElementById('tabRail');
@@ -2431,6 +2361,58 @@ a { color: inherit; text-decoration: none; }
   flushPending();
 })();
 </script>
-<script type="module" src="fx.js?v=11"></script>
+<script type="module" src="fx.js?v=12"></script>
+
+<script>
+/* Lookbook — real product tiles (replaces the drag-comparison stage) */
+(function () {
+  var grid = document.getElementById('lbGrid');
+  if (!grid) return;
+  function esc(s){ return String(s==null?'':s); }
+  var men = (typeof PRODUCTS !== 'undefined' ? PRODUCTS : []).filter(function (p) {
+    return p && p.image && !p.unavailable;
+  }).slice(0, 3);
+  var women = (typeof WOMEN !== 'undefined' ? WOMEN : []).filter(function (p) {
+    return p && p.image;
+  }).slice(0, 3);
+  var picks = men.concat(women);
+  picks.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lb-tile';
+    b.setAttribute('data-open', String(p.id));
+    b.setAttribute('aria-label', esc(p.name) + ' — افتح القطعة');
+
+    var img = document.createElement('img');
+    img.loading = 'lazy';
+    img.src = p.image;
+    img.alt = esc(p.name);
+    b.appendChild(img);
+
+    var shade = document.createElement('span');
+    shade.className = 'lb-tile-shade';
+    b.appendChild(shade);
+
+    var meta = document.createElement('span');
+    meta.className = 'lb-tile-meta';
+    var nm = document.createElement('span');
+    nm.className = 'lb-tile-name';
+    nm.textContent = esc(p.name);
+    var pr = document.createElement('span');
+    pr.className = 'lb-tile-price';
+    pr.textContent = Number(p.price || 0).toLocaleString('en-US') + ' ج.م';
+    meta.appendChild(nm);
+    meta.appendChild(pr);
+    b.appendChild(meta);
+
+    var cta = document.createElement('span');
+    cta.className = 'lb-tile-cta';
+    cta.textContent = 'القطعة دي';
+    b.appendChild(cta);
+
+    grid.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>
