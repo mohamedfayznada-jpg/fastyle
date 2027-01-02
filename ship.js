@@ -1,6 +1,6 @@
 // Fastyle — الشحن حسب المصدر والمحافظة
 // البيانات بتتقرأ من shipping-rates.json (الملف الرسمي)، ولو الجدول موجود في Supabase
-// (public.shipping_rates) بيتحدّث منه تلقائيًا للقراءة بس.
+// (مفيش قراءة من قاعدة البيانات هنا — الملف ده هو المصدر الوحيد للقراءة).
 // القاعدة: سعر المصدر للمحافظة، ولو السلة فيها أكتر من مصدر ناخد أعلى سعر،
 // وأي مصدر مش بيشحن للمحافظة → الطلب كله «غير متاح».
 var FASTYLE_SHIP = {
@@ -99,23 +99,6 @@ function shipRulesFor(srcs) {
   return out;
 }
 
-/* تحديث اختياري من قاعدة البيانات (قراءة عامة بس) — لو الجدول موجود */
-(function () {
-  var URL = 'https://vfxuclytapxjgxgbnprp.supabase.co';
-  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmeHVjbHl0YXB4amd4Z2JucHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTc2MTksImV4cCI6MjExMjkzMzYxOX0.-SsH_4FMtJLxJyNelH_sb-aXKhT53pbk8PrWH3Ood5c';
-  if (typeof fetch !== 'function') return;
-  try {
-    fetch(URL + '/rest/v1/shipping_rates?select=source,governorate,price,available', {
-      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY }
-    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
-      if (!rows || !rows.length || !FASTYLE_SHIP_DATA) return;
-      rows.forEach(function (row) {
-        var s = shipCanon(row.source);
-        var src = FASTYLE_SHIP_DATA.sources[s];
-        if (!src) return;
-        src.rates = src.rates || {};
-        src.rates[row.governorate] = row.available ? Number(row.price) : null;
-      });
-    }).catch(function () {});
-  } catch (e) {}
-})();
+/* أسعار الشحن الرسمية للقراءة هي shipping-rates.json (بتتحمّل فوق).
+   مفيش قراءة مباشرة من قاعدة البيانات هنا: الجدول القديم shipping_rates مش موجود،
+   وقراءته كانت بتعمل 404 صامت كل مرة الصفحة تفتح. */
