@@ -326,3 +326,98 @@ number-flow {
   .ck-field.bad input, .ck-field.bad select, .ck-field.bad textarea { animation: none; }
   .card, .card-tilt { transition: none !important; }
 }
+
+/* ============================================================================
+   INTENSIFY — the "first 3 seconds" layer
+   ========================================================================== */
+
+/* --- hero intro: the two panes push in from a slow zoom ------------------ */
+@keyframes fxHeroZoom { from { scale: 1.18; } to { scale: 1; } }
+.split-pane img { animation: fxHeroZoom 2.1s var(--fx-ease-out) both; }
+.split-pane.end img { animation-delay: 0.12s; }
+
+/* hero title: blur-in + a stronger curve, then the buttons pop */
+.hero-h1 .mask > span { filter: blur(9px); }
+.hero-ready .hero-h1 .mask > span {
+  filter: blur(0);
+  transition: transform 1.15s var(--fx-ease-out), filter 1.15s var(--fx-ease-out);
+}
+.hero-ready .hero-h1 .mask:nth-child(1) > span { transition-delay: 0.05s; }
+.hero-ready .hero-h1 .mask:nth-child(2) > span { transition-delay: 0.17s; }
+@keyframes fxPop {
+  from { opacity: 0; transform: translateY(20px) scale(0.93); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-ready .hero-cta-row { animation: fxPop 0.95s var(--fx-ease-spring) 0.42s both; }
+.hero-ready .hero-kicker { animation: fxPop 0.8s var(--fx-ease-out) 0.1s both; }
+
+/* hero 3D: the whole stage leans with the pointer */
+.hero-stage { transform-style: preserve-3d; transition: transform 0.5s var(--fx-ease-out); }
+.hero-stage.fx-tilt { transition: transform 0.12s linear; }
+
+/* --- custom cursor (desktop only) --------------------------------------- */
+.fx-cursor, .fx-cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 9000; pointer-events: none;
+  border-radius: 50%; will-change: transform;
+}
+.fx-cursor { width: 7px; height: 7px; background: var(--accent); }
+.fx-cursor-ring {
+  width: 34px; height: 34px; border: 1.5px solid var(--ink); opacity: 0.5;
+  transition: width 0.28s var(--fx-ease-out), height 0.28s var(--fx-ease-out),
+              opacity 0.28s var(--fx-ease-out), background 0.28s var(--fx-ease-out),
+              border-color 0.28s var(--fx-ease-out);
+}
+.fx-cursor-ring.hot {
+  width: 62px; height: 62px; opacity: 1;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: var(--accent);
+}
+.fx-cursor-ring.press { width: 22px; height: 22px; opacity: 0.9; }
+@media (pointer: coarse), (max-width: 900px) {
+  .fx-cursor, .fx-cursor-ring { display: none; }
+}
+
+/* --- section titles split into words ------------------------------------ */
+.fx-word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; }
+.fx-word > span { display: inline-block; transform: translateY(110%); }
+
+/* --- image / panel reveals ---------------------------------------------- */
+.fx-clip { clip-path: inset(0 0 100% 0); transition: clip-path 1.05s var(--fx-ease-out); }
+.fx-clip.fx-in { clip-path: inset(0 0 0 0); }
+
+/* --- scroll progress: thicker, with a glow ------------------------------ */
+.scroll-prog {
+  height: 3px !important;
+  background: linear-gradient(90deg, var(--accent), #FF7A45) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* --- cards: stronger tilt + a lit edge ---------------------------------- */
+.card-tilt { transition: transform 0.35s var(--fx-ease-out), box-shadow 0.35s var(--fx-ease-out); }
+.card:hover .card-tilt {
+  box-shadow: 0 26px 48px -26px rgba(0, 0, 0, 0.45);
+}
+.card-media img { transition: transform 0.85s var(--fx-ease-out), opacity 0.35s var(--fx-ease-out), filter 0.4s var(--fx-ease-out); }
+.card:hover .card-media img { transform: scale(1.09); }
+
+/* --- buttons: louder hover ---------------------------------------------- */
+.btn-hero:hover, .dr-cta:hover:not(:disabled) { transform: translateY(-3px) scale(1.02); }
+.btn-hero, .dr-cta { transition: transform 0.3s var(--fx-ease-spring), background 0.3s var(--fx-ease-out), color 0.3s var(--fx-ease-out); }
+.fx-shimmer::after { background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.55) 50%, transparent 70%); }
+
+/* --- drawer: springy entrance ------------------------------------------- */
+.drawer { transition: transform 0.62s cubic-bezier(0.22, 1.18, 0.3, 1); }
+.pdp-modal.on { transition: transform 0.5s cubic-bezier(0.22, 1.18, 0.3, 1), opacity 0.3s var(--fx-ease-out); }
+
+/* --- mobile: keep the punch, drop the expensive bits -------------------- */
+@media (max-width: 760px) {
+  .hero-h1 .mask > span { transition-duration: 0.85s; }
+  .split-pane img { animation-duration: 1.5s; }
+  .card:hover .card-tilt { box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .split-pane img, .hero-ready .hero-cta-row, .hero-ready .hero-kicker { animation: none !important; }
+  .hero-h1 .mask > span { filter: none !important; }
+  .fx-clip { clip-path: none !important; }
+  .fx-word > span { transform: none !important; }
+}
