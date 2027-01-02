@@ -130,8 +130,7 @@
     if (!NFClass) return false;
     var nf = host.querySelector('number-flow');
     if (!nf) {
-      if (!initial) host.textContent = '';
-      else host.textContent = '';
+      host.textContent = '';
       nf = document.createElement('number-flow');
       nf.setAttribute('locales', 'en-US');
       try { nf.format = { useGrouping: true }; } catch (e) {}
@@ -236,9 +235,17 @@
   })();
 
   var cardSeen = new WeakSet();
+  var firstGridPaint = true;
   function animateCards() {
     if (!animate) return;
     var cards = $$('#grid .card');
+    /* the first batch is already on screen from the store's own render —
+       mark it as seen so nothing restarts after the libraries finish loading */
+    if (firstGridPaint) {
+      firstGridPaint = false;
+      cards.forEach(function (c) { cardSeen.add(c); });
+      return;
+    }
     var i = 0;
     cards.forEach(function (c) {
       if (cardSeen.has(c)) return;
@@ -333,7 +340,7 @@
         var rows = $$('.cart-row, .dr-body > *', el);
         if (!rows.length) return;
         animate(rows, { opacity: [0, 1], x: [18, 0] },
-          { duration: 0.42, delay: stagger(0.045, { start: 0.05 }), easing: EASE_OUT });
+          { duration: 0.42, delay: stagger(0.045), easing: EASE_OUT });
       });
     });
     var foot = document.getElementById('drFoot');
