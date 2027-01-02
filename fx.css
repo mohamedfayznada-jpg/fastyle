@@ -67,8 +67,9 @@
     inset 0 1px 18px rgba(255, 255, 255, 0.07);
 }
 .nav.fx-glass { z-index: 400; }
-.nav.fx-glass > * { position: relative; z-index: 1; }
-.nav.fx-glass .scroll-prog { z-index: 2; }
+.nav.fx-glass > .brand-group,
+.nav.fx-glass > .nav-links,
+.nav.fx-glass > .nav-actions { position: relative; z-index: 1; }
 
 /* frosted panels inside the store (drawer footer, toast, modal chrome) */
 .fx-frost {
