@@ -12,6 +12,13 @@
 (async function () {
   'use strict';
 
+  window.__fxerr = window.__fxerr || [];
+  window.addEventListener('error', function (e) { window.__fxerr.push('err: ' + e.message + ' @' + (e.filename || '') + ':' + e.lineno); });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    window.__fxerr.push('rej: ' + ((r && (r.message || r)) || 'unknown'));
+  });
+
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
