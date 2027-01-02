@@ -282,7 +282,7 @@ number-flow {
 /* ------------------------------------------------------- 12. DEMO TAG */
 .fx-demo-tag {
   position: fixed; z-index: 500;
-  inset-inline-start: 18px; bottom: 18px;
+  right: 18px; left: auto; bottom: 18px;
   display: inline-flex; align-items: center; gap: 8px;
   height: 34px; padding: 0 13px; border-radius: 99px;
   background: var(--fx-glass-bg);
@@ -301,7 +301,7 @@ number-flow {
   animation: fxPulse 2.4s var(--fx-ease-inout) infinite;
 }
 @keyframes fxPulse { 50% { opacity: .35; transform: scale(.8); } }
-@media (max-width: 720px) { .fx-demo-tag { inset-inline-start: 12px; bottom: 12px; height: 30px; font-size: 9.5px; } }
+@media (max-width: 720px) { .fx-demo-tag { right: 12px; left: auto; bottom: 12px; height: 30px; font-size: 9.5px; } }
 
 /* --------------------------------------------------- 13. REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
