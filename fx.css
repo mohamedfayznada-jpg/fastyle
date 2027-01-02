@@ -315,7 +315,7 @@ number-flow {
   animation: fxPulse 2.4s var(--fx-ease-inout) infinite;
 }
 @keyframes fxPulse { 50% { opacity: .35; transform: scale(.8); } }
-@media (max-width: 720px) { .fx-demo-tag { right: 12px; left: auto; bottom: 12px; height: 30px; font-size: 9.5px; } }
+@media (max-width: 720px) { .fx-demo-tag { right: 8px; left: auto; bottom: 8px; height: 24px; padding: 0 9px; font-size: 8.5px; letter-spacing: .06em; opacity: .72; } .fx-demo-tag i { width: 5px; height: 5px; } }
 
 /* --------------------------------------------------- 13. REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
