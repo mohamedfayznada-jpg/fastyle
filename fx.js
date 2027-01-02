@@ -242,6 +242,8 @@
       stamp.setAttribute('data-demo', '1');
       stamp.innerHTML = 'DEMO · NOT SAVED<br>' + m[0];
     }
+    var drTitle = document.getElementById('drTitle');
+    if (drTitle) drTitle.textContent = 'نسخة تجريبية — الطلب مش هيتسجل';
     var h3 = body.querySelector('h3');
     if (h3 && h3.getAttribute('data-demo') !== '1') {
       h3.setAttribute('data-demo', '1');
