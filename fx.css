@@ -1,0 +1,313 @@
+/* ============================================================================
+   FASTYLE — Motion & Interaction Layer  (store-v2 demo build)
+   Loaded AFTER the inline stylesheet, so it only adds on top of it.
+   Nothing here changes layout, prices, cart or order logic.
+   ========================================================================== */
+
+:root {
+  /* timing scale — one rhythm for the whole store */
+  --fx-t-fast: 120ms;
+  --fx-t-base: 200ms;
+  --fx-t-slow: 320ms;
+  --fx-t-reveal: 620ms;
+
+  /* curves — out-expo, in-out-soft, spring */
+  --fx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fx-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --fx-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* liquid glass */
+  --fx-glass-bg: color-mix(in srgb, var(--surface) 56%, transparent);
+  --fx-glass-rim: rgba(255, 255, 255, 0.78);
+  --fx-glass-rim-dark: rgba(255, 255, 255, 0.10);
+}
+[data-theme="dark"] {
+  --fx-glass-bg: color-mix(in srgb, var(--surface) 62%, transparent);
+  --fx-glass-rim: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------------------------------------------------------------- 1. GLASS */
+/* Liquid Glass React, ported to vanilla: SVG displacement + backdrop-filter */
+.fx-glass {
+  background: var(--fx-glass-bg) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 var(--fx-glass-rim),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+    0 14px 44px -30px rgba(0, 0, 0, 0.55);
+  border-bottom-color: transparent !important;
+  transition: background var(--fx-t-slow) var(--fx-ease-out);
+}
+.fx-glass-sheen {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(240px circle at var(--fx-gx, 50%) var(--fx-gy, -10%),
+              rgba(255, 255, 255, 0.52), transparent 62%);
+  opacity: 0;
+  transition: opacity var(--fx-t-slow) var(--fx-ease-out);
+}
+[data-theme="dark"] .fx-glass-sheen {
+  background: radial-gradient(240px circle at var(--fx-gx, 50%) var(--fx-gy, -10%),
+              rgba(255, 255, 255, 0.16), transparent 62%);
+}
+.fx-glass:hover .fx-glass-sheen { opacity: 1; }
+
+/* the refracting rim — an SVG feDisplacementMap wobbles this 1px ring */
+.fx-glass-rim {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 1px 18px rgba(255, 255, 255, 0.28);
+  opacity: 0.9;
+  filter: url(#fx-liquid);
+}
+[data-theme="dark"] .fx-glass-rim {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 1px 18px rgba(255, 255, 255, 0.07);
+}
+.nav.fx-glass { z-index: 400; }
+.nav.fx-glass > * { position: relative; z-index: 1; }
+.nav.fx-glass .scroll-prog { z-index: 2; }
+
+/* frosted panels inside the store (drawer footer, toast, modal chrome) */
+.fx-frost {
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  background: color-mix(in srgb, var(--bg-2) 84%, transparent) !important;
+}
+
+/* ------------------------------------------------------------ 2. BUTTONS */
+/* Magic UI shimmer + React Bits star border, in plain CSS */
+.fx-shimmer { position: relative; overflow: hidden; isolation: isolate; }
+.fx-shimmer::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(105deg,
+    transparent 34%, rgba(255, 255, 255, 0.42) 50%, transparent 66%);
+  transform: translateX(-130%);
+}
+.fx-shimmer:hover::after,
+.fx-shimmer.fx-shine::after {
+  animation: fxShimmer 860ms var(--fx-ease-out) 1;
+}
+@keyframes fxShimmer { to { transform: translateX(130%); } }
+
+@property --fx-ang {
+  syntax: '<angle>'; initial-value: 0deg; inherits: false;
+}
+.fx-beam { position: relative; }
+.fx-beam::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit;
+  padding: 1px; pointer-events: none; opacity: 0.85;
+  background: conic-gradient(from var(--fx-ang),
+    transparent 0 58%, var(--accent) 76%, rgba(255, 255, 255, 0.9) 82%, transparent 90%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: fxBeam 5.2s linear infinite;
+}
+@keyframes fxBeam { to { --fx-ang: 360deg; } }
+
+/* magnetic hover target: JS writes --fx-mx / --fx-my */
+.fx-magnet { will-change: transform; }
+
+/* --------------------------------------------------------- 3. TICKER/MARQ */
+/* Magic UI marquee: seamless, edge-faded, speed tied to width */
+.ticker { position: relative; }
+.ticker::before, .ticker::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 2; pointer-events: none;
+}
+.ticker::before { inset-inline-start: 0; background: linear-gradient(to right, var(--inv-bg), transparent); }
+.ticker::after  { inset-inline-end: 0;  background: linear-gradient(to left, var(--inv-bg), transparent); }
+[data-theme="dark"] .ticker::before { background: linear-gradient(to right, var(--inv-bg), transparent); }
+[data-theme="dark"] .ticker::after  { background: linear-gradient(to left, var(--inv-bg), transparent); }
+.ticker-track { animation: none !important; }
+.ticker-track.fx-run { animation: fxMarquee var(--fx-marq, 42s) linear infinite; }
+.ticker:hover .ticker-track.fx-run { animation-play-state: paused; }
+@keyframes fxMarquee { from { transform: translateX(0); } to { transform: translateX(50%); } }
+
+/* --------------------------------------------------------- 4. REVEALS */
+/* Magic UI BlurFade / React Bits AnimatedContent */
+.fx-reveal { opacity: 0; transform: translateY(20px); filter: blur(7px); }
+.fx-reveal.fx-in {
+  opacity: 1; transform: none; filter: blur(0);
+  transition:
+    opacity var(--fx-t-reveal) var(--fx-ease-out),
+    transform var(--fx-t-reveal) var(--fx-ease-out),
+    filter var(--fx-t-reveal) var(--fx-ease-out);
+}
+.fx-stagger > * { will-change: transform, opacity; }
+
+/* Motion owns the card entrance — stop the CSS keyframe from overriding it */
+.fx-motion #grid .card { animation: none !important; }
+
+/* section index labels: AnimatedGradientText */
+.sec-index.fx-grad {
+  background: linear-gradient(90deg, var(--accent), #E88B3A, var(--accent));
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent !important;
+  animation: fxGrad 7s linear infinite;
+}
+@keyframes fxGrad { to { background-position: 220% 0; } }
+
+/* ------------------------------------------------------------- 5. CARDS */
+/* React Bits SpotlightCard + a click spark */
+.card-media { isolation: isolate; }
+.card-sheen {
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(255, 255, 255, 0.26), transparent 62%);
+  mix-blend-mode: screen;
+}
+.card-tilt { transition: transform 0.26s var(--fx-ease-out); }
+.card .fx-spot-ring {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: var(--r-sm);
+  transition: opacity var(--fx-t-slow) var(--fx-ease-out);
+}
+.card:hover .fx-spot-ring { opacity: 1; }
+
+.fx-spark {
+  position: fixed; z-index: 900; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); pointer-events: none;
+  will-change: transform, opacity;
+}
+.fx-spark.big { width: 4px; height: 4px; background: var(--ink); opacity: 0.7; }
+
+/* press feedback shared by every small control */
+.qd-sizes button, .opt-btn, .sz-chip, .subcat-btn, .mood-btn, .cr-qty button, .copy-pill {
+  transition: transform var(--fx-t-fast) var(--fx-ease-out),
+              background var(--fx-t-base) var(--fx-ease-out),
+              color var(--fx-t-base) var(--fx-ease-out),
+              border-color var(--fx-t-base) var(--fx-ease-out);
+}
+.qd-sizes button:active, .opt-btn:active, .sz-chip:active, .subcat-btn:active,
+.mood-btn:active, .cr-qty button:active, .copy-pill:active { transform: scale(0.94); }
+
+/* --------------------------------------------------------- 6. NUMBERS */
+/* NumberFlow web component */
+number-flow {
+  display: inline-block;
+  vertical-align: baseline;
+  font: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+  --number-flow-mask-height: 0.18em;
+  --number-flow-char-height: 1em;
+  line-height: 1;
+}
+.bag-count number-flow { font-size: 10.5px; font-weight: 700; }
+#heroPrice number-flow { font-size: inherit; font-weight: inherit; }
+.sum-line number-flow, .sum-line.tot number-flow { font-size: inherit; font-weight: inherit; }
+#resCount number-flow { font-size: inherit; }
+
+/* --------------------------------------------------------- 7. DRAWER */
+.drawer.fx-glass-panel {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+}
+.cart-row { will-change: transform, opacity; }
+.cart-row.fx-leaving { pointer-events: none; }
+.dr-foot.fx-frost { border-top-color: transparent; box-shadow: inset 0 1px 0 var(--fx-glass-rim); }
+
+/* quantity value flip */
+.cr-qty span { display: inline-flex; align-items: center; justify-content: center; }
+.cr-qty span number-flow { font-size: 12px; font-weight: 600; }
+
+/* ------------------------------------------------------- 8. FORM FIELDS */
+/* Affect UI field pattern: focus growth, error spring, hint fade */
+.ck-field { position: relative; }
+.ck-field input, .ck-field select, .ck-field textarea {
+  transition:
+    border-color var(--fx-t-fast) var(--fx-ease-out),
+    box-shadow var(--fx-t-base) var(--fx-ease-out),
+    background var(--fx-t-base) var(--fx-ease-out);
+}
+.ck-field input:focus, .ck-field select:focus, .ck-field textarea:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.ck-field.bad input, .ck-field.bad select, .ck-field.bad textarea {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  animation: fxShake 380ms var(--fx-ease-inout);
+}
+@keyframes fxShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-4px); }
+  38% { transform: translateX(4px); }
+  58% { transform: translateX(-3px); }
+  78% { transform: translateX(2px); }
+}
+.ck-field .ck-err {
+  display: block;
+  max-height: 0; opacity: 0; overflow: hidden;
+  transform: translateY(-4px);
+  transition:
+    max-height var(--fx-t-slow) var(--fx-ease-out),
+    opacity var(--fx-t-base) var(--fx-ease-out),
+    transform var(--fx-t-slow) var(--fx-ease-out);
+}
+.ck-field.bad .ck-err {
+  max-height: 26px; opacity: 1; transform: none;
+}
+
+/* confirm button busy state */
+.dr-cta.fx-busy { position: relative; overflow: hidden; }
+.dr-cta.fx-busy::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.22) 50%, transparent 80%);
+  animation: fxBusy 1.1s linear infinite;
+}
+@keyframes fxBusy { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* --------------------------------------------------- 9. THEME / COPY */
+#themeIco { transition: transform var(--fx-t-slow) var(--fx-ease-spring), opacity var(--fx-t-fast); }
+#themeToggle.fx-spin #themeIco { transform: rotate(180deg); }
+.copy-pill.fx-copied { border-color: var(--ok); color: var(--ok); }
+
+/* ------------------------------------------------------ 10. LOOKBOOK */
+.lb-handle { transition: box-shadow var(--fx-t-base) var(--fx-ease-out); }
+.lb-stage.fx-dragging .lb-handle { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 16%, transparent); }
+.lb-stage.fx-dragging { cursor: ew-resize; }
+.lb-img { will-change: transform; }
+
+/* ------------------------------------------------------- 11. HERO */
+.hero-overlay { will-change: transform, opacity; }
+.split-pane img { will-change: transform; }
+
+/* ------------------------------------------------------- 12. DEMO TAG */
+.fx-demo-tag {
+  position: fixed; z-index: 500;
+  inset-inline-start: 18px; bottom: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 13px; border-radius: 99px;
+  background: var(--fx-glass-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 1px 0 var(--fx-glass-rim), 0 10px 30px -18px rgba(0,0,0,.5);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .1em;
+  direction: ltr; color: var(--ink); text-decoration: none;
+  transition: transform var(--fx-t-base) var(--fx-ease-out), background var(--fx-t-base);
+}
+.fx-demo-tag:hover { transform: translateY(-2px); }
+.fx-demo-tag i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  animation: fxPulse 2.4s var(--fx-ease-inout) infinite;
+}
+@keyframes fxPulse { 50% { opacity: .35; transform: scale(.8); } }
+@media (max-width: 720px) { .fx-demo-tag { inset-inline-start: 12px; bottom: 12px; height: 30px; font-size: 9.5px; } }
+
+/* --------------------------------------------------- 13. REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .fx-reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .fx-glass-rim { filter: none; }
+  .fx-beam::before, .sec-index.fx-grad, .ticker-track.fx-run,
+  .fx-shimmer:hover::after, .fx-demo-tag i { animation: none !important; }
+  .ck-field.bad input, .ck-field.bad select, .ck-field.bad textarea { animation: none; }
+  .card, .card-tilt { transition: none !important; }
+}
